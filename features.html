@@ -1,0 +1,2021 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BRIX Features | Interactive Product Demo</title>
+<meta name="description" content="Explore and try BRIX Shopify features: AI bundles, custom packs, cart upsells, progress bars, recommendations and BRIX AI.">
+<meta property="og:title" content="BRIX: Bundles, Packs & Upsells | The Playable Demo">
+<meta property="og:description" content="Try every BRIX feature in a playable demo store, then install free or book a demo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/brix-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--muted:#525252;--soft:#737373;--faint:#a3a3a3;--line:#e9e9e9;--line2:#d4d4d4;--wash:#fafafa;--wash2:#f4f4f4;--red:#b42318;--top:76px;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Inter Tight",Inter,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:var(--ink);color:#fff}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
+h1{font-size:clamp(2.8rem,6.2vw,5.4rem);letter-spacing:-.05em;line-height:.97}
+h2{font-size:clamp(2.1rem,3.8vw,3.3rem);letter-spacing:-.045em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em}
+p,li{color:var(--muted)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+input{font:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:10px;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:.9rem}
+.skip:focus{left:10px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding:0 28px}
+section{padding:128px 0;scroll-margin-top:var(--top)}
+.wash{background:var(--wash)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:22px}
+.eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+.sec-head{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;margin-bottom:64px}
+.sec-head p{font-size:1.05rem;max-width:430px;justify-self:end}
+.center-head{text-align:center;max-width:780px;margin:0 auto 64px}
+.center-head p{margin-top:18px;font-size:1.05rem}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* dark sections */
+.dark{background:var(--ink);color:#fff}
+.dark h1,.dark h2,.dark h3{color:#fff}
+.dark p,.dark li{color:#a3a3a3}
+.dark .eyebrow{color:#8a8a8a}
+.dark :focus-visible{outline-color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:500;font-size:.95rem;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn .i{width:16px;height:16px;transition:transform .25s}
+.btn:hover .i{transform:translateX(2px)}
+.btn:hover .i.ne{transform:translate(2px,-2px)}
+.solid{background:var(--ink);color:#fff}
+.solid:hover{background:#2b2b2b}
+.line{background:#fff;color:var(--ink);border-color:var(--line2)}
+.line:hover{border-color:var(--ink)}
+.inv{background:#fff;color:var(--ink)}
+.inv:hover{background:#e5e5e5}
+.ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.ghost:hover{border-color:#fff}
+.btn.sm{height:40px;padding:0 18px;font-size:.88rem}
+.btn.full{width:100%}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tlink{display:inline-flex;align-items:center;gap:6px;font-weight:500;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line2);padding-bottom:2px;transition:border-color .2s}
+.tlink:hover{border-color:var(--ink)}
+.dark .tlink{color:#fff;border-color:rgba(255,255,255,.3)}
+.dark .tlink:hover{border-color:#fff}
+.textbtn{font-size:.86rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-top:12px;color:var(--soft)}
+.textbtn:hover{color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.03em;text-decoration:none}
+.logo img{width:26px;height:26px}
+.links{display:flex;gap:30px}
+.links a{color:var(--muted);font-size:.9rem;text-decoration:none;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.nav-cta{display:flex;gap:8px}
+.nav-cta .xs{display:none}
+
+/* hero */
+.hero{position:relative;padding:40px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 30% 0%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse 75% 70% at 30% 0%,#000 20%,transparent 72%);opacity:.7;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,5.2vw,4.6rem)}
+.lead{font-size:1.15rem;line-height:1.65;max-width:540px;margin:30px 0 38px}
+.hero-alt{margin-top:22px;font-size:.95rem;color:var(--muted)}
+/* hero scene: drawn at a fixed size, then scaled to the column by JS */
+.scene-wrap{position:relative;height:600px}
+.scene{position:relative;width:600px;height:600px;margin:0 auto;transform-origin:top left}
+.scene.compact{width:480px;height:560px}
+.scene::before{content:"";position:absolute;left:50%;top:46%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,#efefef 0%,rgba(244,244,244,.6) 40%,transparent 70%);pointer-events:none}
+.hand{position:absolute;font-family:Caveat,"Segoe Print",cursive;font-weight:600;font-size:1.9rem;line-height:.95;color:var(--ink);transform:rotate(-6deg);white-space:nowrap}
+.hand svg{position:absolute;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hand path{stroke-dasharray:1;stroke-dashoffset:1}
+.scene-wrap.in .hand path{animation:draw 1s cubic-bezier(.6,0,.3,1) forwards}
+.hand .ul path{animation-delay:.5s!important}
+.hand .ar path{animation-delay:.9s!important}
+.hand .ar path+path{animation-delay:1.6s!important;animation-duration:.35s!important}
+.hand-1{left:22px;top:122px}
+.hand-1 .ul{left:-4px;top:62px;width:112px;height:12px}
+.hand-1 .ar{left:98px;top:-50px;width:80px;height:60px}
+.hand-2{left:452px;top:236px;transform:rotate(-4deg);font-size:1.7rem}
+.hand-2 .ar{left:36px;top:56px;width:34px;height:52px}
+.phone{position:absolute;left:185px;top:24px;width:230px;height:500px;background:#0a0a0a;border-radius:40px;padding:9px;box-shadow:inset 0 0 0 1px #2c2c2c,0 60px 90px -40px rgba(0,0,0,.55),0 24px 40px -24px rgba(0,0,0,.35)}
+.compact .phone{left:125px;top:20px}
+.screen{position:relative;height:100%;background:#fff;border-radius:31px;overflow:hidden;display:flex;flex-direction:column}
+.island{position:absolute;top:8px;left:50%;width:70px;height:20px;margin-left:-35px;background:#0a0a0a;border-radius:99px}
+.sbar{display:flex;justify-content:space-between;align-items:center;height:36px;padding:4px 18px 0 24px;font-size:.66rem;font-weight:600}
+.sbar span{display:flex;align-items:center;gap:2px}
+.sbar span i{width:3px;border-radius:1px;background:var(--ink)}
+.sbar span i:nth-child(1){height:4px}.sbar span i:nth-child(2){height:6px}.sbar span i:nth-child(3){height:8px}
+.sbar span b{width:18px;height:9px;margin-left:5px;border:1px solid var(--ink);border-radius:3px;padding:1px;display:flex}
+.sbar span b::before{content:"";width:72%;background:var(--ink);border-radius:1px}
+.ph-head{display:flex;align-items:center;gap:9px;padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.ph-head img{width:24px;height:24px}
+.ph-head strong{display:block;font-size:.78rem;font-weight:600;line-height:1.2}
+.ph-head small{display:block;font-size:.62rem;color:var(--soft);line-height:1.2}
+.ph-head .live{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ink);animation:pulse 2s infinite}
+.ph-chat{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 12px;overflow:hidden;transition:opacity .45s}
+.s-out .ph-chat{opacity:0}
+.pm{max-width:86%;font-size:.7rem;line-height:1.45;padding:8px 11px;border-radius:14px}
+.pm.bot{align-self:flex-start;background:var(--wash2);color:var(--ink);border-bottom-left-radius:4px}
+.pm.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.pm.typing i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--soft);margin:0 1.5px;animation:blink 1s infinite}
+.pm.typing i:nth-child(2){animation-delay:.15s}.pm.typing i:nth-child(3){animation-delay:.3s}
+#phMe,#phTyping,#phReply{display:none}
+.s-sent #phMe,.s-typing #phTyping,.s-reply #phReply{display:block;animation:rise .35s}
+#phReply{max-width:94%}
+.pm ul{list-style:none;margin-top:6px}
+.pm li{display:flex;gap:6px;align-items:center;font-weight:500;padding:2px 0;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.pm li.on{opacity:1;transform:none}
+.pm li .i{width:12px;height:12px;stroke-width:2.6}
+.ph-input{display:flex;align-items:center;gap:6px;margin:0 10px 12px;border:1px solid var(--line2);border-radius:18px;padding:6px 6px 6px 12px;min-height:36px;font-size:.66rem;line-height:1.35}
+.ph-txt{flex:1;min-width:0}
+.caret{display:inline-block;width:1px;height:11px;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+#phType:not(:empty)~.ph-ph{display:none}
+.ph-ph{color:var(--faint)}
+.send{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:transform .2s}
+.send .i{width:12px;height:12px;stroke-width:2.4}
+.send.press{transform:scale(.8)}
+.float{position:absolute;animation:drift 7s ease-in-out infinite}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.04)}
+.f-reward{left:392px;top:58px;animation-delay:-2s}
+.compact .f-reward{left:330px;top:70px}
+.reward{position:relative;width:212px;padding:16px}
+.compact .reward{width:150px;padding:13px}
+.rw-top{padding-right:22px}
+.rw-top strong{display:block;font-family:var(--display);font-weight:600;font-size:.98rem;letter-spacing:-.025em;line-height:1.15}
+.rw-top em{display:block;font-size:1.15rem;line-height:1.1}
+.gift{position:absolute;right:-12px;top:-14px;width:42px;height:42px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);transform:rotate(8deg)}
+.gift .i{width:20px;height:20px}
+.compact .gift{width:36px;height:36px;border-radius:11px}
+.rw-ms{display:grid;gap:6px;margin-top:14px}
+.compact .msx{display:block}.compact .msx b{margin-top:2px}
+.msx{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;transition:background .35s,border-color .35s,color .35s}
+.msx small{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.msx small .i{width:10px;height:10px;stroke-width:2.2}
+.msx b{display:block;font-size:.74rem;font-weight:600;white-space:nowrap}
+.msx .ck{display:none}
+.msx.on{background:var(--ink);border-color:var(--ink);color:#fff;animation:pop .4s}
+.msx.on small{color:#a3a3a3}
+.msx.on .lk{display:none}.msx.on .ck{display:block}
+.rw-bar{position:relative;height:3px;background:var(--line);border-radius:99px;margin-top:12px}
+.rw-bar i{position:absolute;left:0;top:0;bottom:0;width:62%;background:var(--ink);border-radius:inherit}
+.f-prod{left:0;top:300px;animation-delay:-4.5s}
+.compact .f-prod{top:292px}
+.prod{width:196px;padding:8px 8px 14px}
+.compact .prod{width:150px}
+.prod-img{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--wash2)}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block}
+.added{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.56rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.added .i{width:10px;height:10px;stroke-width:2.4}
+.s-prod .added{opacity:1;transform:none}
+.prod strong{display:block;font-family:var(--display);font-weight:600;font-size:.92rem;letter-spacing:-.02em;margin:10px 6px 0}
+.prod small{display:block;font-size:.66rem;color:var(--soft);margin:2px 6px 0}
+.cv{display:block;font-family:var(--display);font-weight:500;font-size:1.75rem;letter-spacing:-.04em;line-height:1.1;margin:2px 6px 0;font-variant-numeric:tabular-nums}
+.compact .cv{font-size:1.4rem}
+.f-ways{left:384px;top:340px;animation-delay:-1s}
+.ways{width:216px;padding:14px 14px 6px}
+.ways h4{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:.84rem;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.ways h4 img{width:18px;height:18px}
+.ways ul{list-style:none}
+.ways li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.wi{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--wash);display:grid;place-items:center;flex:none;transition:background .35s,border-color .35s,color .35s}
+.wi .i{width:15px;height:15px}
+.ways li strong{display:block;font-size:.74rem;font-weight:600;line-height:1.25}
+.ways li small{display:block;font-size:.63rem;color:var(--soft);line-height:1.3}
+.ways li.on .wi{background:var(--ink);border-color:var(--ink);color:#fff;animation:pop .4s}
+.compact .hand,.compact .f-ways{display:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:104px}
+.kpi{padding:30px 28px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi strong{display:block;font-family:var(--display);font-weight:500;font-size:2.1rem;letter-spacing:-.045em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.kpi span{display:block;margin-top:6px;font-size:.88rem;color:var(--soft)}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marq 46s linear infinite}
+.marquee-track span{display:inline-flex;align-items:center;gap:44px;padding-right:44px;font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,3vw,2.5rem);color:var(--ink);letter-spacing:-.01em}
+.marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+
+/* how to play + store types */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line2)}
+.step3{padding:28px 28px 0 0}
+.step3+.step3{padding-left:28px;border-left:1px solid var(--line)}
+.step3 .n{font-family:var(--mono);font-size:.76rem;color:var(--soft);display:block;margin-bottom:28px}
+.step3 p{margin-top:8px;font-size:.95rem}
+.classes-head{display:flex;justify-content:space-between;align-items:end;margin:96px 0 28px;gap:20px}
+.classes-head h3{font-size:1.5rem;font-weight:500;letter-spacing:-.035em}
+.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.class{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s}
+.class:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(0,0,0,.35)}
+.class p{font-size:.92rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:.9rem;margin-top:6px}
+.go .i{width:15px;height:15px;transition:transform .25s}
+.class:hover .go .i{transform:translateX(3px)}
+
+/* shared tiles */
+.thumb{width:48px;height:48px;border-radius:13px;background:var(--wash2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--ink)}
+.thumb .i{width:24px;height:24px;stroke-width:1.45}
+.thumb.lg{width:56px;height:56px;border-radius:16px}
+.thumb.lg .i{width:28px;height:28px}
+.thumb.product-photo{overflow:hidden;padding:0;background:#f5f5f3;border:0}
+.thumb.product-photo img{width:100%;height:100%;display:block;object-fit:cover}
+
+/* levels */
+.level{border-top:1px solid var(--line)}
+.level-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.level-grid>*,.hero-grid>*,.demo-grid>*{min-width:0}
+.flip .level-grid{grid-template-columns:1.1fr .9fr}
+.flip .level-info{order:2}
+.level-tag{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.lvl span{color:var(--faint)}
+.donec{display:none;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px 3px 8px}
+.donec .i{width:12px;height:12px;stroke-width:2.4}
+.is-done .donec{display:inline-flex}
+.level-info .feat{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.level-info h2{margin-bottom:20px}
+.intro{font-size:1.05rem;max-width:480px}
+.mission{display:flex;gap:16px;align-items:baseline;margin:32px 0 8px;padding:16px 0 0;border-top:1px solid var(--ink)}
+.mission b{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.mission p{color:var(--ink);font-size:.98rem}
+.goals{list-style:none;margin:12px 0 30px}
+.goals li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+.box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;color:transparent;transition:background .25s,border-color .25s}
+.box .i{width:13px;height:13px;stroke-width:2.6}
+.goals li.done .box{background:var(--ink);border-color:var(--ink);color:#fff;animation:pop .35s}
+.goals li.done .gtxt{color:var(--faint);text-decoration:line-through}
+.facts2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.facts2 b{display:block;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.facts2 p{font-size:.92rem}
+.level-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:34px}
+.level-cta .note-s{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-left:6px}
+.is-done .level-cta .note-s::before{content:"Unlocked Ã‚Â· "}
+.stage{position:relative;background:radial-gradient(circle,#dcdcdc 1px,transparent 1.2px) 0 0/20px 20px,var(--wash);border:1px solid var(--line);border-radius:32px;padding:36px}
+.note{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:16px}
+
+/* game window */
+.game{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 40px 70px -40px rgba(0,0,0,.3);overflow:hidden}
+.game-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#e5e5e5}
+.chip{font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.game-body{padding:22px 24px 24px}
+.row{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nm{flex:1;font-weight:500;font-size:.94rem;min-width:0;line-height:1.35}
+.nm small{display:block;color:var(--soft);font-weight:400;font-size:.8rem}
+.price{font-weight:500;font-size:.94rem;font-variant-numeric:tabular-nums}
+.addbtn{height:32px;min-width:74px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:.8rem;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.2s}
+.addbtn .i{width:13px;height:13px;stroke-width:2.2}
+.addbtn:hover{border-color:var(--ink)}
+.addbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sub-h{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:10px}
+.pay{width:100%;height:50px;background:var(--ink);color:#fff;border-radius:14px;font-weight:500;margin-top:16px;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pay:hover:not(:disabled){background:#2b2b2b}
+.pay:disabled{opacity:.3;cursor:not-allowed}
+
+/* level 1 */
+.announce{background:var(--ink);color:#fff;font-size:.8rem;font-weight:500;letter-spacing:.01em;text-align:center;padding:11px 16px;transition:opacity .3s}
+.announce.fade{opacity:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.lines .row{animation:rise .35s}
+.prog{padding:10px 13px 0;margin:8px -13px 6px}
+.prog-msg{font-size:.88rem;margin-bottom:12px;color:var(--ink);min-height:1.4em}
+.prog-msg b{font-weight:600}
+.track{position:relative;height:4px;background:var(--line);border-radius:99px}
+.track>i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:var(--ink);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ms{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;color:var(--soft);transition:.3s}
+.ms .i{width:13px;height:13px}
+.ms.hit{background:var(--ink);border-color:var(--ink);color:#fff}
+.ms-labels{position:relative;height:30px;margin-top:14px;font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);line-height:1.35}
+.ms-labels>span{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center}
+.ms-labels>span.end{transform:translateX(-100%);text-align:right;margin-left:13px}
+.ms-labels b{display:block;font-weight:500;color:var(--ink)}
+.ms-labels .lg{display:block}
+.coupons{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 1px 8px;scrollbar-width:thin}
+.cpn{position:relative;scroll-snap-align:start;flex:0 0 158px;border:1px solid var(--line2);border-radius:14px;padding:12px 13px;background:#fff;transition:.25s}
+.cpn::before,.cpn::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:1px solid var(--line2)}
+.cpn::before{left:-7px;clip-path:inset(0 0 0 50%)}
+.cpn::after{right:-7px;clip-path:inset(0 50% 0 0)}
+.cpn-top{display:flex;justify-content:space-between;align-items:center}
+.cpn code{font-family:var(--mono);font-weight:500;font-size:.86rem;letter-spacing:.02em}
+.cpn-lock{display:none;color:var(--faint)}
+.cpn-lock .i{width:14px;height:14px}
+.cpn p{font-size:.76rem;margin:3px 0 10px;line-height:1.35}
+.cpn button{width:100%;height:30px;border-radius:999px;font-size:.76rem;font-weight:500;background:var(--ink);color:#fff}
+.cpn.locked{background:var(--wash)}
+.cpn.locked code{color:var(--faint)}
+.cpn.locked .cpn-lock{display:block}
+.cpn.locked button{background:transparent;border:1px dashed var(--line2);color:var(--soft);cursor:not-allowed}
+.cpn.applied{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpn.applied p{color:#a3a3a3}
+.cpn.applied button{background:#fff;color:var(--ink)}
+.cpn-note{font-size:.78rem;color:var(--red);min-height:1em}
+.sum{font-size:.9rem;border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.sum .tot{color:var(--ink);font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:-.02em;padding-top:8px}
+.paynote{font-size:.86rem;text-align:center;margin-top:12px;color:var(--ink);animation:rise .3s}
+
+/* Product card: AI picks inside the cart */
+.level-cart-stage{width:500px;max-width:100%;margin-left:auto;padding:0;background:transparent;border:0;border-radius:0}
+.level-cart-stage .game{height:500px;border-radius:10px;border:1px solid #e5e5e5;box-shadow:none;overflow:hidden}
+.level-cart-stage .announce,
+.level-cart-stage .cart-head,
+.level-cart-stage .lines,
+.level-cart-stage .prog,
+.level-cart-stage .sum,
+.level-cart-stage .pay,
+.level-cart-stage .paynote,
+.level-cart-stage .cpn-note{display:none}
+.level-cart-stage .game-body{padding:0}
+.level-cart-stage #upsells{padding:0 20px 18px}
+.level-cart-stage #upsells .row{height:94px;padding:0;border-bottom:1px solid var(--line)}
+.level-cart-stage #upsells .row:last-child{border-bottom:0}
+.level-cart-stage #upsells .thumb{width:56px;height:56px;border:0;border-radius:10px;background:#fff;color:#2e2e2e}
+.level-cart-stage #upsells .thumb .i{width:26px;height:26px}
+.level-cart-stage #upsells .thumb.product-photo{padding:0;background:#f5f5f3}
+.level-cart-stage #upsells .thumb.product-photo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.level-cart-stage #upsells .nm{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.level-cart-stage #upsells .nm small{margin-top:1px;font-family:var(--sans);font-size:14px;color:#6d6d6d}
+.level-cart-stage #upsells .price{font-size:16px;font-weight:600;margin-left:8px;margin-right:12px}
+.level-cart-stage #upsells .addbtn{width:74px;height:36px;min-width:74px;border:1px solid #d7d7d7;background:#fff;font-size:14px;font-weight:500}
+.level-cart-stage #upsells .addbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.level-cart-stage .sub-h{height:56px;margin:0;padding:0 26px;border-top:0;border-bottom:0;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#777}
+.level-cart-stage .sub-h:last-of-type{height:60px;border-top:1px solid #ededed;margin-top:0}
+.level-cart-stage .coupons{display:none}
+
+/* level 2 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step h3{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;line-height:1.4}
+.step h3 small{display:block;font-family:var(--sans);font-weight:400;letter-spacing:0;text-transform:none;color:var(--soft);font-size:.76rem}
+.opt{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;position:relative;transition:border-color .2s,transform .2s,box-shadow .2s}
+.opt:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ph{display:block;width:100%;aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--wash2);margin-bottom:9px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.opt:hover .ph img{transform:scale(1.06)}
+.opt strong{font-size:.84rem;font-weight:500;line-height:1.25;text-align:center}
+.opt small{font-size:.78rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.opt[aria-pressed="true"]::after{content:"";position:absolute;top:12px;left:12px;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px #fff;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
+.aipick{position:absolute;top:-10px;right:-4px;display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;animation:bob 2s infinite}
+.aipick .i{width:10px;height:10px;stroke-width:2}
+.tray{margin-top:6px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--wash)}
+.slot{width:44px;height:44px;border-radius:12px;border:1px dashed var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;color:var(--faint);background:#fff}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot.full{border:1px solid var(--ink);overflow:hidden;animation:pop .35s}
+.plus{color:var(--faint);font-size:.9rem}
+.tray-price{margin-left:auto;text-align:right;font-size:.84rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.tray-price s{color:var(--faint)}
+.tray-price b{font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
+.save{display:inline-block;font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:2px 8px}
+.save.reg{color:var(--faint);border-color:var(--line2)}
+
+/* level 3 */
+.seg{display:inline-flex;background:var(--wash2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{height:34px;padding:0 16px;border-radius:999px;font-weight:500;font-size:.86rem;color:var(--soft);transition:.2s}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pack-title{display:flex;align-items:center;gap:14px;margin:18px 0 22px}
+.pack-title strong{font-weight:500}
+.pack-title small{display:block;color:var(--soft);font-size:.82rem}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pack{position:relative;border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.pack:hover{border-color:var(--line2);transform:translateY(-2px)}
+.pack-ph{position:relative;width:100%;aspect-ratio:1.15;margin:0 0 10px}
+.pack-ph img{position:absolute;left:18%;top:8%;width:64%;height:80%;object-fit:cover;border-radius:12px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line),0 10px 18px -10px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pack-ph img.l{transform:translateX(-25%) rotate(-10deg) scale(.86)}
+.pack-ph img.r{transform:translateX(25%) rotate(10deg) scale(.86)}
+.pack:hover .pack-ph img.l{transform:translateX(-30%) rotate(-13deg) scale(.86)}
+.pack:hover .pack-ph img.r{transform:translateX(30%) rotate(13deg) scale(.86)}
+.thumb.photo{overflow:hidden;padding:0}
+.thumb.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pack strong{font-family:var(--display);font-weight:500;font-size:1rem;letter-spacing:-.02em}
+.pack .pp{font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.pack small{font-size:.72rem;color:var(--soft);text-align:center;margin-bottom:6px}
+.ribbon{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pack[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pack-sum{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:.88rem;color:var(--ink);min-height:48px;background:var(--wash)}
+
+/* level 4 */
+.viewing{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:16px;background:var(--wash)}
+.viewing small{display:block;font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.viewing strong{font-family:var(--display);font-weight:500;font-size:1.05rem;letter-spacing:-.02em}
+.prompt{color:var(--ink);margin-bottom:14px;font-size:.94rem}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font-weight:500;font-size:.9rem;text-align:left;transition:border-color .2s,color .2s}
+.tile:hover{border-color:var(--line2)}
+.tile .thumb{width:40px;height:40px;border-radius:11px}
+.tile .thumb.product-photo,.fbt-items .thumb.product-photo,.viewing .thumb.product-photo{overflow:hidden;padding:0}
+.tile .thumb.product-photo img,.fbt-items .thumb.product-photo img,.viewing .thumb.product-photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.tile .thumb .i{width:21px;height:21px}
+.tile .ok-ic{margin-left:auto;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:none;place-items:center}
+.tile .ok-ic .i{width:12px;height:12px;stroke-width:2.8}
+.tile.ok{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile.ok .ok-ic{display:grid}
+.tile.no{color:var(--faint);border-style:dashed;animation:shake .4s}
+.tile:disabled{cursor:default}
+.match-msg{min-height:24px;font-size:.86rem;margin-top:14px;color:var(--ink)}
+.match-msg.bad{color:var(--soft)}
+.fbt{animation:rise .4s}
+.fbt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fbt-items .row{border-bottom:1px solid var(--line)}
+.fbt-items input{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.fbt-items .fixed{width:18px;flex:none}
+.fbt-total{display:flex;justify-content:space-between;padding-top:14px;font-weight:500}
+.fbt-total b{font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* level 5 */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:230px;max-height:370px;overflow-y:auto;padding:2px 2px 14px}
+.msg{max-width:88%;padding:11px 15px;border-radius:18px;font-size:.9rem;line-height:1.5;animation:rise .3s}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-start;background:var(--wash2);color:var(--ink);border-bottom-left-radius:6px}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--soft);margin:0 2px;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+.draft{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}
+.draft h4{font-size:.94rem;font-weight:600;letter-spacing:-.01em;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.draft dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.82rem}
+.draft dt{color:var(--soft)}
+.draft dd{font-weight:500;word-break:break-word}
+.status-p{font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;border:1px solid var(--line2);color:var(--soft);border-radius:999px;padding:2px 8px}
+.status-p.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.draft .btn{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip-btn{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:500;text-align:left;transition:.2s}
+.chip-btn:hover{border-color:var(--ink)}
+.ask{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:5px 5px 5px 18px;transition:border-color .2s}
+.ask:focus-within{border-color:var(--ink)}
+.ask input{flex:1;border:0;outline:0;font-size:.92rem;min-width:0;background:transparent}
+
+/* mid band */
+.band{padding:112px 0;text-align:center}
+.band h2{max-width:820px;margin:0 auto}
+.band p{margin:22px auto 36px;max-width:560px;font-size:1.05rem}
+.band b{color:#fff;font-weight:500}
+.band .actions{justify-content:center}
+
+/* boss */
+.boss-sec{border-top:0}
+.boss-sec .lvl span{color:#6b6b6b}
+.boss-sec .donec{background:#fff;color:var(--ink)}
+.boss-sec .feat{color:#8a8a8a}
+.boss-sec .mission{border-top-color:#fff}
+.boss-sec .mission p,.boss-sec .goals li{color:#fff}
+.boss-sec .goals li{border-color:rgba(255,255,255,.12)}
+.boss-sec .box{border-color:rgba(255,255,255,.35)}
+.boss-sec .goals li.done .box{background:#fff;border-color:#fff;color:var(--ink)}
+.boss{background:#121212;border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:28px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.boss.hit{animation:shake .45s}
+.boss-hp{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.boss-face{width:52px;height:52px;border-radius:15px;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none}
+.boss-face .i{width:26px;height:26px}
+.hp{flex:1}
+.hp-top{display:flex;justify-content:space-between;margin-bottom:9px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a}
+.hp-top strong{color:#fff;font-weight:500}
+.hp-bar{height:4px;background:#2a2a2a;border-radius:99px;overflow:hidden}
+.hp-bar i{display:block;height:100%;width:100%;background:#fff;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.qstep{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;margin-bottom:10px}
+.q h3{color:#fff;margin-bottom:20px;font-family:var(--display);font-size:1.45rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;text-align:left;font-weight:500;font-size:.93rem;color:#fff;transition:background .2s,color .2s,border-color .2s}
+.ans button:hover{background:#fff;color:var(--ink);border-color:#fff}
+.key{width:24px;height:24px;border-radius:7px;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-family:var(--mono);font-size:.68rem;flex:none}
+.ans button:hover .key{border-color:var(--line2)}
+.result{animation:rise .4s}
+.victory{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--ink);padding:4px 11px;border-radius:999px;margin-bottom:22px}
+.victory .i{width:12px;height:12px;stroke-width:2.4}
+.result small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a}
+.result h3{font-family:var(--display);font-size:3rem;font-weight:500;letter-spacing:-.05em;color:#fff;margin:4px 0 10px;line-height:1}
+.result h3 span{font-family:var(--serif);font-style:italic;font-size:1.4rem;letter-spacing:0;color:#a3a3a3;margin-left:6px}
+.result p{font-size:.92rem;margin-bottom:6px}
+.first-move{border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);padding:14px 0;margin:18px 0 22px;font-size:.92rem;color:#fff}
+.first-move b{display:block;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;margin-bottom:4px}
+.result .textbtn{color:#8a8a8a}
+.result .textbtn:hover{color:#fff}
+
+/* how it works */
+.moves{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
+.move{padding:36px 36px 0 0}
+.move+.move{padding-left:36px;border-left:1px solid var(--line)}
+.move .n{font-family:var(--serif);font-style:italic;font-size:3.4rem;line-height:1;color:var(--ink);display:block;margin-bottom:28px}
+.move p{margin-top:8px}
+.center-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:72px}
+
+/* pricing */
+.billing{margin-top:30px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;max-width:1080px;margin:auto}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;transition:outline-color .3s}
+.plan h3{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.plan h3{font-family:var(--sans);font-size:.95rem;font-weight:400;letter-spacing:0;text-transform:none}
+.plan.hot{background:#fff;border-color:var(--line2);color:var(--ink)}
+.plan.hot h3,.plan.hot .amt,.plan.hot .charge,.plan.hot .stat b{color:var(--ink)}
+.plan.hot .sub,.plan.hot .stat,.plan.hot .wm{color:var(--muted)}
+.plan.hot .stat-bar{background:var(--line)}
+.plan.hot .stat-bar i{background:var(--ink)}
+.plan.picked{outline:2px solid var(--ink);outline-offset:5px}
+.badge{position:absolute;top:20px;right:20px;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:0;text-transform:none;border:0;background:#b6f7c5;color:#14532d;padding:3px 10px;border-radius:999px}
+.pickflag{display:none;position:absolute;top:-12px;left:22px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.plan.hot .pickflag{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.picked .pickflag{display:block}
+.amt{font-family:var(--display);font-size:2rem;font-weight:600;letter-spacing:-.05em;margin-top:8px;line-height:1.15}
+.plan[data-plan="free"] .amt{font-size:1.55rem}
+.amt span{font-family:var(--sans);font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:2px}
+.plan .sub{font-size:.84rem;color:var(--soft);min-height:42px;margin-top:10px}
+.stat{display:flex;justify-content:space-between;gap:10px;margin:22px 0 8px;font-size:.78rem;color:var(--soft)}
+.stat b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.stat-bar{height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.stat-bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:inherit;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.charge{font-size:.88rem;color:var(--ink);margin:20px 0 10px;flex:1;line-height:1.5}
+.wm{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;line-height:1.8;margin-bottom:22px}
+.wm .i{width:15px;height:15px;margin-top:2px;stroke-width:2}
+.included{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:40px}
+.included b{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.included span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.82rem;color:var(--muted);background:#fff}
+.price-note{text-align:center;font-size:.84rem;color:var(--soft);margin-top:20px}
+.plan-help{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 18px;margin-top:18px;align-items:center;font-size:.95rem;color:var(--muted)}
+
+/* demo */
+.demo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.checks{list-style:none;margin:30px 0}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.checks li .i{width:18px;height:18px;margin-top:2px;stroke-width:2}
+.self{margin-top:34px}
+.self p{font-size:.92rem;margin-bottom:14px}
+.form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:0 40px 80px -50px rgba(0,0,0,.35)}
+.field{margin-bottom:20px}
+.field label,.lbl{display:block;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input{width:100%;height:48px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;font-size:.95rem;background:#fff;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+.field input[aria-invalid="true"]{border-color:var(--red)}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{height:36px;border:1px solid var(--line2);border-radius:999px;padding:0 14px;font-size:.84rem;font-weight:500;color:var(--muted);transition:.2s}
+.pick button:hover{border-color:var(--ink);color:var(--ink)}
+.pick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.days button{height:auto;display:flex;flex-direction:column;align-items:center;min-width:66px;padding:8px 12px;border-radius:14px;line-height:1.3}
+.days small{font-size:.7rem;font-weight:400;opacity:.75}
+.tz{font-size:.78rem;color:var(--soft);margin-top:8px}
+.tz b{font-weight:500;color:var(--muted)}
+.err{color:var(--red);font-size:.8rem;margin-top:6px}
+.err:empty{display:none}
+.success{text-align:center;padding:30px 6px}
+.success .ok-big{width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s}
+.success .ok-big .i{width:28px;height:28px;stroke-width:2.2}
+.success h3{font-family:var(--display);font-size:1.7rem;font-weight:500;letter-spacing:-.035em;margin-bottom:10px}
+.success p{margin-bottom:22px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq-side{position:sticky;top:120px}
+.faq-side p{margin:18px 0 26px}
+details{border-bottom:1px solid var(--line2)}
+details:first-child{border-top:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--display);font-weight:500;font-size:1.08rem;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary .i{width:18px;height:18px;transition:transform .3s;color:var(--soft)}
+details[open] summary .i{transform:rotate(45deg);color:var(--ink)}
+details p{padding:0 40px 22px 0;margin-top:-6px}
+
+/* final cta + footer */
+.cta{padding:150px 0 130px;text-align:center}
+.cta h2{font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.05em;line-height:1;max-width:900px;margin:0 auto}
+.cta p{margin:26px auto 40px;max-width:520px;font-size:1.08rem}
+.cta .actions{justify-content:center}
+footer{background:var(--ink);color:#fff;border-top:1px solid #222;padding:64px 0 40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.flogo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.03em}
+.flogo img{width:24px;height:24px;filter:invert(1)}
+.foot p{color:#8a8a8a;font-size:.88rem;margin-top:14px;max-width:320px}
+.foot h4{font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b;margin-bottom:14px}
+.foot ul{list-style:none}
+.foot li{padding:4px 0}
+.foot a{color:#d4d4d4;text-decoration:none;font-size:.9rem;transition:color .2s}
+.foot a:hover{color:#fff}
+.foot-b{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid #222;font-size:.8rem;color:#6b6b6b}
+.reset{font-size:.8rem;color:#6b6b6b;text-decoration:underline;text-underline-offset:3px}
+.reset:hover{color:#fff}
+
+/* floating progress capsule */
+
+/* toasts, done pop-up, dialog, confetti */
+.toasts{position:fixed;right:22px;top:88px;z-index:60;display:flex;flex-direction:column;gap:10px;width:340px;max-width:calc(100% - 44px);pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:13px;align-items:flex-start;background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 12px 14px 14px;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);animation:slideIn .4s cubic-bezier(.2,.8,.2,1);transition:opacity .3s,transform .3s}
+.toast.out{opacity:0;transform:translateX(16px)}
+.t-ico{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none}
+.t-ico .i{width:18px;height:18px}
+.toast strong{display:block;font-size:.9rem;font-weight:500}
+.toast p{color:#a3a3a3;font-size:.8rem;margin-top:2px;line-height:1.45}
+.t-cta{display:flex;gap:16px;margin-top:9px}
+.t-cta a{color:#fff;font-weight:500;font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+.t-x{margin-left:auto;color:#6b6b6b;padding:2px}
+.t-x:hover{color:#fff}
+.t-x .i{width:16px;height:16px}
+.donef{position:fixed;z-index:70;pointer-events:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.02em;color:#fff;background:var(--ink);padding:5px 12px;border-radius:999px;box-shadow:0 10px 24px -6px rgba(0,0,0,.45);animation:floatUp 1.3s cubic-bezier(.2,.8,.2,1) forwards}
+.donef .i{width:13px;height:13px;stroke-width:2.6}
+dialog.legend{border:0;border-radius:30px;padding:0;max-width:480px;width:calc(100% - 32px);margin:auto;background:var(--ink);color:#fff;box-shadow:0 50px 120px rgba(0,0,0,.5)}
+dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.legend-in{padding:44px 34px 30px;text-align:center}
+.trophy{width:68px;height:68px;border-radius:20px;background:#fff;color:var(--ink);display:grid;place-items:center;margin:0 auto 24px;animation:pop .6s}
+.trophy .i{width:32px;height:32px;stroke-width:1.5}
+.legend h2{color:#fff;font-size:2.4rem;margin-bottom:14px}
+.legend p{color:#a3a3a3}
+.legend p b{color:#fff;font-weight:500}
+.legend .actions{justify-content:center;margin-top:28px}
+.legend .textbtn{color:#8a8a8a;margin-top:18px}
+.legend .textbtn:hover{color:#fff}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px) scale(.9)}15%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-56px)}}
+
+@media(max-width:1100px){.links{display:flex;gap:18px}}
+@media(max-width:980px){
+  section{padding:96px 0}
+  .hero-grid,.level-grid,.demo-grid,.faq-grid,.sec-head{grid-template-columns:1fr}
+  .sec-head{gap:18px}.sec-head p{justify-self:start}
+  .level-grid{gap:48px}.flip .level-grid{grid-template-columns:1fr}.flip .level-info{order:0}
+  .plans,.classes{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(3){border-left:0;padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps3,.moves{grid-template-columns:1fr}
+  .step3,.move{padding:28px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
+  .faq-side{position:static}
+}
+@media(max-width:720px){
+  :root{--top:66px}
+  .wrap{padding:0 20px}
+  section{padding:76px 0}
+  .hero{padding-top:32px}
+  nav{height:62px}
+  .kpis{margin-top:64px}.kpi{padding:24px 16px}.kpi strong{font-size:1.7rem}
+  .stage{padding:14px;border-radius:24px}
+  .game-body{padding:18px 16px 18px}
+  .plans,.classes{grid-template-columns:1fr}
+  .facts2,.two-f,.ans{grid-template-columns:1fr}
+  .form{padding:24px 20px}
+  .toasts{top:72px;right:12px;left:12px;width:auto;max-width:none}
+  .cta{padding:110px 0 96px}
+}
+@media(max-width:460px){
+  .nav-cta .xl{display:none}.nav-cta .xs{display:inline}
+  .ms-labels{height:16px}.ms-labels .lg{display:none}
+  .steps{gap:6px}.opt strong{font-size:.76rem;min-height:2.5em;display:flex;align-items:center;justify-content:center}.opt{padding:4px 4px 10px}
+  .step h3{font-size:.6rem;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step h3 small{display:none}
+  .row{gap:10px}.game-body .row .thumb{width:40px;height:40px;border-radius:11px}.addbtn{min-width:62px;padding:0 10px}
+  .packs{gap:6px}.pack small{font-size:.66rem}
+  .tiles{grid-template-columns:1fr}
+  .tray-price{margin-left:0;width:100%;text-align:left}
+  .foot{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}.marquee-track{animation:none}}
+</style>
+<style>
+body>main>section:not(.level),body>footer,.marquee{display:none!important}
+#level-cart{padding-top:28px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- interface icons -->
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.6 3.8 8.2 4.6 9.2 8 12 8zM12 8s1.4-4.2 3.8-3.4S14.8 8 12 8z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="18" cy="20.5" r="1.2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5 2.5 7.2 12 12l9.5-4.8z"/><path d="m2.5 12 9.5 4.8 9.5-4.8"/><path d="m2.5 16.8 9.5 4.7 9.5-4.7"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 7.8 12 3 3 7.8v8.4l9 4.8 9-4.8z"/><path d="m3 7.8 9 4.8 9-4.8M12 12.6V21"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M16 5h3v2a3 3 0 0 1-3 3M8 5H5v2a3 3 0 0 0 3 3M12 13v4M8 20.5h8M9.5 17h5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.2 6.2a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="i-prog" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M6 12h7" stroke-width="2.8"/></symbol>
+  <!-- product icons -->
+  <symbol id="p-hoodie" viewBox="0 0 24 24"><path d="M8.5 3.5 4 6.5v6h3V21h10v-8.5h3v-6l-4.5-3"/><path d="M8.5 3.5c0 2.2 1.6 4 3.5 4s3.5-1.8 3.5-4M9.5 16h5"/></symbol>
+  <symbol id="p-cap" viewBox="0 0 24 24"><path d="M4.5 16a7.5 7.5 0 0 1 15 0v.5h-15z"/><path d="M19.5 16.5h2.5M12 8.5v-1"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 24 24"><path d="M5 8.5h11V15a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5v2.5M12.5 3.5v2.5"/></symbol>
+  <symbol id="p-socks" viewBox="0 0 24 24"><path d="M9 3h6v8.5l-4.6 6.3a3.2 3.2 0 0 1-5.2-3.7L9 9z"/><path d="M9 6.5h6"/></symbol>
+  <symbol id="p-tee" viewBox="0 0 24 24"><path d="M8.5 4 4 6.5l1.8 3.6L8 9.2V20h8V9.2l2.2.9L20 6.5 15.5 4"/><path d="M8.5 4c.6 1.4 1.9 2.2 3.5 2.2s2.9-.8 3.5-2.2"/></symbol>
+  <symbol id="p-pouch" viewBox="0 0 24 24"><path d="M7 4h10l-1.2 3L18 10.5V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8.5L8.2 7z"/><path d="M8.2 7h7.6"/><ellipse cx="12" cy="14.5" rx="2" ry="2.8"/></symbol>
+  <symbol id="p-cookie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9h.01M14.5 9.5h.01M10 14.5h.01M14.5 15h.01" stroke-width="2.6"/></symbol>
+  <symbol id="p-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="p-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M7 7h10v3.5a5 5 0 0 1-10 0zM12 15.5V21"/></symbol>
+  <symbol id="p-buds" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="p-pump" viewBox="0 0 24 24"><path d="M8.5 10h7v9.5a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M10.5 10V7h3v3M12 7V4.5h3.5M8.5 14h7"/></symbol>
+  <symbol id="p-dropper" viewBox="0 0 24 24"><path d="M9.5 11h5v8a2.5 2.5 0 0 1-5 0z"/><path d="M10.5 11V8h3v3M11 8V5a1 1 0 0 1 2 0v3"/></symbol>
+  <symbol id="p-jar" viewBox="0 0 24 24"><path d="M5 11h14v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5z"/><rect x="6" y="7" width="12" height="4" rx="1"/><path d="M9 15.5h6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header><nav class="wrap" aria-label="Main">
+  <a class="logo" href="#top"><img src="assets/brix-icon.png" alt="" width="26" height="26">BRIX</a>
+  <div class="links"><a href="#level-cart" aria-current="page">Features</a><a href="pricing.html">Pricing</a></div>
+  <div class="nav-cta"><a class="btn line sm" href="#demo" data-cta="nav-demo"><span class="xl">Book a demo</span><span class="xs">Demo</span></a><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="nav-install"><span class="xl">Install free</span><span class="xs">Install</span></a></div>
+</nav></header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>Turn every cart into a <em>bigger order.</em></h1>
+      <p class="lead">BRIX: Bundles, Packs &amp; Upsells helps Shopify stores show the right products while shoppers buy. Play the demo below, try each feature for yourself, then bring the ones you like to your store.</p>
+      <div class="actions">
+        <a class="btn solid" href="#level-cart" data-cta="hero-play">Start the demo<svg class="i"><use href="#i-arr"/></svg></a>
+        <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="hero-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a>
+      </div>
+      <p class="hero-alt">Prefer a live walkthrough? <a class="tlink" href="#demo" data-cta="hero-demo">Book a demo</a></p>
+    </div>
+    <div class="scene-wrap reveal" id="sceneWrap" role="img" aria-label="Animated example: a store owner asks BRIX AI to raise the cart value. BRIX adds jeans as an upsell, turns on a rewards bar, and the cart unlocks free shipping and a coupon.">
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="hand hand-1">Just ask<br>BRIX AI
+          <svg class="ul" viewBox="0 0 112 12"><path pathLength="1" d="M3 8c22-5 50 2 74-2 11-2 21-2 32 0"/></svg>
+          <svg class="ar" viewBox="0 0 80 60"><path pathLength="1" d="M4 54C10 26 40 8 74 12"/><path pathLength="1" d="M63 4l11 8-11 8"/></svg>
+        </div>
+        <div class="hand hand-2">More ways<br>to lift AOV
+          <svg class="ar" viewBox="0 0 34 52"><path pathLength="1" d="M28 3C6 14 4 32 14 48"/><path pathLength="1" d="M4 40l10 9 9-11"/></svg>
+        </div>
+
+        <div class="phone"><div class="screen">
+          <span class="island"></span>
+          <div class="sbar"><b>9:41</b><span><i></i><i></i><i></i><b></b></span></div>
+          <div class="ph-head"><img src="assets/brix-icon.png" alt="" width="24" height="24"><div><strong>BRIX AI</strong><small>Cart editor</small></div><span class="live"></span></div>
+          <div class="ph-chat">
+            <div class="pm bot">Hi. What should I change in your cart today?</div>
+            <div class="pm me" id="phMe">Change the cart to increase the cart value</div>
+            <div class="pm bot typing" id="phTyping"><i></i><i></i><i></i></div>
+            <div class="pm bot" id="phReply">Done. Here is what I changed:
+              <ul>
+                <li><svg class="i"><use href="#i-check"/></svg>Added jeans as a smart upsell</li>
+                <li><svg class="i"><use href="#i-check"/></svg>Turned on a rewards bar</li>
+                <li><svg class="i"><use href="#i-check"/></svg>BIG15 coupon unlocks at $100</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ph-input"><span class="ph-txt"><span id="phType"></span><i class="caret"></i><span class="ph-ph">Ask BRIX AI anything</span></span><b class="send" id="phSend"><svg class="i"><use href="#i-up"/></svg></b></div>
+        </div></div>
+
+        <div class="float f-reward"><div class="fcard reward">
+          <div class="rw-top"><strong>Spend a little more, <em>unlock a lot</em></strong><span class="gift"><svg class="i"><use href="#i-gift"/></svg></span></div>
+          <div class="rw-ms">
+            <div class="msx" id="ms1"><small><svg class="i lk"><use href="#i-lock"/></svg><svg class="i ck"><use href="#i-check"/></svg>At $75</small><b>Free shipping</b></div>
+            <div class="msx" id="ms2"><small><svg class="i lk"><use href="#i-lock"/></svg><svg class="i ck"><use href="#i-check"/></svg>At $100</small><b>15% off</b></div>
+          </div>
+          <div class="rw-bar"><i id="rwFill"></i></div>
+        </div></div>
+
+        <div class="float f-prod"><div class="fcard prod">
+          <div class="prod-img"><img src="assets/products/dark-jeans.jpg" alt="" width="600" height="600"><span class="added"><svg class="i"><use href="#i-spark"/></svg>Added by AI</span></div>
+          <strong>Jeans in the upsell</strong>
+          <small>Cart value right now</small>
+          <b class="cv" id="cartVal">$62.00</b>
+        </div></div>
+
+        <div class="float f-ways"><div class="fcard ways">
+          <h4><img src="assets/brix-icon.png" alt="" width="18" height="18">Ways BRIX AI lifts AOV</h4>
+          <ul>
+            <li><span class="wi"><svg class="i"><use href="#i-prog"/></svg></span><div><strong>Rewards progress bar</strong><small>Nudges to the next goal</small></div></li>
+            <li><span class="wi"><svg class="i"><use href="#i-cart"/></svg></span><div><strong>Smart upsells</strong><small>Frequently bought together</small></div></li>
+            <li><span class="wi"><svg class="i"><use href="#i-layers"/></svg></span><div><strong>Bundles and packs</strong><small>Bigger combos, better prices</small></div></li>
+            <li><span class="wi"><svg class="i"><use href="#i-tag"/></svg></span><div><strong>Coupons</strong><small>Bigger cart, bigger discount</small></div></li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><strong>6 features</strong><span>Included in every plan</span></div>
+    <div class="kpi"><strong>$0</strong><span>To install, with a free plan</span></div>
+    <div class="kpi"><strong>7 days</strong><span>Free trial on paid plans</span></div>
+    <div class="kpi"><strong>No limit</strong><span>On orders, on any plan</span></div>
+  </div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>AI Bundles</span><span>Custom Packs</span><span>Cart Upsell</span><span>Coupon Slider</span><span>Progress Bar</span><span>Frequently Bought Together</span><span>BRIX AI</span>
+  <span>AI Bundles</span><span>Custom Packs</span><span>Cart Upsell</span><span>Coupon Slider</span><span>Progress Bar</span><span>Frequently Bought Together</span><span>BRIX AI</span>
+</div></div>
+
+<!-- HOW TO PLAY -->
+<section id="play" class="wash"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">How the demo works</div><h2>Six levels. Six features. <em>One bigger order.</em></h2></div>
+    <p>Each level is a BRIX feature in a sample store. Finish a level to unlock a badge, and watch the demo order grow. Play in any order.</p>
+  </div>
+  <div class="steps3">
+    <div class="step3 reveal"><span class="n">01</span><h3>Play a level</h3><p>Tap, pick and add, just like a shopper would.</p></div>
+    <div class="step3 reveal"><span class="n">02</span><h3>Unlock badges</h3><p>Every level you finish unlocks a badge and grows the demo order.</p></div>
+    <div class="step3 reveal"><span class="n">03</span><h3>Beat the boss</h3><p>Find the plan that fits your store.</p></div>
+  </div>
+  <div class="classes-head"><h3>Or start with your store type</h3></div>
+  <div class="classes">
+    <a class="class reveal" href="#level-combo" data-cta="class-fashion"><span class="thumb lg"><svg class="i"><use href="#p-tee"/></svg></span><h3>Fashion</h3><p>Sell a top, pants and a bag as one full look.</p><span class="tags"><i>AI Bundles</i><i>Bought Together</i></span><span class="go">Combo Builder<svg class="i"><use href="#i-arr"/></svg></span></a>
+    <a class="class reveal" href="#level-match" data-cta="class-beauty"><span class="thumb lg"><svg class="i"><use href="#p-pump"/></svg></span><h3>Beauty</h3><p>Put a face wash, serum and cream together for daily skin care.</p><span class="tags"><i>Bought Together</i><i>AI Bundles</i></span><span class="go">Match Maker<svg class="i"><use href="#i-arr"/></svg></span></a>
+    <a class="class reveal" href="#level-pack" data-cta="class-food"><span class="thumb lg"><svg class="i"><use href="#p-cookie"/></svg></span><h3>Food</h3><p>Let shoppers pick their favorite flavors or buy a bigger pack.</p><span class="tags"><i>Custom Packs</i><i>Progress Bar</i></span><span class="go">Pack Picker<svg class="i"><use href="#i-arr"/></svg></span></a>
+    <a class="class reveal" href="#level-cart" data-cta="class-electronics"><span class="thumb lg"><svg class="i"><use href="#p-buds"/></svg></span><h3>Electronics</h3><p>Show a case or charger that works with a phone.</p><span class="tags"><i>Cart Upsell</i><i>Bought Together</i></span><span class="go">Cart Arena<svg class="i"><use href="#i-arr"/></svg></span></a>
+  </div>
+  <noscript><p style="margin-top:28px;text-align:center">Turn on JavaScript to play the demo levels.</p></noscript>
+</div></section>
+
+<!-- LEVEL 1 -->
+<section class="level" id="level-cart" data-level="cart"><div class="wrap level-grid">
+  <div class="level-info">
+    <div class="level-tag"><span class="lvl">Level 01<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <div class="feat">Cart Arena Ã‚Â· Cart upsell + progress bar</div>
+    <h2>AI cart upsell with a <em>coupon slider.</em></h2>
+    <p class="intro">The cart shows more products and a coupon slider before shoppers pay. A progress bar shows how close they are to a reward, and an announcement bar shows your store message.</p>
+    <div class="mission"><b>Mission</b><p>Help this shopper unlock free shipping and save with a coupon.</p></div>
+    <ul class="goals">
+      <li data-goal="cart-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add an AI pick to the cart</span></li>
+      <li data-goal="cart-goal"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Fill the progress bar to free shipping</span></li>
+      <li data-goal="cart-coupon"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Apply a coupon from the slider</span></li>
+    </ul>
+    <div class="facts2">
+      <div><b>Why it helps</b><p>Shoppers can add a useful item and find a coupon without leaving the cart. They also see how much more to add for a reward.</p></div>
+      <div><b>Example</b><p>A shopper has a hoodie in the cart, sees a matching cap and picks a coupon.</p></div>
+    </div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l1-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l1-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+  </div>
+  <div class="stage level-cart-stage reveal">
+    <div class="game" id="cartGame">
+      <div class="announce" id="announce">Free shipping on orders over $75 this week</div>
+      <div class="game-body">
+        <div class="cart-head"><h3>Your cart</h3><span class="chip">Demo store</span></div>
+        <div class="lines" id="cartLines"></div>
+        <div class="prog">
+          <div class="prog-msg" id="progMsg" aria-live="polite"></div>
+          <div class="track"><i id="cartFill"></i><span class="ms" id="msShip" style="left:75%" aria-hidden="true"><svg class="i"><use href="#i-truck"/></svg></span><span class="ms" id="msTop" style="left:100%" aria-hidden="true"><svg class="i"><use href="#i-gift"/></svg></span></div>
+          <div class="ms-labels" aria-hidden="true"><span style="left:75%"><b>$75</b><span class="lg">Free shipping</span></span><span class="end" style="left:100%"><b>$100</b><span class="lg">BIG15</span></span></div>
+        </div>
+        <div class="sub-h"><span>AI picks for this cart</span></div>
+        <div id="upsells"></div>
+        <div class="sub-h"><span>Coupons for you</span><span>Swipe</span></div>
+        <div class="coupons" id="coupons" role="list" tabindex="0" aria-label="Coupon slider"></div>
+        <p class="cpn-note" id="cpnNote" aria-live="polite"></p>
+        <div class="sum">
+          <div><span>Subtotal</span><span id="sumSub">$48</span></div>
+          <div><span>Coupon</span><span id="sumDisc">None</span></div>
+          <div><span>Shipping</span><span id="sumShip">$6.95</span></div>
+          <div class="tot"><span>Total</span><span id="sumTot">$54.95</span></div>
+        </div>
+        <button class="pay" id="payBtn" type="button">Checkout</button>
+        <p class="paynote" id="payNote" hidden>This is a demo checkout. <a href="https://apps.shopify.com/thebrix-io" data-install data-cta="l1-checkout-install">Get this cart in your store</a></p>
+      </div>
+    </div>
+    <p class="note">Sample products and prices</p>
+  </div>
+</div></section>
+
+<!-- LEVEL 2 -->
+<section class="level flip" id="level-combo" data-level="combo"><div class="wrap level-grid">
+  <div class="level-info">
+    <div class="level-tag"><span class="lvl">Level 02<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <div class="feat">Combo Builder Ã‚Â· AI Bundles</div>
+    <h2>Let shoppers build <em>their own combo.</em></h2>
+    <p class="intro">Shoppers pick products from different collections and make their own combo.</p>
+    <div class="mission"><b>Mission</b><p>Build one full look: a top, a bottom and an accessory. Follow the AI pick if you like.</p></div>
+    <ul class="goals">
+      <li data-goal="combo-pick"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Pick one item from each collection</span></li>
+      <li data-goal="combo-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add the bundle to the cart</span></li>
+    </ul>
+    <div class="facts2">
+      <div><b>Why it helps</b><p>Shoppers get to choose what they like and enjoy your bundle discount.</p></div>
+      <div><b>Example</b><p>A shopper picks a top, pants and a bag to make one full look.</p></div>
+    </div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l2-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l2-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+  </div>
+  <div class="stage reveal">
+    <div class="game">
+      <div class="game-bar"><span class="dots"><i></i><i></i><i></i></span><span>Build your combo</span><span class="chip" id="comboMeter">0/3 picked</span></div>
+      <div class="game-body">
+        <div class="steps" id="comboSteps"></div>
+        <div class="tray">
+          <span class="slot" data-slot="0">1</span><span class="plus">+</span><span class="slot" data-slot="1">2</span><span class="plus">+</span><span class="slot" data-slot="2">3</span>
+          <div class="tray-price" id="comboPrice" aria-live="polite"></div>
+        </div>
+        <button class="pay" id="comboAdd" type="button" disabled>Add bundle to cart</button>
+      </div>
+    </div>
+    <p class="note">Sample products, prices and a sample 15% bundle discount</p>
+  </div>
+</div></section>
+
+<!-- LEVEL 3 -->
+<section class="level" id="level-pack" data-level="pack"><div class="wrap level-grid">
+  <div class="level-info">
+    <div class="level-tag"><span class="lvl">Level 03<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <div class="feat">Pack Picker Ã‚Â· Custom Packs</div>
+    <h2>Custom packs by <em>weight or quantity.</em></h2>
+    <p class="intro">You make packs by weight or by number of items, with a better price for bigger packs.</p>
+    <div class="mission"><b>Mission</b><p>Switch between weight and quantity, then add the pack you like best.</p></div>
+    <ul class="goals">
+      <li data-goal="pack-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add a pack to the cart</span></li>
+    </ul>
+    <div class="facts2">
+      <div><b>Why it helps</b><p>Shoppers can pick the size that suits them and save.</p></div>
+      <div><b>Example</b><p>A food store offers 250 g, 500 g and 1 kg packs.</p></div>
+    </div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l3-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l3-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+  </div>
+  <div class="stage reveal">
+    <div class="game">
+      <div class="game-bar"><span class="dots"><i></i><i></i><i></i></span><span>Pick your pack</span><span class="chip">Demo store</span></div>
+      <div class="game-body">
+        <div class="seg" role="group" aria-label="Pack type"><button type="button" data-mode="weight" aria-pressed="true">By weight</button><button type="button" data-mode="qty" aria-pressed="false">By quantity</button></div>
+        <div class="pack-title" id="packTitle"></div>
+        <div class="packs" id="packs"></div>
+        <div class="pack-sum" id="packSum" aria-live="polite"></div>
+        <button class="pay" id="packAdd" type="button" disabled>Add pack to cart</button>
+      </div>
+    </div>
+    <p class="note">Sample products and prices</p>
+  </div>
+</div></section>
+
+<!-- MID BAND -->
+<section class="band dark" aria-label="Get started"><div class="wrap">
+  <div class="eyebrow">Halfway point</div>
+  <h2>Every feature you are playing is in <em>every plan.</em></h2>
+  <p>You have finished <b data-levels>0 of 6</b> levels so far. Even the Free plan has every feature.</p>
+  <div class="actions"><a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="band-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="band-demo">Book a demo</a></div>
+</div></section>
+
+<!-- LEVEL 4 -->
+<section class="level flip" id="level-match" data-level="match"><div class="wrap level-grid">
+  <div class="level-info">
+    <div class="level-tag"><span class="lvl">Level 04<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <div class="feat">Match Maker Ã‚Â· Frequently Bought Together</div>
+    <h2>AI based <em>Frequently Bought Together.</em></h2>
+    <p class="intro">Matching items show on product pages and cart pages.</p>
+    <div class="mission"><b>Mission</b><p>Think like BRIX AI: find the items that go well together. Two quick rounds.</p></div>
+    <ul class="goals">
+      <li data-goal="match-1"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Round 1: match the phone</span></li>
+      <li data-goal="match-2"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Round 2: match the face wash</span></li>
+      <li data-goal="match-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add the set to the cart</span></li>
+    </ul>
+    <div class="facts2">
+      <div><b>Why it helps</b><p>Shoppers can quickly see what goes well together.</p></div>
+      <div><b>Example</b><p>A beauty store shows a serum and cream next to a face wash.</p></div>
+    </div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l4-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l4-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+  </div>
+  <div class="stage reveal">
+    <div class="game">
+      <div class="game-bar"><span class="dots"><i></i><i></i><i></i></span><span id="roundLbl">Round 1 of 2</span><span class="chip">Demo store</span></div>
+      <div class="game-body">
+        <div id="matchPlay">
+          <div class="viewing"><span class="thumb" id="viewEm" aria-hidden="true"></span><div><small>Shopper is viewing</small><strong id="viewName">Phone</strong></div></div>
+          <p class="prompt" id="matchPrompt"></p>
+          <div class="tiles" id="tiles"></div>
+          <p class="match-msg" id="matchMsg" aria-live="polite"></p>
+        </div>
+        <div class="fbt" id="fbt" hidden>
+          <div class="fbt-head"><h3>Frequently Bought Together</h3><span class="chip">What shoppers see</span></div>
+          <div class="fbt-items" id="fbtItems"></div>
+          <div class="fbt-total"><span>Total</span><b id="fbtTotal">$56</b></div>
+          <button class="pay" id="fbtAdd" type="button">Add all 3 to cart</button>
+          <button class="textbtn" id="matchReplay" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Sample products and prices</p>
+  </div>
+</div></section>
+
+<!-- LEVEL 5 -->
+<section class="level" id="level-ai" data-level="ai"><div class="wrap level-grid">
+  <div class="level-info">
+    <div class="level-tag"><span class="lvl">Level 05<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <div class="feat">Ask BRIX AI Ã‚Â· Prompt based updates</div>
+    <h2>Set it up with <em>one prompt.</em></h2>
+    <p class="intro">You type what you want to set up or change, and BRIX AI helps you do it.</p>
+    <div class="mission"><b>Mission</b><p>Tap a prompt or type your own idea. Then review the draft.</p></div>
+    <ul class="goals">
+      <li data-goal="ai-ask"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Ask BRIX AI for an offer</span></li>
+      <li data-goal="ai-review"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Review the draft</span></li>
+    </ul>
+    <div class="facts2">
+      <div><b>Why it helps</b><p>You have a simple place to start.</p></div>
+      <div><b>Example</b><p>You type: Make a skin care bundle with my face wash, serum and cream.</p></div>
+    </div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l5-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l5-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+  </div>
+  <div class="stage reveal">
+    <div class="game">
+      <div class="game-bar"><span class="dots"><i></i><i></i><i></i></span><span>BRIX AI</span><span class="chip">Demo</span></div>
+      <div class="game-body">
+        <div class="chat" id="chat" aria-live="polite"><div class="msg bot">Hi. Tell me what you want to set up or change, and I will make a draft for you to check.</div></div>
+        <div class="chips" id="aiChips">
+          <button class="chip-btn" type="button" data-prompt="Make a skin care bundle with my face wash, serum and cream">Make a skin care bundle</button>
+          <button class="chip-btn" type="button" data-prompt="Show a free shipping bar at $75">Free shipping bar at $75</button>
+          <button class="chip-btn" type="button" data-prompt="Add a 10% coupon for orders over $90">10% coupon over $90</button>
+        </div>
+        <form class="ask" id="askForm"><label class="sr" for="askInput">Your idea for BRIX AI</label><input id="askInput" maxlength="140" placeholder="Or type your own ideaÃ¢â‚¬Â¦" autocomplete="off"><button class="btn solid sm" type="submit">Ask</button></form>
+      </div>
+    </div>
+    <p class="note">Sample replies</p>
+  </div>
+</div></section>
+
+<!-- BOSS -->
+<section class="level boss-sec dark" id="level-boss" data-level="boss"><div class="wrap level-grid">
+  <div class="level-info">
+    <div class="level-tag"><span class="lvl">Level 06<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <div class="feat">Boss level Ã‚Â· Plan Finder</div>
+    <h2>Beat the boss. <em>Find your plan.</em></h2>
+    <p class="intro">Answer three quick questions. Every plan has all features, so your pick only depends on your orders and the watermark.</p>
+    <div class="mission"><b>Mission</b><p>Each answer is a hit. Bring the Pricing Puzzle to 0 HP.</p></div>
+    <ul class="goals">
+      <li data-goal="boss-done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Defeat the Pricing Puzzle</span></li>
+    </ul>
+    <div class="level-cta"><a class="btn inv sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="boss-side-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost sm" href="#demo" data-cta="boss-side-demo">Book a demo</a></div>
+  </div>
+  <div class="reveal">
+    <div class="boss" id="boss">
+      <div class="boss-hp"><span class="boss-face" aria-hidden="true"><svg class="i"><use href="#i-target"/></svg></span><div class="hp"><div class="hp-top"><strong>The Pricing Puzzle</strong><span id="hpTxt">HP 100%</span></div><div class="hp-bar"><i id="hpFill"></i></div></div></div>
+      <div id="bossQ"></div>
+      <div id="bossResult" class="result" hidden></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">How it works</div><h2>From demo to your store in <em>three moves.</em></h2></div>
+    <p>Many shoppers buy one item and leave. BRIX helps you show the right products while they shop. This can help you increase your average order value: the average amount a shopper spends in one order.</p>
+  </div>
+  <div class="moves">
+    <div class="move reveal"><span class="n">01</span><h3>Install the app</h3><p>Add BRIX to your Shopify store.</p></div>
+    <div class="move reveal"><span class="n">02</span><h3>Make your offer</h3><p>Pick your products and set your offer. You can also tell BRIX AI your idea.</p></div>
+    <div class="move reveal"><span class="n">03</span><h3>Go live</h3><p>Check your offer, then show it to shoppers.</p></div>
+  </div>
+  <div class="center-cta"><a class="btn solid" href="https://apps.shopify.com/thebrix-io" data-install data-cta="how-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line" href="#demo" data-cta="how-demo">Book a demo</a></div>
+</div></section>
+
+<!-- PRICING -->
+<section id="pricing" class="wash"><div class="wrap">
+  <div class="center-head"><div class="eyebrow">Pricing</div><h2>Simple pricing. <em>Every feature, every plan.</em></h2><p>Start free, then choose a plan as your store grows.</p></div>
+  <div class="plans" id="plans">
+    <article class="plan" data-plan="free">
+      <h3>Free</h3><div class="amt">Free to install</div><div class="sub">No charge for your first 20 orders a month. Then 0.8% commission only on orders using BRIX features below.</div>
+      <p class="charge"><b>Features</b></p>
+      <p class="wm">Ã¢Å“â€œ &nbsp; AI Bundles - Build Your Own Combo<br>Ã¢Å“â€œ &nbsp; Custom Packs by Weight or Quantity<br>Ã¢Å“â€œ &nbsp; AI Cart Upsell with Coupon Slider<br>Ã¢Å“â€œ &nbsp; Show Progress Bar &amp; Announcement Bar<br>Ã¢Å“â€œ &nbsp; FBT, Coupons - For Product &amp; Cart Pages<br>Ã¢Å“â€œ &nbsp; AI prompt based feature updates<br>Ã¢Å“â€œ &nbsp; Shows a Ã¢â‚¬Å“Powered by BRIXÃ¢â‚¬Â watermark</p>
+      <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="plan-free">Switch to Free</a>
+    </article>
+    <article class="plan hot" data-plan="starter" data-m="29" data-y="290">
+      <span class="badge">Current</span>
+      <h3>Starter</h3><div class="amt">$29<span>/ month</span></div><div class="sub">or $290/year and save 17%</div>
+      <p class="charge"><b>Features</b></p>
+      <p class="wm">Ã¢Å“â€œ &nbsp; Unlimited orders. No extra charges.<br>Ã¢Å“â€œ &nbsp; AI Bundles - Build Your Own Combo<br>Ã¢Å“â€œ &nbsp; Custom Packs by Weight or Quantity<br>Ã¢Å“â€œ &nbsp; AI Cart Upsell with Coupon Slider<br>Ã¢Å“â€œ &nbsp; Show Progress Bar &amp; Announcement Bar<br>Ã¢Å“â€œ &nbsp; FBT, Coupons - For Product &amp; Cart Pages<br>Ã¢Å“â€œ &nbsp; AI prompt based feature updates<br>Ã¢Å“â€œ &nbsp; No Ã¢â‚¬Å“Powered by BRIXÃ¢â‚¬Â watermark</p>
+      <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="plan-starter-year">Pay yearly: $290</a>
+      <p class="price-note">7-day free trial</p>
+    </article>
+  </div>
+  <p class="price-note">Recurring charges are billed every 30 days. <a class="tlink" href="pricing.html">See pricing details</a></p>
+  <div class="plan-help"><span>Not sure which plan?</span><a class="tlink" href="#level-boss" data-cta="pricing-boss">Play the Plan Finder</a><a class="tlink" href="#demo" data-cta="pricing-demo">Book a demo</a></div>
+</div></section>
+
+<!-- BOOK A DEMO -->
+<section id="demo"><div class="wrap demo-grid">
+  <div>
+    <div class="level-tag"><span class="lvl">Bonus quest</span><span class="donec" id="demoDone"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <h2>See BRIX live on a store <em>like yours.</em></h2>
+    <p style="margin-top:20px;font-size:1.05rem">Get a live walkthrough with the BRIX team. Bring your questions.</p>
+    <ul class="checks">
+      <li><svg class="i"><use href="#i-check"/></svg>See each feature on a Shopify store</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Get help picking your first offer</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Ask about plans, order charges and setup</li>
+    </ul>
+    <div class="self"><p>Rather try it yourself first?</p><a class="btn solid" href="https://apps.shopify.com/thebrix-io" data-install data-cta="demo-side-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a></div>
+  </div>
+  <form class="form reveal" id="demoForm" novalidate>
+    <div id="formIn">
+      <div class="two-f">
+        <div class="field"><label for="dName">Your name *</label><input id="dName" name="name" autocomplete="name" aria-describedby="eName"><p class="err" id="eName"></p></div>
+        <div class="field"><label for="dEmail">Work email *</label><input id="dEmail" name="email" type="email" autocomplete="email" aria-describedby="eEmail"><p class="err" id="eEmail"></p></div>
+      </div>
+      <div class="field"><label for="dStore">Store URL</label><input id="dStore" name="store" placeholder="yourstore.myshopify.com" autocomplete="url"></div>
+      <div class="field"><span class="lbl" id="lFeat">What do you want to see?</span>
+        <div class="pick" role="group" aria-labelledby="lFeat" id="dFeat">
+          <button type="button" aria-pressed="false">AI Bundles</button><button type="button" aria-pressed="false">Custom Packs</button><button type="button" aria-pressed="false">Cart Upsell</button><button type="button" aria-pressed="false">Progress Bar</button><button type="button" aria-pressed="false">Bought Together</button><button type="button" aria-pressed="false">BRIX AI</button>
+        </div>
+      </div>
+      <div class="field"><span class="lbl" id="lDay">Pick a day *</span><div class="pick days" role="group" aria-labelledby="lDay" id="dDays"></div><p class="err" id="eDay"></p></div>
+      <div class="field"><span class="lbl" id="lTime">Pick a time *</span>
+        <div class="pick" role="group" aria-labelledby="lTime" id="dTime"><button type="button" aria-pressed="false" data-time="Morning">Morning</button><button type="button" aria-pressed="false" data-time="Afternoon">Afternoon</button><button type="button" aria-pressed="false" data-time="Evening">Evening</button></div>
+        <p class="tz">Times are in your time zone: <b id="tz">your local time</b></p><p class="err" id="eTime"></p>
+      </div>
+      <button class="btn solid full" type="submit" id="demoSubmit">Request my demo<svg class="i"><use href="#i-arr"/></svg></button>
+    </div>
+    <div class="success" id="demoSuccess" role="status" hidden>
+      <div class="ok-big" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
+      <h3>Demo request ready</h3>
+      <p id="successMsg"></p>
+      <a class="btn solid" href="https://apps.shopify.com/thebrix-io" data-install data-cta="demo-success-install">While you wait: install free<svg class="i ne"><use href="#i-ne"/></svg></a>
+    </div>
+  </form>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" class="wash"><div class="wrap faq-grid">
+  <div class="faq-side">
+    <div class="eyebrow">FAQ</div>
+    <h2>Common <em>questions.</em></h2>
+    <p>Something else on your mind? Write to <a class="tlink" href="mailto:support@brixupsell.thebrix.io">support@brixupsell.thebrix.io</a> or book a demo.</p>
+    <a class="btn line" href="#demo" data-cta="faq-demo">Book a demo</a>
+  </div>
+  <div>
+    <details open><summary>What is a product bundle?<svg class="i"><use href="#i-plus"/></svg></summary><p>A product bundle is a group of products that shoppers buy together.</p></details>
+    <details><summary>What is an upsell in this app?<svg class="i"><use href="#i-plus"/></svg></summary><p>It is when you show shoppers more products that they may want to add to their order.</p></details>
+    <details><summary>Is the game on this page the real app?<svg class="i"><use href="#i-plus"/></svg></summary><p>No. The levels on this page are a demo with sample products and prices. Install BRIX to set up real offers in your store, or book a demo to see the app.</p></details>
+    <details><summary>Is there a free plan?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. Free includes every feature. Your first 20 orders each month are free; after that, a 0.8% commission applies only to orders using BRIX features.</p></details>
+    <details><summary>Which plan has bundles and packs?<svg class="i"><use href="#i-plus"/></svg></summary><p>Both Free and Starter include AI Bundles and Custom Packs.</p></details>
+    <details><summary>Which plan has Frequently Bought Together and BRIX AI?<svg class="i"><use href="#i-plus"/></svg></summary><p>Both plans include Frequently Bought Together and BRIX AI.</p></details>
+    <details><summary>Is there an order limit?<svg class="i"><use href="#i-plus"/></svg></summary><p>Starter includes unlimited orders with no extra charges. Free includes the first 20 orders each month, then charges 0.8% only on orders using BRIX features.</p></details>
+    <details><summary>Can shoppers pick products from different collections?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. They can use the bundle builder to make their own combo.</p></details>
+    <details><summary>Can I pay each year?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. Starter is $290 billed yearly, saving 17% compared with monthly billing.</p></details>
+    <details><summary>Do paid plans show the BRIX watermark?<svg class="i"><use href="#i-plus"/></svg></summary><p>Starter does not show the Ã¢â‚¬Å“Powered by BRIXÃ¢â‚¬Â watermark. The Free plan does.</p></details>
+    <details><summary>Are there extra charges?<svg class="i"><use href="#i-plus"/></svg></summary><p>Free has a 0.8% commission after the first 20 orders, only on orders using BRIX features. Starter has no extra order charges.</p></details>
+    <details><summary>Will I sell more with BRIX?<svg class="i"><use href="#i-plus"/></svg></summary><p>It helps you show more products to shoppers. Sales depend on your products, prices and offers.</p></details>
+    <details><summary>How do I book a demo?<svg class="i"><use href="#i-plus"/></svg></summary><p>Fill in the form in the Book a Demo section above. We will reply by email to confirm a time.</p></details>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="cta dark"><div class="wrap">
+  <h2>Your store is the <em>next level.</em></h2>
+  <p>Start free with every feature. Pick a paid plan when your orders grow.</p>
+  <div class="actions"><a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="final-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="final-demo">Book a live demo</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><span class="flogo"><img src="assets/brix-icon.png" alt="" width="24" height="24">BRIX</span><p>BRIX: Bundles, Packs &amp; Upsells is a Shopify app for product bundles, packs and upsell offers.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#play" aria-current="page">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://apps.shopify.com/thebrix-io" data-install data-cta="footer-install">Install on Shopify</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="mailto:support@brixupsell.thebrix.io">Support</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></div>
+    <div><h4>Also from BRIX</h4><ul><li><a href="https://thebrix.io" rel="noopener">BRIX</a></li><li><a href="https://apps.shopify.com/brix-tryon" rel="noopener">BRIX TryOn</a></li><li><a href="https://connect.thebrix.io" rel="noopener">BRIX Connect</a></li></ul></div>
+  </div>
+  <div class="foot-b"><span>support@brixupsell.thebrix.io</span><button class="reset" type="button" id="resetQuest">Reset my demo progress</button></div>
+</div></footer>
+
+<div class="toasts" id="toasts"></div>
+<div class="sr" id="srLive" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<dialog class="legend" id="legend" aria-labelledby="legendTitle">
+  <div class="legend-in">
+    <div class="trophy" aria-hidden="true"><svg class="i"><use href="#i-trophy"/></svg></div>
+    <h2 id="legendTitle">You are an <em>AOV Legend.</em></h2>
+    <p>You played every BRIX feature. Your demo order grew from <b>$48</b> to <b data-order>$48</b>.</p>
+    <p style="margin-top:8px">Now give your own shoppers the same experience.</p>
+    <div class="actions"><a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="legend-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="legend-demo" id="legendDemo">Book a demo</a></div>
+    <button class="textbtn" type="button" id="legendClose">Keep exploring</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  document.documentElement.classList.replace('no-js', 'js');
+
+  /* ---------- Settings: change these when you go live ---------- */
+  const CONFIG = {
+    installUrl: 'https://apps.shopify.com/thebrix-io',
+    demoUrl: '',       // Optional booking page (for example a Calendly link). If set, the demo form opens it.
+    demoEndpoint: '',  // Optional URL that takes a JSON POST of the demo form (CRM, form service).
+    demoEmail: 'support@brixupsell.thebrix.io', // Used when neither of the two above is set.
+    storageKey: 'brix-quest-v1'
+  };
+
+  /* ---------- Helpers ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const money = n => { const v = Math.round(n * 100) / 100; return '$' + (Number.isInteger(v) ? v : v.toFixed(2)); };
+  const ICON = id => '<svg class="i" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  window.dataLayer = window.dataLayer || [];
+  const track = (event, data) => { try { window.dataLayer.push(Object.assign({ event }, data || {})); } catch (e) { /* ignore */ } };
+
+  /* ---------- Quest model ---------- */
+  const LEVELS = [
+    { id: 'cart', n: 1, feature: 'AI cart upsell', badge: 'Cart Champion', goals: ['cart-add', 'cart-goal', 'cart-coupon'] },
+    { id: 'combo', n: 2, feature: 'AI bundles', badge: 'Combo Crafter', goals: ['combo-pick', 'combo-add'] },
+    { id: 'pack', n: 3, feature: 'Custom packs', badge: 'Pack Master', goals: ['pack-add'] },
+    { id: 'match', n: 4, feature: 'Frequently Bought Together', badge: 'Perfect Match', goals: ['match-1', 'match-2', 'match-add'] },
+    { id: 'ai', n: 5, feature: 'BRIX AI prompts', badge: 'AI Whisperer', goals: ['ai-ask', 'ai-review'] },
+    { id: 'boss', n: 6, feature: 'Plan finder', badge: 'Plan Boss', goals: ['boss-done'] }
+  ];
+  // Every goal on the page; 'demo' is the bonus for booking a demo.
+  const GOALS = new Set(LEVELS.flatMap(l => l.goals).concat('demo'));
+  const BASE_ORDER = 48;
+
+  const fresh = () => ({ done: {}, adds: {}, legend: false, plan: null });
+  let state = (() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(CONFIG.storageKey) || 'null');
+      if (s && typeof s.done === 'object') return Object.assign(fresh(), s);
+    } catch (e) { /* ignore */ }
+    return fresh();
+  })();
+  const save = () => { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); } catch (e) { /* ignore */ } };
+
+  const levelDone = l => l.goals.every(k => state.done[k]);
+  const levelsDone = () => LEVELS.filter(levelDone).length;
+  const orderValue = () => BASE_ORDER + Object.values(state.adds).reduce((a, b) => a + b, 0);
+  const setAdd = (key, amt) => { state.adds[key] = amt; save(); renderOrder(); };
+  const delAdd = key => { delete state.adds[key]; save(); renderOrder(); };
+  const announce = msg => { const s = $('#srLive'); s.textContent = ''; setTimeout(() => { s.textContent = msg; }, 50); };
+
+  function award(key, from) {
+    if (state.done[key] || !GOALS.has(key)) return;
+    state.done[key] = 1;
+    save();
+    floatDone(from);
+    track('brix_quest', { quest_step: key, levels_done: levelsDone() });
+    const lvl = LEVELS.find(l => l.goals.includes(key));
+    let msg = 'Goal done.';
+    if (lvl && levelDone(lvl)) {
+      toast({ ico: 'i-trophy', title: 'Badge unlocked: ' + lvl.badge, text: 'Level ' + lvl.n + ', ' + lvl.feature + ', is complete. Want it in your store?', cta: true });
+      confetti();
+      msg += ' Badge unlocked: ' + lvl.badge + '.';
+    }
+    if (key === 'demo') toast({ ico: 'i-cal', title: 'Bonus quest complete', text: 'Thanks for booking a demo.' });
+    announce(msg);
+    render();
+    if (!state.legend && LEVELS.every(levelDone)) {
+      state.legend = true;
+      save();
+      setTimeout(openLegend, 1500);
+    }
+  }
+
+  /* ---------- Progress rendering ---------- */
+  // Counts the demo order up to its new value. Each call cancels the one before,
+  // and starts from the number on screen, so quick clicks never show a wrong total.
+  let shownOrder = orderValue(), orderAnim = 0;
+  function renderOrder() {
+    const target = orderValue(), from = shownOrder, els = $$('[data-order]'), id = ++orderAnim;
+    const paint = v => { shownOrder = v; els.forEach(e => { e.textContent = money(v); }); };
+    if (reduceMotion || from === target) { paint(target); return; }
+    let t0 = null;
+    const step = t => {
+      if (id !== orderAnim) return;
+      if (t0 === null) t0 = t;
+      const p = Math.min(1, Math.max(0, (t - t0) / 700));
+      if (p < 1) { paint(Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)))); requestAnimationFrame(step); }
+      else paint(target);
+    };
+    requestAnimationFrame(step);
+    // Animation frames pause in hidden tabs; make sure the final value always lands.
+    setTimeout(() => { if (id === orderAnim) { orderAnim++; paint(target); } }, 900);
+  }
+
+  function render() {
+    const n = levelsDone();
+    $$('[data-levels]').forEach(e => { e.textContent = n + ' of ' + LEVELS.length; });
+    LEVELS.forEach(l => {
+      const done = levelDone(l);
+      $('#level-' + l.id).classList.toggle('is-done', done);
+    });
+    $$('[data-goal]').forEach(li => li.classList.toggle('done', !!state.done[li.dataset.goal]));
+    $('#demoDone').style.display = state.done.demo ? 'inline-flex' : '';
+    $$('.plan').forEach(p => p.classList.toggle('picked', p.dataset.plan === state.plan));
+    renderOrder();
+  }
+
+  /* ---------- Feedback ---------- */
+  function floatDone(from) {
+    const r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    const f = el('span', 'donef');
+    f.innerHTML = ICON('i-check') + 'Done';
+    const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2;
+    const y = r && r.height ? r.top - 10 : innerHeight / 2;
+    f.style.left = Math.min(innerWidth - 50, Math.max(50, x)) + 'px';
+    f.style.top = Math.min(innerHeight - 90, Math.max(90, y)) + 'px';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1350);
+  }
+
+  function toast({ ico, title, text, cta }) {
+    const t = el('div', 'toast');
+    const ic = el('span', 't-ico'); ic.innerHTML = ICON(ico);
+    const body = el('div');
+    body.append(el('strong', '', title), el('p', '', text));
+    if (cta) {
+      const row = el('div', 't-cta');
+      const a1 = el('a', '', 'Install free');
+      a1.href = CONFIG.installUrl; a1.target = '_blank'; a1.rel = 'noopener'; a1.dataset.cta = 'toast-install';
+      const a2 = el('a', '', 'Book a demo');
+      a2.href = '#demo'; a2.dataset.cta = 'toast-demo';
+      row.append(a1, a2);
+      body.append(row);
+    }
+    const x = el('button', 't-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close message'); x.innerHTML = ICON('i-x');
+    t.append(ic, body, x);
+    const box = $('#toasts');
+    box.append(t);
+    const close = () => { t.classList.add('out'); setTimeout(() => t.remove(), 300); };
+    x.addEventListener('click', close);
+    setTimeout(close, cta ? 6500 : 4000);
+    const all = $$('.toast', box);
+    if (all.length > 3) all[0].remove();
+  }
+
+  const cv = $('#confetti'), cx = cv.getContext('2d');
+  let parts = [], raf = 0;
+  function confetti() {
+    if (reduceMotion) return;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colors = ['#0a0a0a', '#0a0a0a', '#404040', '#8a8a8a', '#c4c4c4'];
+    for (let i = 0; i < 110; i++) {
+      parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 260, y: innerHeight * .4, vx: (Math.random() - .5) * 14, vy: -Math.random() * 12 - 4, w: Math.random() * 5 + 3, h: Math.random() * 10 + 6, r: Math.random() * 6.28, vr: (Math.random() - .5) * .25, c: colors[i % colors.length], life: 0 });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life < 160 && p.y < innerHeight + 30);
+    parts.forEach(p => {
+      p.life++; p.vy += .3; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+      cx.globalAlpha = Math.max(0, 1 - p.life / 160); cx.fillStyle = p.c;
+      cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(tick) : 0;
+  }
+
+  const legend = $('#legend');
+  function openLegend() {
+    renderOrder();
+    if (typeof legend.showModal === 'function') { legend.showModal(); confetti(); }
+    else toast({ ico: 'i-trophy', title: 'You are an AOV Legend', text: 'Your demo order grew to ' + money(orderValue()) + '.', cta: true });
+  }
+  $('#legendClose').addEventListener('click', () => legend.close());
+  $('#legendDemo').addEventListener('click', () => legend.close());
+  legend.addEventListener('click', e => { if (e.target === legend) legend.close(); });
+
+  /* ---------- Level 1: Cart Arena ---------- */
+  const CART = {
+    base: { id: 'hoodie', name: 'Alpine hoodie', note: 'Moss Ã‚Â· M', price: 48, ic: 'p-hoodie', img: 'alpine-hoodie.jpg' },
+    upsells: [
+      { id: 'cap', name: 'Trail cap', note: 'AI pick Ã‚Â· goes with hoodies', price: 24, ic: 'p-cap', img: 'trail-cap.jpg' },
+      { id: 'mug', name: 'Camp mug set', note: 'AI pick Ã‚Â· for the trip', price: 22, ic: 'p-mug', img: 'camp-mug.jpg' },
+      { id: 'socks', name: 'Wool socks', note: 'AI pick Ã‚Â· matches your hoodie', price: 14, ic: 'p-socks', img: 'wool-socks.jpg' }
+    ],
+    coupons: [
+      { code: 'WELCOME5', label: '$5 off', min: 60, type: 'flat', val: 5 },
+      { code: 'SAVE10', label: '10% off', min: 90, type: 'pct', val: 10 },
+      { code: 'BIG15', label: '15% off', min: 100, type: 'pct', val: 15 }
+    ],
+    freeShip: 75, top: 100, shipFee: 6.95
+  };
+  const cart = { added: new Set(), coupon: null };
+  const rowHTML = (p, extra) => '<div class="row"><span class="thumb' + (p.img ? ' product-photo' : '') + '">' +
+    (p.img ? '<img src="assets/products/' + p.img + '" alt="' + p.name + '" width="600" height="600">' : ICON(p.ic)) +
+    '</span><div class="nm">' + p.name + '<small>' + p.note + '</small></div><span class="price">' + money(p.price) + '</span>' + (extra || '') + '</div>';
+
+  function buildCart() {
+    $('#upsells').innerHTML = CART.upsells.map(u => rowHTML(u, '<button class="addbtn" type="button" data-up="' + u.id + '" aria-pressed="false" aria-label="Add ' + u.name + '">Add</button>')).join('');
+    $('#coupons').innerHTML = CART.coupons.map(c => '<div class="cpn" role="listitem" data-cpn="' + c.code + '"><div class="cpn-top"><code>' + c.code + '</code><span class="cpn-lock">' + ICON('i-lock') + '</span></div><p>' + c.label + ' orders over ' + money(c.min) + '</p><button type="button" data-apply="' + c.code + '">Apply</button></div>').join('');
+    $('#upsells').addEventListener('click', e => {
+      const b = e.target.closest('[data-up]'); if (!b) return;
+      const u = CART.upsells.find(x => x.id === b.dataset.up);
+      if (cart.added.has(u.id)) { cart.added.delete(u.id); delAdd('cart:' + u.id); }
+      else { cart.added.add(u.id); setAdd('cart:' + u.id, u.price); award('cart-add', b); }
+      renderCart();
+    });
+    $('#coupons').addEventListener('click', e => {
+      const b = e.target.closest('[data-apply]'); if (!b || b.disabled) return;
+      const code = b.dataset.apply;
+      cart.coupon = cart.coupon === code ? null : code;
+      if (cart.coupon) award('cart-coupon', b);
+      renderCart();
+    });
+    $('#payBtn').addEventListener('click', () => { $('#payNote').hidden = false; track('brix_cta', { cta: 'demo-checkout' }); });
+    renderCart();
+
+    const msgs = ['Free shipping on orders over $75 this week', 'Use SAVE10 for 10% off orders over $90', 'Build a combo and save 15%'];
+    let mi = 0, visible = false, paused = false;
+    const bar = $('#announce');
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(bar);
+    $('#cartGame').addEventListener('mouseenter', () => { paused = true; });
+    $('#cartGame').addEventListener('mouseleave', () => { paused = false; });
+    setInterval(() => {
+      if (!visible || paused) return;
+      bar.classList.add('fade');
+      setTimeout(() => { mi = (mi + 1) % msgs.length; bar.textContent = msgs[mi]; bar.classList.remove('fade'); }, 300);
+    }, 4000);
+  }
+
+  function renderCart() {
+    const extras = CART.upsells.filter(u => cart.added.has(u.id));
+    const sub = CART.base.price + extras.reduce((s, u) => s + u.price, 0);
+    $('#cartLines').innerHTML = [CART.base].concat(extras).map(p => rowHTML(p)).join('');
+    $$('[data-up]').forEach(b => {
+      const on = cart.added.has(b.dataset.up);
+      b.setAttribute('aria-pressed', on);
+      b.innerHTML = on ? ICON('i-check') + 'Added' : 'Add';
+    });
+    $('#cartFill').style.width = Math.min(100, sub / CART.top * 100) + '%';
+    $('#msShip').classList.toggle('hit', sub >= CART.freeShip);
+    $('#msTop').classList.toggle('hit', sub >= CART.top);
+    $('#progMsg').innerHTML = sub < CART.freeShip
+      ? 'Add <b>' + money(CART.freeShip - sub) + '</b> more for free shipping'
+      : sub < CART.top
+        ? 'Free shipping unlocked. Add <b>' + money(CART.top - sub) + '</b> more to unlock BIG15.'
+        : 'Free shipping and the BIG15 coupon are unlocked.';
+    if (sub >= CART.freeShip) award('cart-goal', $('#msShip'));
+
+    let dropped = false;
+    if (cart.coupon) {
+      const c = CART.coupons.find(x => x.code === cart.coupon);
+      if (sub < c.min) { cart.coupon = null; dropped = true; }
+    }
+    $$('.cpn').forEach(card => {
+      const c = CART.coupons.find(x => x.code === card.dataset.cpn), ok = sub >= c.min, on = cart.coupon === c.code;
+      card.classList.toggle('locked', !ok);
+      card.classList.toggle('applied', on);
+      const b = card.querySelector('button');
+      b.disabled = !ok;
+      b.textContent = on ? 'Applied' : ok ? 'Apply' : 'Add ' + money(c.min - sub) + ' more';
+    });
+    const c = CART.coupons.find(x => x.code === cart.coupon);
+    const disc = c ? (c.type === 'flat' ? c.val : Math.round(sub * c.val) / 100) : 0;
+    const ship = sub >= CART.freeShip ? 0 : CART.shipFee;
+    $('#sumSub').textContent = money(sub);
+    $('#sumDisc').textContent = c ? 'Ã¢Ë†â€™' + money(disc) + ' (' + c.code + ')' : 'None';
+    $('#sumShip').textContent = ship ? money(ship) : 'Free';
+    $('#sumTot').textContent = money(sub - disc + ship);
+    $('#cpnNote').textContent = dropped ? 'Coupon removed: the cart is below its minimum now.' : '';
+  }
+
+  /* ---------- Level 2: Combo Builder ---------- */
+  const COMBO = [
+    { step: 'Top', from: 'From Tops', items: [{ id: 'shirt', name: 'Chambray shirt', price: 32, img: 'chambray-shirt.jpg' }, { id: 'tee', name: 'Logo tee', price: 26, img: 'logo-tee.jpg' }] },
+    { step: 'Bottom', from: 'From Bottoms', items: [{ id: 'jeans', name: 'Dark jeans', price: 44, img: 'dark-jeans.jpg' }, { id: 'shorts', name: 'Denim shorts', price: 28, img: 'denim-shorts.jpg' }] },
+    { step: 'Accessory', from: 'From Accessories', items: [{ id: 'tote', name: 'Canvas tote', price: 30, img: 'canvas-tote.jpg' }, { id: 'shades', name: 'Sunglasses', price: 22, img: 'sunglasses.jpg' }] }
+  ];
+  // Product photos: Unsplash (free to use), saved in assets/products.
+  const PHOTO = (file, cls) => '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/products/' + file + '" alt="" width="600" height="600" loading="lazy" decoding="async">';
+  const COMBO_OFF = 15;
+  const AI_NEXT = { shirt: 'jeans', tee: 'shorts', jeans: 'tote', shorts: 'shades' };
+  const sel = [null, null, null];
+  let comboInCart = null;
+
+  function comboPrices() {
+    const items = sel.map((id, i) => id && COMBO[i].items.find(x => x.id === id)).filter(Boolean);
+    const reg = items.reduce((s, x) => s + x.price, 0);
+    const combo = Math.round(reg * (100 - COMBO_OFF)) / 100;
+    return { items, reg, combo, save: Math.round((reg - combo) * 100) / 100, full: items.length === 3 };
+  }
+  function buildCombo() {
+    $('#comboSteps').innerHTML = COMBO.map((s, i) => '<div class="step"><h3>0' + (i + 1) + ' Ã‚Â· ' + s.step + '<small>' + s.from + '</small></h3>' +
+      s.items.map(it => '<button type="button" class="opt" data-step="' + i + '" data-id="' + it.id + '" aria-pressed="false"><span class="aipick" hidden>' + ICON('i-spark') + 'AI pick</span><span class="ph">' + PHOTO(it.img) + '</span><strong>' + it.name + '</strong><small>' + money(it.price) + '</small></button>').join('') + '</div>').join('');
+    $('#comboSteps').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      const i = +b.dataset.step;
+      sel[i] = sel[i] === b.dataset.id ? null : b.dataset.id;
+      renderCombo();
+      if (sel.every(Boolean)) award('combo-pick', b);
+    });
+    $('#comboAdd').addEventListener('click', e => {
+      const p = comboPrices(); if (!p.full) return;
+      comboInCart = sel.join();
+      setAdd('combo', p.combo);
+      award('combo-add', e.currentTarget);
+      renderCombo();
+    });
+    renderCombo();
+  }
+  function renderCombo() {
+    const ai = ['shirt', sel[0] && AI_NEXT[sel[0]], sel[1] && AI_NEXT[sel[1]]];
+    $$('#comboSteps .opt').forEach(b => {
+      const i = +b.dataset.step;
+      b.setAttribute('aria-pressed', sel[i] === b.dataset.id);
+      b.querySelector('.aipick').hidden = !(ai[i] === b.dataset.id && !sel[i]);
+    });
+    const p = comboPrices(), n = sel.filter(Boolean).length;
+    $$('.slot').forEach((s, i) => {
+      const it = sel[i] && COMBO[i].items.find(x => x.id === sel[i]);
+      s.innerHTML = it ? PHOTO(it.img) : String(i + 1);
+      s.classList.toggle('full', !!it);
+    });
+    $('#comboMeter').textContent = n + '/3 picked';
+    $('#comboPrice').innerHTML = p.full
+      ? '<s>' + money(p.reg) + '</s> <b>' + money(p.combo) + '</b><br><span class="save">You save ' + money(p.save) + '</span>'
+      : '<span style="color:var(--soft)">Pick ' + (3 - n) + ' more to unlock ' + COMBO_OFF + '% off</span>';
+    const btn = $('#comboAdd');
+    const inCart = comboInCart === sel.join();
+    btn.disabled = !p.full || inCart;
+    btn.textContent = inCart ? 'Bundle added to cart' : p.full ? (comboInCart ? 'Update bundle in cart Ã‚Â· ' : 'Add bundle to cart Ã‚Â· ') + money(p.combo) : 'Add bundle to cart';
+  }
+
+  /* ---------- Level 3: Pack Picker ---------- */
+  const PACKS = {
+    weight: { product: 'Roasted almonds', what: 'roasted almonds', img: 'almonds.jpg', unit: 'per 250 g', base: 9, sizes: [{ label: '250 g', mult: 1, price: 9 }, { label: '500 g', mult: 2, price: 16 }, { label: '1 kg', mult: 4, price: 28 }] },
+    qty: { product: 'Cookie boxes', what: 'cookies', img: 'cookies.jpg', unit: 'per box', base: 6, sizes: [{ label: '1 box', mult: 1, price: 6 }, { label: '3 boxes', mult: 3, price: 16 }, { label: '6 boxes', mult: 6, price: 30 }] }
+  };
+  let packMode = 'weight', packIdx = null, packInCart = null;
+
+  function buildPacks() {
+    $$('[data-mode]').forEach(b => b.addEventListener('click', () => {
+      packMode = b.dataset.mode; packIdx = null;
+      $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      renderPacks();
+    }));
+    $('#packs').addEventListener('click', e => {
+      const b = e.target.closest('.pack'); if (!b) return;
+      packIdx = +b.dataset.i;
+      renderPacks();
+    });
+    $('#packAdd').addEventListener('click', e => {
+      if (packIdx == null) return;
+      const P = PACKS[packMode], s = P.sizes[packIdx];
+      packInCart = packMode + packIdx;
+      setAdd('pack', s.price);
+      award('pack-add', e.currentTarget);
+      if (packIdx === P.sizes.length - 1) toast({ ico: 'i-check', title: 'Smart pick', text: 'You chose the best value pack.' });
+      renderPacks();
+    });
+    renderPacks();
+  }
+  function renderPacks() {
+    const P = PACKS[packMode];
+    $('#packTitle').innerHTML = '<span class="thumb photo">' + PHOTO(P.img) + '</span><div><strong>' + P.product + '</strong><small>Bigger packs cost less ' + P.unit + '.</small></div>';
+    $('#packs').innerHTML = P.sizes.map((s, i) => {
+      const full = P.base * s.mult, pct = Math.round((1 - s.price / full) * 100);
+      return '<button type="button" class="pack" data-i="' + i + '" aria-pressed="' + (packIdx === i) + '">' +
+        (i === P.sizes.length - 1 ? '<span class="ribbon">Best value</span>' : '') +
+        // Bigger packs show a bigger stack of photos: 1, 2, then 3.
+        '<span class="pack-ph">' + ['l', 'r', ''].slice(2 - i).map(c => PHOTO(P.img, c)).join('') + '</span>' +
+        '<strong>' + s.label + '</strong><span class="pp">' + money(s.price) + '</span><small>' + money(s.price / s.mult) + ' ' + P.unit + '</small>' +
+        (pct > 0 ? '<span class="save">Save ' + pct + '%</span>' : '<span class="save reg">Regular</span>') + '</button>';
+    }).join('');
+    const btn = $('#packAdd');
+    if (packIdx == null) {
+      $('#packSum').textContent = 'Pick a pack size to see your savings.';
+      btn.disabled = true; btn.textContent = 'Add pack to cart';
+      return;
+    }
+    const s = P.sizes[packIdx], full = P.base * s.mult;
+    $('#packSum').innerHTML = s.label + ' of ' + P.what + ' for <b>' + money(s.price) + '</b>' +
+      (full > s.price ? ' Ã‚Â· You save <b>' + money(full - s.price) + '</b>' : ' Ã‚Â· Try a bigger pack to save');
+    const inCart = packInCart === packMode + packIdx;
+    btn.disabled = inCart;
+    btn.textContent = inCart ? 'Pack added to cart' : 'Add pack to cart Ã‚Â· ' + money(s.price);
+  }
+
+  /* ---------- Level 4: Match Maker ---------- */
+  const ROUNDS = [
+    { item: { name: 'Phone', ic: 'p-phone', img: 'phone.jpg' }, prompt: 'Tap the 2 items that go well with this phone.', options: [
+      { name: 'Charger', ic: 'p-plug', img: 'electronics-buds.jpg', ok: true }, { name: 'Wool socks', ic: 'p-socks', img: 'wool-socks.jpg' }, { name: 'Earbuds', ic: 'p-buds', img: 'electronics-buds.jpg', ok: true }, { name: 'Almonds', ic: 'p-pouch', img: 'almonds.jpg' }] },
+    { item: { name: 'Face wash', ic: 'p-pump', img: 'face-wash.jpg' }, prompt: 'Tap the 2 items that go well with this face wash.', options: [
+      { name: 'Trail cap', ic: 'p-cap', img: 'trail-cap.jpg' }, { name: 'Serum', ic: 'p-dropper', img: 'serum.jpg', ok: true }, { name: 'Camp mug', ic: 'p-mug', img: 'camp-mug.jpg' }, { name: 'Cream', ic: 'p-jar', img: 'cream.jpg', ok: true }] }
+  ];
+  const FBT = [
+    { id: 'wash', name: 'Face wash', note: 'This item', price: 16, ic: 'p-pump', img: 'face-wash.jpg', fixed: true },
+    { id: 'serum', name: 'Serum', note: 'Goes well with it', price: 22, ic: 'p-dropper', img: 'serum.jpg' },
+    { id: 'cream', name: 'Cream', note: 'Goes well with it', price: 18, ic: 'p-jar', img: 'cream.jpg' }
+  ];
+  let round = 0, found = 0, misses = 0, fbtInCart = null;
+
+  function buildMatch() {
+    $('#tiles').addEventListener('click', e => {
+      const b = e.target.closest('.tile'); if (!b || b.disabled) return;
+      const opt = ROUNDS[round].options[+b.dataset.i], msg = $('#matchMsg');
+      if (opt.ok) {
+        b.classList.add('ok'); b.disabled = true; found++;
+        msg.className = 'match-msg';
+        msg.textContent = found < 2 ? 'Good match. Find one more.' : 'Perfect pair.';
+        if (found === 2) {
+          award('match-' + (round + 1), b);
+          $$('.tile').forEach(t => { t.disabled = true; });
+          setTimeout(() => {
+            if (round === 0) { round = 1; found = 0; renderRound(); }
+            else showFBT();
+          }, 900);
+        }
+      } else {
+        misses++;
+        b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+        msg.className = 'match-msg bad';
+        msg.textContent = 'Not a match. Try another.';
+      }
+    });
+    $('#fbtItems').addEventListener('change', renderFBT);
+    $('#fbtAdd').addEventListener('click', e => {
+      const { total, key } = fbtTotal();
+      fbtInCart = key;
+      setAdd('fbt', total);
+      award('match-add', e.currentTarget);
+      renderFBT();
+    });
+    $('#matchReplay').addEventListener('click', () => {
+      round = 0; found = 0; misses = 0;
+      $('#fbt').hidden = true; $('#matchPlay').hidden = false;
+      renderRound();
+      $('#tiles .tile').focus();
+    });
+    renderRound();
+  }
+  function renderRound() {
+    const R = ROUNDS[round];
+    $('#roundLbl').textContent = 'Round ' + (round + 1) + ' of ' + ROUNDS.length;
+    $('#viewEm').innerHTML = R.item.img
+      ? '<span class="thumb product-photo"><img src="assets/products/' + R.item.img + '" alt="' + R.item.name + '" width="600" height="600"></span>'
+      : ICON(R.item.ic);
+    $('#viewEm').className = R.item.img ? 'thumb product-photo' : '';
+    $('#viewName').textContent = R.item.name;
+    $('#matchPrompt').textContent = R.prompt;
+    $('#tiles').innerHTML = R.options.map((o, i) => '<button type="button" class="tile" data-i="' + i + '"><span class="thumb' + (o.img ? ' product-photo' : '') + '">' +
+      (o.img ? '<img src="assets/products/' + o.img + '" alt="' + o.name + '" width="600" height="600">' : ICON(o.ic)) +
+      '</span>' + o.name + '<span class="ok-ic">' + ICON('i-check') + '</span></button>').join('');
+    const msg = $('#matchMsg'); msg.className = 'match-msg'; msg.textContent = '';
+  }
+  function showFBT() {
+    $('#matchPlay').hidden = true;
+    $('#roundLbl').textContent = 'Your matches, live';
+    $('#fbtItems').innerHTML = FBT.map(p => '<label class="row">' + (p.fixed ? '<span class="fixed"></span>' : '<input type="checkbox" checked data-fbt="' + p.id + '">') +
+      '<span class="thumb' + (p.img ? ' product-photo' : '') + '">' + (p.img ? '<img src="assets/products/' + p.img + '" alt="' + p.name + '" width="600" height="600">' : ICON(p.ic)) +
+      '</span><span class="nm">' + p.name + '<small>' + p.note + '</small></span><span class="price">' + money(p.price) + '</span></label>').join('');
+    $('#fbt').hidden = false;
+    if (misses === 0) toast({ ico: 'i-target', title: 'Flawless', text: 'Both rounds with no misses.' });
+    renderFBT();
+  }
+  function fbtTotal() {
+    const on = FBT.filter(p => p.fixed || ($('[data-fbt="' + p.id + '"]') || {}).checked);
+    return { total: on.reduce((s, p) => s + p.price, 0), count: on.length, key: on.map(p => p.id).join() };
+  }
+  function renderFBT() {
+    const { total, count, key } = fbtTotal(), btn = $('#fbtAdd');
+    $('#fbtTotal').textContent = money(total);
+    const inCart = fbtInCart === key;
+    btn.disabled = inCart;
+    btn.textContent = inCart ? 'Added to cart' : (count === 3 ? 'Add all 3 to cart Ã‚Â· ' : count === 1 ? 'Add to cart Ã‚Â· ' : 'Add ' + count + ' to cart Ã‚Â· ') + money(total);
+  }
+
+  /* ---------- Level 5: Ask BRIX AI ---------- */
+  function draftFor(text) {
+    const t = text.toLowerCase();
+    const amt = (t.match(/\$\s?(\d+)/) || [])[1];
+    const pct = (t.match(/(\d+)\s?%/) || [])[1];
+    if (/bundle|combo|kit|set\b/.test(t)) return { title: 'Skin care bundle', rows: [['Products', /face|serum|cream|skin/.test(t) ? 'Face wash, Serum, Cream' : 'The products you pick'], ['Offer', (pct || 10) + '% off when bought together'], ['Shows on', 'Product page and cart']] };
+    if (/pack|weight|\bkg\b|gram|quantity/.test(t)) return { title: 'Custom packs', rows: [['Sizes', '250 g, 500 g and 1 kg'], ['Offer', 'Better price for bigger packs'], ['Shows on', 'Product page']] };
+    if (/together|fbt|match|goes with/.test(t)) return { title: 'Frequently Bought Together', rows: [['Items', 'Matching items for this product'], ['Offer', 'Shoppers add them with the main item'], ['Shows on', 'Product page and cart']] };
+    if (/ship|progress|bar|announce|banner/.test(t)) return { title: 'Free shipping progress bar', rows: [['Goal', 'Free shipping at $' + (amt || 75)], ['Message', 'Add $X more for free shipping'], ['Shows on', 'Cart']] };
+    if (/coupon|discount|code|%|off/.test(t)) return { title: 'Cart coupon', rows: [['Code', 'SAVE' + (pct || 10)], ['Offer', (pct || 10) + '% off orders over $' + (amt || 90)], ['Shows on', 'Cart coupon slider']] };
+    return { title: 'Draft offer', rows: [['Your idea', text.length > 70 ? text.slice(0, 67) + 'Ã¢â‚¬Â¦' : text], ['Next step', 'Pick your products and offer'], ['Shows on', 'Where you choose']] };
+  }
+  let aiBusy = false;
+  function addMsg(who, text) {
+    const m = el('div', 'msg ' + who, text);
+    $('#chat').append(m);
+    $('#chat').scrollTop = $('#chat').scrollHeight;
+    return m;
+  }
+  function ask(text) {
+    text = (text || '').trim();
+    if (!text || aiBusy) return;
+    aiBusy = true;
+    addMsg('me', text);
+    $('#askInput').value = '';
+    const typing = addMsg('bot typing', '');
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    typing.setAttribute('aria-label', 'BRIX AI is typing');
+    setTimeout(() => {
+      typing.remove();
+      const d = draftFor(text);
+      const m = addMsg('bot', 'Here is a draft for you to check:');
+      const card = el('div', 'draft');
+      const h = el('h4', '', d.title);
+      const st = el('span', 'status-p', 'DRAFT');
+      h.append(st);
+      const dl = el('dl');
+      d.rows.forEach(([k, v]) => { dl.append(el('dt', '', k), el('dd', '', v)); });
+      const btn = el('button', 'btn solid sm', 'Review offer');
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        btn.disabled = true; btn.textContent = 'Reviewed';
+        st.textContent = 'READY'; st.classList.add('ok');
+        award('ai-review', btn);
+        addMsg('bot', 'Done. In the BRIX app you check your offer, then show it to shoppers when you are ready.');
+      });
+      card.append(h, dl, btn);
+      m.append(card);
+      $('#chat').scrollTop = $('#chat').scrollHeight;
+      aiBusy = false;
+      award('ai-ask', m);
+    }, reduceMotion ? 250 : 1100);
+  }
+  function buildAI() {
+    $('#aiChips').addEventListener('click', e => { const b = e.target.closest('[data-prompt]'); if (b) ask(b.dataset.prompt); });
+    $('#askForm').addEventListener('submit', e => { e.preventDefault(); ask($('#askInput').value); });
+  }
+
+  /* ---------- Level 6: Boss / Plan Finder ---------- */
+  const QUESTIONS = [
+    { key: 'orders', q: 'How many orders does your store get a month?', a: [['new', 'Up to 20'], ['more', 'More than 20']] },
+    { key: 'wm', q: 'How do you feel about a small Ã¢â‚¬Å“Powered by BRIXÃ¢â‚¬Â watermark?', a: [['ok', 'It is fine for now'], ['remove', 'I want it removed']] },
+    { key: 'store', q: 'What do you sell?', a: [['fashion', 'Fashion'], ['beauty', 'Beauty'], ['food', 'Food'], ['electronics', 'Electronics'], ['other', 'Something else']] }
+  ];
+  const PLANS = {
+    free: { name: 'Free', price: 'Free to install', sub: 'First 20 orders each month are free.', charge: 'After 20 orders, 0.8% commission applies only to orders using BRIX features. Includes the Ã¢â‚¬Å“Powered by BRIXÃ¢â‚¬Â watermark.', cta: 'Install free' },
+    starter: { name: 'Starter', price: '$29/month', sub: 'Or $290/year and save 17%. 7-day free trial.', charge: 'Unlimited orders with no extra charges and no Ã¢â‚¬Å“Powered by BRIXÃ¢â‚¬Â watermark.', cta: 'Start free trial' }
+  };
+  const FIRST_MOVE = {
+    fashion: 'Start with AI Bundles: sell a top, pants and a bag as one full look.',
+    beauty: 'Start with Frequently Bought Together: show a serum and cream next to a face wash.',
+    food: 'Start with Custom Packs: offer 250 g, 500 g and 1 kg packs.',
+    electronics: 'Start with the AI Cart Upsell: show a case or charger that works with a phone.',
+    other: 'Start with the AI Cart Upsell and a progress bar, or tell BRIX AI your idea.'
+  };
+  let bossStep = 0;
+  const bossAns = {};
+  const pickPlan = a => a.orders === 'more' || a.wm === 'remove' ? 'starter' : 'free';
+
+  function renderBoss(focus) {
+    const hp = Math.round(100 - bossStep / QUESTIONS.length * 100);
+    $('#hpFill').style.width = hp + '%';
+    $('#hpTxt').textContent = 'HP ' + hp + '%';
+    if (bossStep >= QUESTIONS.length) return showResult();
+    const q = QUESTIONS[bossStep];
+    $('#bossResult').hidden = true;
+    $('#bossQ').hidden = false;
+    $('#bossQ').innerHTML = '<div class="q"><div class="qstep">Question ' + (bossStep + 1) + ' of ' + QUESTIONS.length + '</div><h3>' + q.q + '</h3><div class="ans">' + q.a.map(([v, t], i) => '<button type="button" data-v="' + v + '"><span class="key">' + 'ABCDE'[i] + '</span>' + t + '</button>').join('') + '</div></div>';
+    if (focus) $('#bossQ button').focus();
+  }
+  function showResult() {
+    const plan = pickPlan(bossAns), P = PLANS[plan];
+    state.plan = plan; save();
+    const alt = plan === 'lite' && bossAns.orders === '300' && bossAns.wm === 'ok'
+      ? '<p>Want to start at $0? The Free plan has every feature too, with the watermark.</p>' : '';
+    $('#bossQ').hidden = true;
+    const r = $('#bossResult');
+    r.innerHTML = '<span class="victory">' + ICON('i-check') + 'Boss defeated</span><small>Your best plan</small><h3 tabindex="-1" id="bossPlan">' + P.name + ' <span>' + P.price + '</span></h3><p>' + P.sub + '</p><p>' + P.charge + '</p>' + alt +
+      '<div class="first-move"><b>Your first move</b>' + FIRST_MOVE[bossAns.store || 'other'] + '</div>' +
+      '<div class="actions"><a class="btn inv" href="' + CONFIG.installUrl + '" target="_blank" rel="noopener" data-cta="boss-install-' + plan + '">' + P.cta + ICON('i-ne') + '</a><a class="btn ghost" href="#demo" data-cta="boss-demo">Book a demo</a><a class="tlink" href="#pricing" data-cta="boss-pricing">Compare plans</a></div>' +
+      '<button class="textbtn" type="button" id="bossReplay">Play again</button>';
+    r.hidden = false;
+    $('#bossPlan').focus({ preventScroll: true });
+    render();
+    award('boss-done', r);
+    track('brix_plan_pick', { plan });
+  }
+  function buildBoss() {
+    $('#bossQ').addEventListener('click', e => {
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      bossAns[QUESTIONS[bossStep].key] = b.dataset.v;
+      bossStep++;
+      const boss = $('#boss');
+      boss.classList.remove('hit'); void boss.offsetWidth; boss.classList.add('hit');
+      renderBoss(true);
+    });
+    $('#bossResult').addEventListener('click', e => {
+      if (e.target.id !== 'bossReplay') return;
+      bossStep = 0;
+      Object.keys(bossAns).forEach(k => delete bossAns[k]);
+      renderBoss(true);
+    });
+    renderBoss(false);
+  }
+
+  /* ---------- Pricing ---------- */
+  function buildPricing() {
+    $$('[data-bill]').forEach(b => b.addEventListener('click', () => {
+      const yearly = b.dataset.bill === 'year';
+      $$('[data-bill]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      $$('.plan[data-m]').forEach(p => {
+        const m = p.dataset.m, y = p.dataset.y;
+        p.querySelector('.amt').innerHTML = yearly ? '$' + y + '<span>/year</span>' : '$' + m + '<span>/month</span>';
+        p.querySelector('.sub').textContent = yearly ? 'Pay for 10 months, get 12 Ã‚Â· 7-day free trial' : 'or $' + y + ' billed yearly Ã‚Â· 7-day free trial';
+      });
+      track('brix_cta', { cta: 'billing-' + b.dataset.bill });
+    }));
+    const fill = () => $$('.stat-bar i').forEach(i => { i.style.width = i.dataset.w + '%'; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { fill(); io.disconnect(); } }, { threshold: .25 });
+      io.observe($('#plans'));
+    } else fill();
+  }
+
+  /* ---------- Demo booking ---------- */
+  function buildDemo() {
+    const days = [], d = new Date();
+    while (days.length < 6) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
+    }
+    $('#dDays').innerHTML = days.map(x => '<button type="button" aria-pressed="false" data-day="' + x.toDateString() + '">' + x.toLocaleDateString(undefined, { weekday: 'short' }) + '<small>' + x.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '</small></button>').join('');
+    try { $('#tz').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your local time'; } catch (e) { /* keep default */ }
+
+    const single = wrap => wrap.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', wrap).forEach(x => x.setAttribute('aria-pressed', x === b));
+    });
+    single($('#dDays'));
+    single($('#dTime'));
+    $('#dFeat').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    });
+
+    const setErr = (id, input, msg) => { $(id).textContent = msg; if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
+    $('#demoForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = $('#dName'), email = $('#dEmail');
+      const day = $('#dDays [aria-pressed="true"]'), time = $('#dTime [aria-pressed="true"]');
+      let ok = setErr('#eName', name, name.value.trim() ? '' : 'Please add your name.');
+      ok = setErr('#eEmail', email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please add a valid email.') && ok;
+      ok = setErr('#eDay', null, day ? '' : 'Please pick a day.') && ok;
+      ok = setErr('#eTime', null, time ? '' : 'Please pick a time.') && ok;
+      if (!ok) { const first = $('#demoForm [aria-invalid="true"]') || $('#dDays button'); first.focus(); return; }
+
+      const data = {
+        name: name.value.trim(), email: email.value.trim(), store: $('#dStore').value.trim(),
+        features: $$('#dFeat [aria-pressed="true"]').map(b => b.textContent),
+        day: day.dataset.day, time: time.dataset.time, timezone: $('#tz').textContent,
+        planPick: state.plan ? PLANS[state.plan].name : '', levelsDone: levelsDone()
+      };
+      let msg;
+      if (CONFIG.demoEndpoint) {
+        try {
+          const res = await fetch(CONFIG.demoEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error(res.status);
+          msg = 'Request sent. We will email you at ' + data.email + ' to confirm a time.';
+        } catch (err) { msg = null; }
+      }
+      if (!msg && CONFIG.demoUrl) {
+        window.open(CONFIG.demoUrl, '_blank', 'noopener');
+        msg = 'Pick your exact time on the booking page we just opened.';
+      }
+      if (!msg) {
+        const body = ['Hi BRIX team, I would like a demo of BRIX: Bundles, Packs & Upsells.', '',
+          'Name: ' + data.name, 'Email: ' + data.email, 'Store: ' + (data.store || 'Not given'),
+          'Want to see: ' + (data.features.join(', ') || 'Everything'),
+          'Preferred day: ' + data.day, 'Preferred time: ' + data.time + ' (' + data.timezone + ')',
+          data.planPick ? 'Plan Finder pick: ' + data.planPick : ''].filter(Boolean).join('\n');
+        location.href = 'mailto:' + CONFIG.demoEmail + '?subject=' + encodeURIComponent('Demo request: BRIX Bundles, Packs & Upsells') + '&body=' + encodeURIComponent(body);
+        msg = 'Your email app opened with your request. Just press send, and we will reply to confirm a time.';
+      }
+      $('#formIn').hidden = true;
+      $('#successMsg').textContent = msg;
+      $('#demoSuccess').hidden = false;
+      award('demo', $('#demoSuccess'));
+      confetti();
+      track('brix_demo_request', { features: data.features.join('|'), plan: data.planPick });
+    });
+  }
+
+  /* ---------- Hero scene: BRIX AI edits a cart ---------- */
+  // The scene is drawn at a fixed size (600 x 600, or 480 x 560 when compact) and scaled to fit its column.
+  function buildScene() {
+    const wrap = $('#sceneWrap'), scene = $('#scene');
+    if (!wrap) return;
+    const fit = () => {
+      const w = wrap.clientWidth;
+      if (!w) return;
+      const compact = w < 460;
+      scene.classList.toggle('compact', compact);
+      const W = compact ? 480 : 600, H = compact ? 560 : 600, k = Math.min(1, w / W);
+      scene.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      wrap.style.height = Math.ceil(H * k) + 'px';
+    };
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
+    else window.addEventListener('resize', fit);
+
+    const PROMPT = 'Change the cart to increase the cart value';
+    const START = 62, END = 106;   // cart value before and after the jeans ($44) are added
+    const typeEl = $('#phType'), send = $('#phSend'), val = $('#cartVal'), fill = $('#rwFill');
+    const lines = $$('#phReply li'), ways = $$('.ways li');
+    let timers = [], looping = false, visible = false, countId = 0;
+    const at = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
+    const setVal = v => {
+      val.textContent = '$' + v.toFixed(2);
+      fill.style.width = Math.min(100, v) + '%';   // the bar tops out at $100
+      $('#ms1').classList.toggle('on', v >= 75);
+      $('#ms2').classList.toggle('on', v >= 100);
+    };
+    const countTo = (from, to, dur) => {
+      const id = ++countId, t0 = performance.now();
+      const step = now => {
+        if (id !== countId) return;
+        const p = Math.min(1, (now - t0) / dur);
+        setVal(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      at(dur + 150, () => { if (id === countId) { countId++; setVal(to); } });
+    };
+    const reset = () => {
+      countId++;
+      scene.classList.remove('s-sent', 's-typing', 's-reply', 's-prod', 's-out');
+      typeEl.textContent = '';
+      lines.concat(ways).forEach(x => x.classList.remove('on'));
+      setVal(START);
+    };
+    const finalState = () => {
+      reset();
+      scene.classList.add('s-sent', 's-reply', 's-prod');
+      lines.concat(ways).forEach(x => x.classList.add('on'));
+      setVal(END);
+    };
+    function play() {
+      timers.forEach(clearTimeout); timers = [];
+      reset();
+      let t = 900;
+      for (let i = 1; i <= PROMPT.length; i++) { const s = PROMPT.slice(0, i); at(t, () => { typeEl.textContent = s; }); t += 45; }
+      t += 450; at(t, () => send.classList.add('press'));
+      t += 200; at(t, () => { send.classList.remove('press'); typeEl.textContent = ''; scene.classList.add('s-sent'); });
+      t += 500; at(t, () => scene.classList.add('s-typing'));
+      t += 1200; at(t, () => { scene.classList.remove('s-typing'); scene.classList.add('s-reply'); });
+      t += 500; at(t, () => { lines[0].classList.add('on'); ways[1].classList.add('on'); scene.classList.add('s-prod'); countTo(START, END, 1600); });
+      t += 900; at(t, () => { lines[1].classList.add('on'); ways[0].classList.add('on'); });
+      t += 900; at(t, () => { lines[2].classList.add('on'); ways[3].classList.add('on'); });
+      t += 600; at(t, () => ways[2].classList.add('on'));
+      t += 3800; at(t, () => scene.classList.add('s-out'));
+      t += 600; at(t, () => { if (visible) play(); else { looping = false; reset(); } });
+    }
+    if (reduceMotion || !('IntersectionObserver' in window)) { finalState(); return; }
+    reset();
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !looping) { looping = true; play(); }
+    }, { threshold: .2 }).observe(wrap);
+  }
+
+  /* ---------- Global wiring ---------- */
+  $$('[data-install]').forEach(a => { a.href = CONFIG.installUrl; a.target = '_blank'; a.rel = 'noopener'; });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-cta]');
+    if (a) track('brix_cta', { cta: a.dataset.cta });
+  });
+  $('#resetQuest').addEventListener('click', () => {
+    if (!confirm('Reset your demo progress?')) return;
+    try { localStorage.removeItem(CONFIG.storageKey); } catch (e) { /* ignore */ }
+    location.reload();
+  });
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+    $$('.reveal').forEach(r => io.observe(r));
+  } else $$('.reveal').forEach(r => r.classList.add('in'));
+
+  buildScene();
+  buildCart();
+  buildCombo();
+  buildPacks();
+  buildMatch();
+  buildAI();
+  buildBoss();
+  buildPricing();
+  buildDemo();
+  render();
+
+  const startLevels = levelsDone();
+  if (startLevels > 0) {
+    const next = LEVELS.find(l => !levelDone(l));
+    setTimeout(() => toast({ ico: 'i-spark', title: 'Welcome back', text: startLevels + ' of ' + LEVELS.length + ' levels done. ' + (next ? 'Next up: level ' + next.n + ', ' + next.feature + '.' : 'Every level is done.') }), 800);
+  }
+})();
+</script>
+</body>
+</html>
