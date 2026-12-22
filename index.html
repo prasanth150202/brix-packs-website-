@@ -153,10 +153,10 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .send.press{transform:scale(.8)}
 .float{position:absolute;animation:drift 7s ease-in-out infinite}
 .fcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.04)}
-.f-reward{left:392px;top:58px;animation-delay:-2s}
-.compact .f-reward{left:330px;top:70px}
-.reward{position:relative;width:212px;padding:16px}
-.compact .reward{width:150px;padding:13px}
+.f-reward{left:407px;top:58px;animation-delay:-2s}
+.compact .f-reward{left:347px;top:70px}
+.reward{position:relative;width:193px;padding:14px}
+.compact .reward{width:133px;padding:11px}
 .rw-top{padding-right:22px}
 .rw-top strong{display:block;font-family:var(--display);font-weight:600;font-size:.98rem;letter-spacing:-.025em;line-height:1.15}
 .rw-top em{display:block;font-size:1.15rem;line-height:1.1}
@@ -177,8 +177,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .rw-bar i{position:absolute;left:0;top:0;bottom:0;width:62%;background:var(--ink);border-radius:inherit}
 .f-prod{left:0;top:300px;animation-delay:-4.5s}
 .compact .f-prod{top:292px}
-.prod{width:196px;padding:8px 8px 14px}
-.compact .prod{width:150px}
+.prod{width:193px;padding:8px 8px 14px}
+.compact .prod{width:133px}
 .prod-img{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--wash2)}
 .prod-img img{width:100%;height:100%;object-fit:cover;display:block}
 .added{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.56rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -188,8 +188,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .prod small{display:block;font-size:.66rem;color:var(--soft);margin:2px 6px 0}
 .cv{display:block;font-family:var(--display);font-weight:500;font-size:1.75rem;letter-spacing:-.04em;line-height:1.1;margin:2px 6px 0;font-variant-numeric:tabular-nums}
 .compact .cv{font-size:1.4rem}
-.f-ways{left:384px;top:340px;animation-delay:-1s}
-.ways{width:216px;padding:14px 14px 6px}
+.f-ways{left:407px;top:340px;animation-delay:-1s}
+.ways{width:193px;padding:14px 12px 6px}
 .ways h4{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:.84rem;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
 .ways h4 img{width:18px;height:18px}
 .ways ul{list-style:none}
@@ -200,6 +200,44 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .ways li small{display:block;font-size:.63rem;color:var(--soft);line-height:1.3}
 .ways li.on .wi{background:var(--ink);border-color:var(--ink);color:#fff;animation:pop .4s}
 .compact .hand,.compact .f-ways{display:none}
+/* the store pages the phone shows after the chat */
+.pv{position:absolute;left:0;right:0;top:36px;bottom:0;background:#fff;display:flex;flex-direction:column;padding:6px 12px 14px;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.v-cart .pv-cart,.v-fbt .pv-fbt{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pv-h{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:600;font-size:.95rem;letter-spacing:-.02em;padding:4px 0 8px}
+.pv-h small{font-family:var(--sans);font-weight:400;font-size:.62rem;letter-spacing:0;color:var(--soft)}
+.pv-goal{background:var(--wash2);border-radius:10px;padding:7px 9px 9px;font-size:.62rem;font-weight:500;line-height:1.4}
+.pv-goal i{display:block;height:4px;margin-top:5px;border-radius:9px;background:var(--line2);overflow:hidden}
+.pv-goal i b{display:block;height:100%;width:62%;background:var(--ink);border-radius:inherit}
+.pv-line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.68rem;line-height:1.3}
+.pv-line img{width:38px;height:38px;border-radius:9px;object-fit:cover;flex:none}
+.pv-line span{flex:1;min-width:0;font-weight:600}.pv-line span small{display:block;font-weight:400;font-size:.6rem;color:var(--soft)}
+.pv-line>b{font-weight:600}
+.pv-new{display:none}.s-added .pv-new{display:flex;animation:rise .4s}
+.pv-ai{position:relative;border:1.5px solid var(--ink);border-radius:13px;padding:16px 9px 9px;margin-top:18px}
+.pv-ai .added{left:8px;top:-10px;opacity:1;transform:none}
+.pv-ai h5{font-family:var(--display);font-size:.74rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.pv-ai .pv-line{border:0;padding:7px 0 0}
+.pv-btn{display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:99px;font-size:.66rem;font-weight:600;line-height:1.2;transition:transform .2s,background .2s,color .2s}
+.pv-ai .pv-line .pv-btn{width:50px;height:24px;flex:none}
+.pv-btn .no{display:block}.pv-btn .yes{display:none}
+.s-added .pv-cart .pv-ai .pv-btn{background:var(--wash2);color:var(--ink)}
+.s-added .pv-cart .pv-btn .no{display:none}.s-added .pv-cart .pv-btn .yes{display:block}
+.s-tap .pv-ai .pv-btn{transform:scale(.86)}
+.pv-sum{display:flex;justify-content:space-between;margin-top:auto;padding:8px 0;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pv-wide{height:34px;flex:none}
+.pv-hero{height:118px;border-radius:12px;object-fit:cover;width:100%;flex:none}
+.pv-fbt .pv-h{padding:9px 0 0;font-size:.86rem}.pv-fbt .pv-h b{font-weight:600}
+.pv-pair{display:flex;align-items:center;gap:7px;margin:9px 0 8px;font-size:.8rem}
+.pv-pair figure{flex:1;min-width:0;font-size:.6rem;line-height:1.35;color:var(--soft)}
+.pv-pair img{display:block;width:100%;height:62px;object-fit:cover;border-radius:9px;margin-bottom:4px}
+.pv-pair strong{display:block;color:var(--ink);font-weight:600}
+.pv-tot{display:flex;justify-content:space-between;font-size:.68rem;font-weight:600;padding-bottom:8px}
+.pv-fbt .pv-ai{margin-top:20px}
+.scene-tabs{position:relative;display:flex;justify-content:center;gap:6px;margin-top:4px}
+.scene-tabs button{font:500 .82rem/1 var(--sans);color:var(--muted);background:#fff;border:1px solid var(--line2);border-radius:99px;min-height:40px;padding:0 15px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.scene-tabs button:hover{border-color:var(--ink);color:var(--ink)}
+.scene-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:400px){.scene-tabs button{padding:0 11px;font-size:.78rem}}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:104px}
 .kpi{padding:30px 28px;border-left:1px solid var(--line)}
 .kpi:first-child{border-left:0;padding-left:0}
@@ -763,7 +801,8 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       </div>
       <p class="hero-alt">Prefer a live walkthrough? <a class="tlink" href="#demo" data-cta="hero-demo">Book a demo</a></p>
     </div>
-    <div class="scene-wrap reveal" id="sceneWrap" role="img" aria-label="Animated example: a store owner asks BRIX AI to suggest jeans with every shirt. BRIX AI drafts the pairing, jeans show as a cart upsell, and the cart unlocks free shipping and a reward.">
+    <div>
+    <div class="scene-wrap reveal" id="sceneWrap" role="img" aria-label="Animated example: a store owner asks BRIX AI to show jeans with every shirt. The jeans then appear as an upsell on the cart page, where adding them unlocks free shipping and a reward, and under Frequently bought together on the shirt's product page.">
       <div class="scene" id="scene" aria-hidden="true">
         <div class="hand hand-1">Just ask<br>BRIX AI
           <svg class="ul" viewBox="0 0 112 12"><path pathLength="1" d="M3 8c22-5 50 2 74-2 11-2 21-2 32 0"/></svg>
@@ -776,10 +815,10 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
         <div class="phone"><div class="screen">
           <span class="island"></span>
           <div class="sbar"><b>9:41</b><span><i></i><i></i><i></i><b></b></span></div>
-          <div class="ph-head"><img src="assets/brix-icon.png" alt="" width="24" height="24"><div><strong>BRIX AI</strong><small>Cart editor</small></div><span class="live"></span></div>
+          <div class="ph-head"><img src="assets/brix-icon.png" alt="" width="24" height="24"><div><strong>BRIX AI</strong><small>Pairing assistant</small></div><span class="live"></span></div>
           <div class="ph-chat">
             <div class="pm bot">Hi. Which products go well together?</div>
-            <div class="pm me" id="phMe">Show jeans with every shirt in the cart</div>
+            <div class="pm me" id="phMe">Show jeans with every shirt</div>
             <div class="pm bot typing" id="phTyping"><i></i><i></i><i></i></div>
             <div class="pm bot" id="phReply">Here is a draft for you to check:
               <ul>
@@ -790,6 +829,28 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
             </div>
           </div>
           <div class="ph-input"><span class="ph-txt"><span id="phType"></span><i class="caret"></i><span class="ph-ph">Describe a pairing</span></span><b class="send" id="phSend"><svg class="i"><use href="#i-up"/></svg></b></div>
+          <div class="pv pv-cart">
+            <div class="pv-h">Your cart<small>Cart page</small></div>
+            <div class="pv-goal"><span id="pvGoal"></span><i><b id="pvBar"></b></i></div>
+            <div class="pv-line"><img src="assets/products/chambray-shirt.jpg" alt="" width="600" height="600"><span>Chambray shirt<small>Qty 1</small></span><b>$62.00</b></div>
+            <div class="pv-line pv-new"><img src="assets/products/dark-jeans.jpg" alt="" width="600" height="600"><span>Dark jeans<small>Qty 1</small></span><b>$44.00</b></div>
+            <div class="pv-ai"><span class="added"><svg class="i"><use href="#i-spark"/></svg>Added by AI</span>
+              <h5>Goes well with your shirt</h5>
+              <div class="pv-line"><img src="assets/products/dark-jeans.jpg" alt="" width="600" height="600"><span>Dark jeans<small>$44.00</small></span><div class="pv-btn"><span class="no">Add</span><span class="yes">Added</span></div></div>
+            </div>
+            <div class="pv-sum"><span>Subtotal</span><span id="pvSum"></span></div>
+            <div class="pv-btn pv-wide">Checkout</div>
+          </div>
+          <div class="pv pv-fbt">
+            <img class="pv-hero" src="assets/products/chambray-shirt.jpg" alt="" width="600" height="600">
+            <div class="pv-h">Chambray shirt<b>$62.00</b></div>
+            <div class="pv-ai"><span class="added"><svg class="i"><use href="#i-spark"/></svg>Added by AI</span>
+              <h5>Frequently bought together</h5>
+              <div class="pv-pair"><figure><img src="assets/products/chambray-shirt.jpg" alt="" width="600" height="600"><strong>Shirt</strong>$62.00</figure>+<figure><img src="assets/products/dark-jeans.jpg" alt="" width="600" height="600"><strong>Jeans</strong>$44.00</figure></div>
+              <div class="pv-tot"><span>Total for both</span><span>$106.00</span></div>
+              <div class="pv-btn pv-wide">Add both to cart</div>
+            </div>
+          </div>
         </div></div>
 
         <div class="float f-reward"><div class="fcard reward">
@@ -812,12 +873,16 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
           <h4><img src="assets/brix-icon.png" alt="" width="18" height="18">Ways BRIX lifts AOV</h4>
           <ul>
             <li><span class="wi"><svg class="i"><use href="#i-prog"/></svg></span><div><strong>Rewards progress bar</strong><small>Nudges to the next goal</small></div></li>
-            <li><span class="wi"><svg class="i"><use href="#i-cart"/></svg></span><div><strong>Smart upsells</strong><small>Frequently bought together</small></div></li>
-            <li><span class="wi"><svg class="i"><use href="#i-layers"/></svg></span><div><strong>Bundles and packs</strong><small>Bigger combos, better prices</small></div></li>
-            <li><span class="wi"><svg class="i"><use href="#i-tag"/></svg></span><div><strong>Coupons</strong><small>Bigger cart, bigger discount</small></div></li>
+            <li><span class="wi"><svg class="i"><use href="#i-cart"/></svg></span><div><strong>Smart upsells</strong><small>Cart and product pages</small></div></li>
+            <li><span class="wi"><svg class="i"><use href="#i-layers"/></svg></span><div><strong>Bundles and packs</strong><small>More items per order</small></div></li>
+            <li><span class="wi"><svg class="i"><use href="#i-tag"/></svg></span><div><strong>Coupons</strong><small>Applied in the cart</small></div></li>
           </ul>
         </div></div>
       </div>
+    </div>
+    <div class="scene-tabs" id="sceneTabs" role="group" aria-label="Choose what the example shows">
+      <button type="button" data-view="chat" aria-pressed="true">Ask BRIX AI</button><button type="button" data-view="cart" aria-pressed="false">Cart page</button><button type="button" data-view="fbt" aria-pressed="false">Product page</button>
+    </div>
     </div>
   </div>
   <div class="kpis">
@@ -1950,7 +2015,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
     else window.addEventListener('resize', fit);
 
-    const PROMPT = 'Show jeans with every shirt in the cart';
+    const PROMPT = 'Show jeans with every shirt';
     const START = 62, END = 106;   // cart value before and after the jeans ($44) are added
     const typeEl = $('#phType'), send = $('#phSend'), val = $('#cartVal'), fill = $('#rwFill');
     const lines = $$('#phReply li'), ways = $$('.ways li');
@@ -1958,7 +2023,9 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     const at = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
     const setVal = v => {
       val.textContent = '$' + v.toFixed(2);
-      fill.style.width = Math.min(100, v) + '%';   // the bar tops out at $100
+      fill.style.width = $('#pvBar').style.width = Math.min(100, v) + '%';   // the bars top out at $100
+      $('#pvSum').textContent = '$' + v.toFixed(2);
+      $('#pvGoal').textContent = v >= 100 ? 'Free shipping and 15% off unlocked' : v >= 75 ? 'Free shipping unlocked' : '$' + (75 - v).toFixed(2) + ' away from free shipping';
       $('#ms1').classList.toggle('on', v >= 75);
       $('#ms2').classList.toggle('on', v >= 100);
     };
@@ -1973,18 +2040,27 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       requestAnimationFrame(step);
       at(dur + 150, () => { if (id === countId) { countId++; setVal(to); } });
     };
+    // What the phone shows: the chat, the cart page or the product page.
+    const tabs = $$('#sceneTabs button');
+    const show = view => {
+      scene.classList.toggle('v-cart', view === 'cart');
+      scene.classList.toggle('v-fbt', view === 'fbt');
+      tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    };
     const reset = () => {
       countId++;
-      scene.classList.remove('s-sent', 's-typing', 's-reply', 's-prod', 's-out');
+      show('chat');
+      scene.classList.remove('s-sent', 's-typing', 's-reply', 's-prod', 's-tap', 's-added', 's-out');
       typeEl.textContent = '';
       lines.concat(ways).forEach(x => x.classList.remove('on'));
       setVal(START);
     };
-    const finalState = () => {
+    const finalState = view => {
       reset();
-      scene.classList.add('s-sent', 's-reply', 's-prod');
+      scene.classList.add('s-sent', 's-reply', 's-prod', 's-added');
       lines.concat(ways).forEach(x => x.classList.add('on'));
       setVal(END);
+      show(view);
     };
     function play() {
       timers.forEach(clearTimeout); timers = [];
@@ -1995,18 +2071,27 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       t += 200; at(t, () => { send.classList.remove('press'); typeEl.textContent = ''; scene.classList.add('s-sent'); });
       t += 500; at(t, () => scene.classList.add('s-typing'));
       t += 1200; at(t, () => { scene.classList.remove('s-typing'); scene.classList.add('s-reply'); });
-      t += 500; at(t, () => { lines[0].classList.add('on'); ways[1].classList.add('on'); scene.classList.add('s-prod'); countTo(START, END, 1600); });
-      t += 900; at(t, () => { lines[1].classList.add('on'); ways[0].classList.add('on'); });
-      t += 900; at(t, () => { lines[2].classList.add('on'); ways[3].classList.add('on'); });
-      t += 600; at(t, () => ways[2].classList.add('on'));
-      t += 3800; at(t, () => scene.classList.add('s-out'));
+      [300, 500, 500].forEach((gap, i) => { t += gap; at(t, () => lines[i].classList.add('on')); });
+      t += 1600; at(t, () => { show('cart'); ways[1].classList.add('on'); });
+      t += 1900; at(t, () => scene.classList.add('s-tap'));
+      t += 220; at(t, () => { scene.classList.remove('s-tap'); scene.classList.add('s-added', 's-prod'); ways[0].classList.add('on'); countTo(START, END, 1400); });
+      t += 1000; at(t, () => ways[3].classList.add('on'));
+      t += 2600; at(t, () => { show('fbt'); ways[2].classList.add('on'); });
+      t += 5000; at(t, () => scene.classList.add('s-out'));
       t += 600; at(t, () => { if (visible) play(); else { looping = false; reset(); } });
     }
-    if (reduceMotion || !('IntersectionObserver' in window)) { finalState(); return; }
+    // Picking a view stops the loop and keeps that view on screen.
+    let picked = false;
+    tabs.forEach(b => b.addEventListener('click', () => {
+      picked = true;
+      timers.forEach(clearTimeout); timers = [];
+      finalState(b.dataset.view);
+    }));
+    if (reduceMotion || !('IntersectionObserver' in window)) { finalState('cart'); return; }
     reset();
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
-      if (visible && !looping) { looping = true; play(); }
+      if (visible && !looping && !picked) { looping = true; play(); }
     }, { threshold: .2 }).observe(wrap);
   }
 
