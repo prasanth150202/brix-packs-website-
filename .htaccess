@@ -1,0 +1,8 @@
+# Files that are in this folder for the team, not for visitors.
+<FilesMatch "\.(md|sql|mjs)$|^config(\.sample)?\.php$|^\.">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(\.git|\.claude|tests)(/|$) - [F,L]
+</IfModule>

@@ -1,0 +1,6 @@
+# Holds the database password. This repository is public.
+api/config.php
+# Internal notes, not for the public repository.
+LAUNCH-CHECKLIST.md
+.claude/
+.DS_Store

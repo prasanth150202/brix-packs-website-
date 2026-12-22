@@ -331,16 +331,15 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .paynote{font-size:.86rem;text-align:center;margin-top:12px;color:var(--ink);animation:rise .3s}
 
 /* Product card: AI picks inside the cart */
-.level-cart-stage{width:500px;max-width:100%;margin-left:auto;padding:0;background:transparent;border:0;border-radius:0}
-.level-cart-stage .game{height:500px;border-radius:10px;border:1px solid #e5e5e5;box-shadow:none;overflow:hidden}
-.level-cart-stage .announce,
-.level-cart-stage .cart-head,
-.level-cart-stage .lines,
-.level-cart-stage .prog,
-.level-cart-stage .sum,
-.level-cart-stage .pay,
-.level-cart-stage .paynote,
-.level-cart-stage .cpn-note{display:none}
+.level-cart-stage{width:100%;max-width:500px;margin-left:auto;padding:0;background:transparent;border:0;border-radius:0}
+.level-cart-stage .game{border-radius:10px;border:1px solid #e5e5e5;box-shadow:none;overflow:hidden}
+.level-cart-stage .cart-head{padding:20px 20px 0}
+.level-cart-stage .lines{padding:6px 20px 0}
+.level-cart-stage .prog{margin:8px 7px 6px}
+.level-cart-stage .cpn-note{padding:0 20px}
+.level-cart-stage .sum{margin:8px 20px 0}
+.level-cart-stage .pay{width:calc(100% - 40px);margin:16px 20px 20px}
+.level-cart-stage .paynote{margin:0 20px 20px}
 .level-cart-stage .game-body{padding:0}
 .level-cart-stage #upsells{padding:0 20px 18px}
 .level-cart-stage #upsells .row{height:94px;padding:0;border-bottom:1px solid var(--line)}
@@ -356,7 +355,15 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .level-cart-stage #upsells .addbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
 .level-cart-stage .sub-h{height:56px;margin:0;padding:0 26px;border-top:0;border-bottom:0;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#777}
 .level-cart-stage .sub-h:last-of-type{height:60px;border-top:1px solid #ededed;margin-top:0}
-.level-cart-stage .coupons{display:none}
+.level-cart-stage .coupons{padding:4px 20px 8px;scroll-padding:0 20px}
+@media(max-width:460px){
+  .level-cart-stage #upsells .row{height:auto;min-height:84px;padding:12px 0}
+  .level-cart-stage #upsells .thumb{width:44px;height:44px}
+  .level-cart-stage #upsells .nm{font-size:15px}
+  .level-cart-stage #upsells .nm small{font-size:12.5px}
+  .level-cart-stage #upsells .price{font-size:14px;margin:0}
+  .level-cart-stage #upsells .addbtn{width:auto;min-width:58px;height:34px;padding:0 9px;font-size:13px}
+}
 
 /* level 2 */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -516,20 +523,23 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 
 /* pricing */
 .billing{margin-top:30px}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;max-width:1080px;margin:auto}
 .plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;transition:outline-color .3s}
 .plan h3{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.plan.hot{background:var(--ink);border-color:var(--ink);color:#fff}
-.plan.hot h3,.plan.hot .amt,.plan.hot .charge,.plan.hot .stat b{color:#fff}
-.plan.hot .sub,.plan.hot .stat,.plan.hot .wm{color:#a3a3a3}
-.plan.hot .stat-bar{background:#2f2f2f}
-.plan.hot .stat-bar i{background:#fff}
+.plan h3{font-family:var(--sans);font-size:.95rem;font-weight:400;letter-spacing:0;text-transform:none}
+.plan.hot{background:#fff;border-color:var(--line2);color:var(--ink)}
+.plan.hot h3,.plan.hot .amt,.plan.hot .charge,.plan.hot .stat b{color:var(--ink)}
+.plan.hot .sub,.plan.hot .stat,.plan.hot .wm{color:var(--muted)}
+.plan.hot .stat-bar{background:var(--line)}
+.plan.hot .stat-bar i{background:var(--ink)}
+.plan .charge{flex:none}.plan .wm{flex:1 0 auto}
 .plan.picked{outline:2px solid var(--ink);outline-offset:5px}
-.badge{position:absolute;top:24px;right:22px;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.3);color:#fff;padding:3px 9px;border-radius:999px}
+.badge{position:absolute;top:20px;right:20px;font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:0;text-transform:none;border:0;background:#b6f7c5;color:#14532d;padding:3px 10px;border-radius:999px}
 .pickflag{display:none;position:absolute;top:-12px;left:22px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
 .plan.hot .pickflag{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .picked .pickflag{display:block}
-.amt{font-family:var(--display);font-size:3.2rem;font-weight:500;letter-spacing:-.05em;margin-top:22px;line-height:1}
+.amt{font-family:var(--display);font-size:2rem;font-weight:600;letter-spacing:-.05em;margin-top:8px;line-height:1.15}
+.plan[data-plan="free"] .amt{font-size:1.55rem}
 .amt span{font-family:var(--sans);font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:2px}
 .plan .sub{font-size:.84rem;color:var(--soft);min-height:42px;margin-top:10px}
 .stat{display:flex;justify-content:space-between;gap:10px;margin:22px 0 8px;font-size:.78rem;color:var(--soft)}
@@ -537,7 +547,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .stat-bar{height:3px;background:var(--line);border-radius:99px;overflow:hidden}
 .stat-bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:inherit;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
 .charge{font-size:.88rem;color:var(--ink);margin:20px 0 10px;flex:1;line-height:1.5}
-.wm{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;margin-bottom:22px}
+.wm{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;line-height:1.8;margin-bottom:22px}
 .wm .i{width:15px;height:15px;margin-top:2px;stroke-width:2}
 .included{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:40px}
 .included b{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
@@ -735,8 +745,8 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 
 <header><nav class="wrap" aria-label="Main">
   <a class="logo" href="#top"><img src="assets/brix-icon.png" alt="" width="26" height="26">BRIX</a>
-  <div class="links"><a href="#play">The Demo</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#demo">Book a Demo</a><a href="#faq">FAQ</a><a href="blog.html">Blog</a></div>
-  <div class="nav-cta"><a class="btn line sm" href="#demo" data-cta="nav-demo"><span class="xl">Book a demo</span><span class="xs">Demo</span></a><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="nav-install"><span class="xl">Install free</span><span class="xs">Install</span></a></div>
+  <div class="links"><a href="#play">The Demo</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#demo">Book a Demo</a><a href="#faq">FAQ</a></div>
+  <div class="nav-cta"><a class="btn line sm" href="#demo" data-cta="nav-demo"><span class="xl">Book a demo</span><span class="xs">Demo</span></a><a class="btn solid sm" href="https://apps.shopify.com/comboforge" data-install data-cta="nav-install"><span class="xl">Install free</span><span class="xs">Install</span></a></div>
 </nav></header>
 
 <main id="main">
@@ -749,11 +759,11 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <p class="lead">BRIX: Bundles, Packs &amp; Upsells helps Shopify stores show the right products while shoppers buy. Play the demo below, try each feature for yourself, then bring the ones you like to your store.</p>
       <div class="actions">
         <a class="btn solid" href="#level-cart" data-cta="hero-play">Start the demo<svg class="i"><use href="#i-arr"/></svg></a>
-        <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="hero-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a>
+        <a class="btn line" href="https://apps.shopify.com/comboforge" data-install data-cta="hero-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a>
       </div>
       <p class="hero-alt">Prefer a live walkthrough? <a class="tlink" href="#demo" data-cta="hero-demo">Book a demo</a></p>
     </div>
-    <div class="scene-wrap reveal" id="sceneWrap" role="img" aria-label="Animated example: a store owner asks BRIX AI to raise the cart value. BRIX adds jeans as an upsell, turns on a rewards bar, and the cart unlocks free shipping and a coupon.">
+    <div class="scene-wrap reveal" id="sceneWrap" role="img" aria-label="Animated example: a store owner asks BRIX AI to suggest jeans with every shirt. BRIX AI drafts the pairing, jeans show as a cart upsell, and the cart unlocks free shipping and a reward.">
       <div class="scene" id="scene" aria-hidden="true">
         <div class="hand hand-1">Just ask<br>BRIX AI
           <svg class="ul" viewBox="0 0 112 12"><path pathLength="1" d="M3 8c22-5 50 2 74-2 11-2 21-2 32 0"/></svg>
@@ -768,18 +778,18 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
           <div class="sbar"><b>9:41</b><span><i></i><i></i><i></i><b></b></span></div>
           <div class="ph-head"><img src="assets/brix-icon.png" alt="" width="24" height="24"><div><strong>BRIX AI</strong><small>Cart editor</small></div><span class="live"></span></div>
           <div class="ph-chat">
-            <div class="pm bot">Hi. What should I change in your cart today?</div>
-            <div class="pm me" id="phMe">Change the cart to increase the cart value</div>
+            <div class="pm bot">Hi. Which products go well together?</div>
+            <div class="pm me" id="phMe">Show jeans with every shirt in the cart</div>
             <div class="pm bot typing" id="phTyping"><i></i><i></i><i></i></div>
-            <div class="pm bot" id="phReply">Done. Here is what I changed:
+            <div class="pm bot" id="phReply">Here is a draft for you to check:
               <ul>
-                <li><svg class="i"><use href="#i-check"/></svg>Added jeans as a smart upsell</li>
-                <li><svg class="i"><use href="#i-check"/></svg>Turned on a rewards bar</li>
-                <li><svg class="i"><use href="#i-check"/></svg>BIG15 coupon unlocks at $100</li>
+                <li><svg class="i"><use href="#i-check"/></svg>Jeans suggested with every shirt</li>
+                <li><svg class="i"><use href="#i-check"/></svg>Matched to products in your store</li>
+                <li><svg class="i"><use href="#i-check"/></svg>Goes live when you save it</li>
               </ul>
             </div>
           </div>
-          <div class="ph-input"><span class="ph-txt"><span id="phType"></span><i class="caret"></i><span class="ph-ph">Ask BRIX AI anything</span></span><b class="send" id="phSend"><svg class="i"><use href="#i-up"/></svg></b></div>
+          <div class="ph-input"><span class="ph-txt"><span id="phType"></span><i class="caret"></i><span class="ph-ph">Describe a pairing</span></span><b class="send" id="phSend"><svg class="i"><use href="#i-up"/></svg></b></div>
         </div></div>
 
         <div class="float f-reward"><div class="fcard reward">
@@ -799,7 +809,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
         </div></div>
 
         <div class="float f-ways"><div class="fcard ways">
-          <h4><img src="assets/brix-icon.png" alt="" width="18" height="18">Ways BRIX AI lifts AOV</h4>
+          <h4><img src="assets/brix-icon.png" alt="" width="18" height="18">Ways BRIX lifts AOV</h4>
           <ul>
             <li><span class="wi"><svg class="i"><use href="#i-prog"/></svg></span><div><strong>Rewards progress bar</strong><small>Nudges to the next goal</small></div></li>
             <li><span class="wi"><svg class="i"><use href="#i-cart"/></svg></span><div><strong>Smart upsells</strong><small>Frequently bought together</small></div></li>
@@ -861,7 +871,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <div><b>Why it helps</b><p>Shoppers can add a useful item and find a coupon without leaving the cart. They also see how much more to add for a reward.</p></div>
       <div><b>Example</b><p>A shopper has a hoodie in the cart, sees a matching cap and picks a coupon.</p></div>
     </div>
-    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l1-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l1-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/comboforge" data-install data-cta="l1-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l1-demo">Book a demo</a><span class="note-s">In every plan</span></div>
   </div>
   <div class="stage level-cart-stage reveal">
     <div class="game" id="cartGame">
@@ -886,7 +896,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
           <div class="tot"><span>Total</span><span id="sumTot">$54.95</span></div>
         </div>
         <button class="pay" id="payBtn" type="button">Checkout</button>
-        <p class="paynote" id="payNote" hidden>This is a demo checkout. <a href="https://apps.shopify.com/thebrix-io" data-install data-cta="l1-checkout-install">Get this cart in your store</a></p>
+        <p class="paynote" id="payNote" hidden>This is a demo checkout. <a href="https://apps.shopify.com/comboforge" data-install data-cta="l1-checkout-install">Get this cart in your store</a></p>
       </div>
     </div>
     <p class="note">Sample products and prices</p>
@@ -909,7 +919,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <div><b>Why it helps</b><p>Shoppers get to choose what they like and enjoy your bundle discount.</p></div>
       <div><b>Example</b><p>A shopper picks a top, pants and a bag to make one full look.</p></div>
     </div>
-    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l2-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l2-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/comboforge" data-install data-cta="l2-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l2-demo">Book a demo</a><span class="note-s">In every plan</span></div>
   </div>
   <div class="stage reveal">
     <div class="game">
@@ -942,7 +952,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <div><b>Why it helps</b><p>Shoppers can pick the size that suits them and save.</p></div>
       <div><b>Example</b><p>A food store offers 250 g, 500 g and 1 kg packs.</p></div>
     </div>
-    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l3-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l3-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/comboforge" data-install data-cta="l3-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l3-demo">Book a demo</a><span class="note-s">In every plan</span></div>
   </div>
   <div class="stage reveal">
     <div class="game">
@@ -964,7 +974,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   <div class="eyebrow">Halfway point</div>
   <h2>Every feature you are playing is in <em>every plan.</em></h2>
   <p>You have finished <b data-levels>0 of 6</b> levels so far. Even the Free plan has every feature.</p>
-  <div class="actions"><a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="band-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="band-demo">Book a demo</a></div>
+  <div class="actions"><a class="btn inv" href="https://apps.shopify.com/comboforge" data-install data-cta="band-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="band-demo">Book a demo</a></div>
 </div></section>
 
 <!-- LEVEL 4 -->
@@ -984,7 +994,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <div><b>Why it helps</b><p>Shoppers can quickly see what goes well together.</p></div>
       <div><b>Example</b><p>A beauty store shows a serum and cream next to a face wash.</p></div>
     </div>
-    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l4-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l4-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/comboforge" data-install data-cta="l4-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l4-demo">Book a demo</a><span class="note-s">In every plan</span></div>
   </div>
   <div class="stage reveal">
     <div class="game">
@@ -1015,7 +1025,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     <div class="level-tag"><span class="lvl">Level 05<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
     <div class="feat">Ask BRIX AI · Prompt based updates</div>
     <h2>Set it up with <em>one prompt.</em></h2>
-    <p class="intro">You type what you want to set up or change, and BRIX AI helps you do it.</p>
+    <p class="intro">Describe a bundle, or say which products go together. BRIX AI makes a draft, and you check it before it goes live.</p>
     <div class="mission"><b>Mission</b><p>Tap a prompt or type your own idea. Then review the draft.</p></div>
     <ul class="goals">
       <li data-goal="ai-ask"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Ask BRIX AI for an offer</span></li>
@@ -1025,17 +1035,17 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <div><b>Why it helps</b><p>You have a simple place to start.</p></div>
       <div><b>Example</b><p>You type: Make a skin care bundle with my face wash, serum and cream.</p></div>
     </div>
-    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="l5-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l5-demo">Book a demo</a><span class="note-s">In every plan</span></div>
+    <div class="level-cta"><a class="btn solid sm" href="https://apps.shopify.com/comboforge" data-install data-cta="l5-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line sm" href="#demo" data-cta="l5-demo">Book a demo</a><span class="note-s">In every plan</span></div>
   </div>
   <div class="stage reveal">
     <div class="game">
       <div class="game-bar"><span class="dots"><i></i><i></i><i></i></span><span>BRIX AI</span><span class="chip">Demo</span></div>
       <div class="game-body">
-        <div class="chat" id="chat" aria-live="polite"><div class="msg bot">Hi. Tell me what you want to set up or change, and I will make a draft for you to check.</div></div>
+        <div class="chat" id="chat" aria-live="polite"><div class="msg bot">Hi. Describe a bundle, or tell me which products go together, and I will make a draft for you to check.</div></div>
         <div class="chips" id="aiChips">
           <button class="chip-btn" type="button" data-prompt="Make a skin care bundle with my face wash, serum and cream">Make a skin care bundle</button>
-          <button class="chip-btn" type="button" data-prompt="Show a free shipping bar at $75">Free shipping bar at $75</button>
-          <button class="chip-btn" type="button" data-prompt="Add a 10% coupon for orders over $90">10% coupon over $90</button>
+          <button class="chip-btn" type="button" data-prompt="Show socks with every hoodie">Show socks with every hoodie</button>
+          <button class="chip-btn" type="button" data-prompt="Recommend serum and cream with my face wash">Serum and cream with face wash</button>
         </div>
         <form class="ask" id="askForm"><label class="sr" for="askInput">Your idea for BRIX AI</label><input id="askInput" maxlength="140" placeholder="Or type your own idea…" autocomplete="off"><button class="btn solid sm" type="submit">Ask</button></form>
       </div>
@@ -1055,7 +1065,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     <ul class="goals">
       <li data-goal="boss-done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Defeat the Pricing Puzzle</span></li>
     </ul>
-    <div class="level-cta"><a class="btn inv sm" href="https://apps.shopify.com/thebrix-io" data-install data-cta="boss-side-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost sm" href="#demo" data-cta="boss-side-demo">Book a demo</a></div>
+    <div class="level-cta"><a class="btn inv sm" href="https://apps.shopify.com/comboforge" data-install data-cta="boss-side-install">Install free<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost sm" href="#demo" data-cta="boss-side-demo">Book a demo</a></div>
   </div>
   <div class="reveal">
     <div class="boss" id="boss">
@@ -1074,53 +1084,34 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   </div>
   <div class="moves">
     <div class="move reveal"><span class="n">01</span><h3>Install the app</h3><p>Add BRIX to your Shopify store.</p></div>
-    <div class="move reveal"><span class="n">02</span><h3>Make your offer</h3><p>Pick your products and set your offer. You can also tell BRIX AI your idea.</p></div>
+    <div class="move reveal"><span class="n">02</span><h3>Make your offer</h3><p>Pick your products and set your offer. You can also describe a bundle or pairing to BRIX AI.</p></div>
     <div class="move reveal"><span class="n">03</span><h3>Go live</h3><p>Check your offer, then show it to shoppers.</p></div>
   </div>
-  <div class="center-cta"><a class="btn solid" href="https://apps.shopify.com/thebrix-io" data-install data-cta="how-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line" href="#demo" data-cta="how-demo">Book a demo</a></div>
+  <div class="center-cta"><a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="how-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line" href="#demo" data-cta="how-demo">Book a demo</a></div>
 </div></section>
 
 <!-- PRICING -->
 <section id="pricing" class="wash"><div class="wrap">
-  <div class="center-head"><div class="eyebrow">Pricing</div><h2>Simple pricing. <em>Every feature, every plan.</em></h2><p>Start for free. Every plan has all features and no order limit. Order charges depend on your plan.</p>
-    <div class="seg billing" role="group" aria-label="Billing period"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly · 2 months free</button></div>
-  </div>
+  <div class="center-head"><div class="eyebrow">Pricing</div><h2>Simple pricing. <em>Every feature, every plan.</em></h2><p>Start free, then choose a plan as your store grows.</p></div>
   <div class="plans" id="plans">
     <article class="plan" data-plan="free">
       <span class="pickflag">Your pick</span>
-      <h3>Free</h3><div class="amt">$0<span>/month</span></div><div class="sub">Free to install</div>
-      <div class="stat"><span>Orders a month with no extra charge</span><b>None</b></div><div class="stat-bar"><i data-w="0"></i></div>
-      <p class="charge">Pay $0.03 per order, only after you get sales from the app features.</p>
-      <p class="wm"><svg class="i"><use href="#i-plus"/></svg>Shows a “Powered by BRIX” watermark</p>
-      <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="plan-free">Install free<svg class="i ne"><use href="#i-ne"/></svg></a>
-    </article>
-    <article class="plan" data-plan="lite" data-m="9" data-y="90">
-      <span class="pickflag">Your pick</span>
-      <h3>Lite</h3><div class="amt">$9<span>/month</span></div><div class="sub">or $90 billed yearly · 7-day free trial</div>
-      <div class="stat"><span>Orders a month with no extra charge</span><b>300</b></div><div class="stat-bar"><i data-w="10"></i></div>
-      <p class="charge">No extra charges up to 300 orders a month, then $0.02 per order.</p>
-      <p class="wm"><svg class="i"><use href="#i-check"/></svg>No “Powered by BRIX” watermark</p>
-      <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="plan-lite">Start free trial<svg class="i ne"><use href="#i-ne"/></svg></a>
+      <h3>Free</h3><div class="amt">Free to install</div><div class="sub">No charge for your first 20 orders a month. Then 0.8% commission only on orders using BRIX features below, never more than $49 a month.</div>
+      <p class="charge"><b>Features</b></p>
+      <p class="wm">✓ &nbsp; AI Bundles - Build Your Own Combo<br>✓ &nbsp; Custom Packs by Weight or Quantity<br>✓ &nbsp; AI Cart Upsell with Coupon Slider<br>✓ &nbsp; Show Progress Bar &amp; Announcement Bar<br>✓ &nbsp; FBT, Coupons - For Product &amp; Cart Pages<br>✓ &nbsp; AI prompt based feature updates<br>✓ &nbsp; Shows a “Powered by BRIX” watermark</p>
+      <a class="btn line" href="https://apps.shopify.com/comboforge" data-install data-cta="plan-free">Install free</a>
     </article>
     <article class="plan hot" data-plan="starter" data-m="29" data-y="290">
-      <span class="badge">Recommended</span><span class="pickflag">Your pick</span>
-      <h3>Starter</h3><div class="amt">$29<span>/month</span></div><div class="sub">or $290 billed yearly · 7-day free trial</div>
-      <div class="stat"><span>Orders a month with no extra charge</span><b>1,000</b></div><div class="stat-bar"><i data-w="33"></i></div>
-      <p class="charge">No extra charges up to 1,000 orders a month, then $0.01 per order.</p>
-      <p class="wm"><svg class="i"><use href="#i-check"/></svg>No “Powered by BRIX” watermark</p>
-      <a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="plan-starter">Start free trial<svg class="i ne"><use href="#i-ne"/></svg></a>
-    </article>
-    <article class="plan" data-plan="pro" data-m="59" data-y="590">
       <span class="pickflag">Your pick</span>
-      <h3>Pro</h3><div class="amt">$59<span>/month</span></div><div class="sub">or $590 billed yearly · 7-day free trial</div>
-      <div class="stat"><span>Orders a month with no extra charge</span><b>3,000</b></div><div class="stat-bar"><i data-w="100"></i></div>
-      <p class="charge">No extra charges up to 3,000 orders a month, then $0.005 per order.</p>
-      <p class="wm"><svg class="i"><use href="#i-check"/></svg>No “Powered by BRIX” watermark</p>
-      <a class="btn line" href="https://apps.shopify.com/thebrix-io" data-install data-cta="plan-pro">Start free trial<svg class="i ne"><use href="#i-ne"/></svg></a>
+      <span class="badge">Recommended</span>
+      <h3>Starter</h3><div class="amt">$29<span>/ month</span></div><div class="sub">or $290/year and save 17%</div>
+      <p class="charge"><b>Features</b></p>
+      <p class="wm">✓ &nbsp; Unlimited orders. No extra charges.<br>✓ &nbsp; AI Bundles - Build Your Own Combo<br>✓ &nbsp; Custom Packs by Weight or Quantity<br>✓ &nbsp; AI Cart Upsell with Coupon Slider<br>✓ &nbsp; Show Progress Bar &amp; Announcement Bar<br>✓ &nbsp; FBT, Coupons - For Product &amp; Cart Pages<br>✓ &nbsp; AI prompt based feature updates<br>✓ &nbsp; No “Powered by BRIX” watermark</p>
+      <a class="btn line" href="https://apps.shopify.com/comboforge" data-install data-cta="plan-starter">Start free trial</a>
+      <p class="price-note">7-day free trial</p>
     </article>
   </div>
-  <div class="included"><b>Every plan includes</b><span>AI Bundles</span><span>Custom Packs</span><span>AI Cart Upsell + Coupon Slider</span><span>Progress + Announcement Bar</span><span>AI Frequently Bought Together</span><span>BRIX AI prompts</span><span>No order limit</span></div>
-  <p class="price-note">Recurring and usage charges are billed every 30 days. <a class="tlink" href="pricing.html">Compare all plan details</a></p>
+  <p class="price-note">Starter is billed every 30 days, or once a year. <a class="tlink" href="pricing.html">See pricing details</a></p>
   <div class="plan-help"><span>Not sure which plan?</span><a class="tlink" href="#level-boss" data-cta="pricing-boss">Play the Plan Finder</a><a class="tlink" href="#demo" data-cta="pricing-demo">Book a demo</a></div>
 </div></section>
 
@@ -1135,7 +1126,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       <li><svg class="i"><use href="#i-check"/></svg>Get help picking your first offer</li>
       <li><svg class="i"><use href="#i-check"/></svg>Ask about plans, order charges and setup</li>
     </ul>
-    <div class="self"><p>Rather try it yourself first?</p><a class="btn solid" href="https://apps.shopify.com/thebrix-io" data-install data-cta="demo-side-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a></div>
+    <div class="self"><p>Rather try it yourself first?</p><a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="demo-side-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a></div>
   </div>
   <form class="form reveal" id="demoForm" novalidate>
     <div id="formIn">
@@ -1154,13 +1145,15 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
         <div class="pick" role="group" aria-labelledby="lTime" id="dTime"><button type="button" aria-pressed="false" data-time="Morning">Morning</button><button type="button" aria-pressed="false" data-time="Afternoon">Afternoon</button><button type="button" aria-pressed="false" data-time="Evening">Evening</button></div>
         <p class="tz">Times are in your time zone: <b id="tz">your local time</b></p><p class="err" id="eTime"></p>
       </div>
+      <div class="sr" aria-hidden="true"><label for="dWebsite">Leave this empty</label><input id="dWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="eSend" role="alert"></p>
       <button class="btn solid full" type="submit" id="demoSubmit">Request my demo<svg class="i"><use href="#i-arr"/></svg></button>
     </div>
     <div class="success" id="demoSuccess" role="status" hidden>
       <div class="ok-big" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
-      <h3>Demo request ready</h3>
+      <h3 id="successTitle">Demo request ready</h3>
       <p id="successMsg"></p>
-      <a class="btn solid" href="https://apps.shopify.com/thebrix-io" data-install data-cta="demo-success-install">While you wait: install free<svg class="i ne"><use href="#i-ne"/></svg></a>
+      <a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="demo-success-install">While you wait: install free<svg class="i ne"><use href="#i-ne"/></svg></a>
     </div>
   </form>
 </div></section>
@@ -1170,21 +1163,21 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   <div class="faq-side">
     <div class="eyebrow">FAQ</div>
     <h2>Common <em>questions.</em></h2>
-    <p>Something else on your mind? Write to <a class="tlink" href="mailto:support@brixupsell.thebrix.io">support@brixupsell.thebrix.io</a> or book a demo.</p>
+    <p>Something else on your mind? Write to <a class="tlink" href="mailto:support@bundles.thebrix.io">support@bundles.thebrix.io</a> or book a demo.</p>
     <a class="btn line" href="#demo" data-cta="faq-demo">Book a demo</a>
   </div>
   <div>
     <details open><summary>What is a product bundle?<svg class="i"><use href="#i-plus"/></svg></summary><p>A product bundle is a group of products that shoppers buy together.</p></details>
     <details><summary>What is an upsell in this app?<svg class="i"><use href="#i-plus"/></svg></summary><p>It is when you show shoppers more products that they may want to add to their order.</p></details>
     <details><summary>Is the game on this page the real app?<svg class="i"><use href="#i-plus"/></svg></summary><p>No. The levels on this page are a demo with sample products and prices. Install BRIX to set up real offers in your store, or book a demo to see the app.</p></details>
-    <details><summary>Is there a free plan?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. The Free plan has every feature. You pay $0.03 per order only after you get sales from the app features.</p></details>
-    <details><summary>Which plan has bundles and packs?<svg class="i"><use href="#i-plus"/></svg></summary><p>All four plans have AI Bundles and Custom Packs.</p></details>
-    <details><summary>Which plan has Frequently Bought Together and BRIX AI?<svg class="i"><use href="#i-plus"/></svg></summary><p>All four plans have both.</p></details>
-    <details><summary>Is there an order limit?<svg class="i"><use href="#i-plus"/></svg></summary><p>No. Paid plans add a small charge per order after 300, 1,000 or 3,000 orders a month.</p></details>
+    <details><summary>Is there a free plan?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. Free includes every feature. Your first 20 orders each month are free; after that, a 0.8% commission applies only to orders using BRIX features, never more than $49 a month.</p></details>
+    <details><summary>Which plan has bundles and packs?<svg class="i"><use href="#i-plus"/></svg></summary><p>Both Free and Starter include AI Bundles and Custom Packs.</p></details>
+    <details><summary>Which plan has Frequently Bought Together and BRIX AI?<svg class="i"><use href="#i-plus"/></svg></summary><p>Both plans include Frequently Bought Together and BRIX AI.</p></details>
+    <details><summary>Is there an order limit?<svg class="i"><use href="#i-plus"/></svg></summary><p>Starter includes unlimited orders with no extra charges. Free includes the first 20 orders each month, then charges 0.8% only on orders using BRIX features, never more than $49 a month.</p></details>
     <details><summary>Can shoppers pick products from different collections?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. They can use the bundle builder to make their own combo.</p></details>
-    <details><summary>Can I pay each year?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. Lite is $90, Starter is $290 and Pro is $590 billed yearly.</p></details>
-    <details><summary>Do paid plans show the BRIX watermark?<svg class="i"><use href="#i-plus"/></svg></summary><p>No. Lite, Starter and Pro do not show the “Powered by BRIX” watermark.</p></details>
-    <details><summary>Are there extra charges?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes, per order charges. Free is $0.03 per order. Lite is $0.02 after 300 orders a month, Starter is $0.01 after 1,000 and Pro is $0.005 after 3,000.</p></details>
+    <details><summary>Can I pay each year?<svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. Starter is $290 billed yearly, saving 17% compared with monthly billing.</p></details>
+    <details><summary>Do paid plans show the BRIX watermark?<svg class="i"><use href="#i-plus"/></svg></summary><p>Starter does not show the “Powered by BRIX” watermark. The Free plan does.</p></details>
+    <details><summary>Are there extra charges?<svg class="i"><use href="#i-plus"/></svg></summary><p>On Free, after your first 20 BRIX orders each month, there is a 0.8% commission on what BRIX sold through bundles, packs and Frequently Bought Together. It is never more than $49 a month. Starter has no extra order charges.</p></details>
     <details><summary>Will I sell more with BRIX?<svg class="i"><use href="#i-plus"/></svg></summary><p>It helps you show more products to shoppers. Sales depend on your products, prices and offers.</p></details>
     <details><summary>How do I book a demo?<svg class="i"><use href="#i-plus"/></svg></summary><p>Fill in the form in the Book a Demo section above. We will reply by email to confirm a time.</p></details>
   </div>
@@ -1194,18 +1187,18 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <section class="cta dark"><div class="wrap">
   <h2>Your store is the <em>next level.</em></h2>
   <p>Start free with every feature. Pick a paid plan when your orders grow.</p>
-  <div class="actions"><a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="final-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="final-demo">Book a live demo</a></div>
+  <div class="actions"><a class="btn inv" href="https://apps.shopify.com/comboforge" data-install data-cta="final-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="final-demo">Book a live demo</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="foot">
     <div><span class="flogo"><img src="assets/brix-icon.png" alt="" width="24" height="24">BRIX</span><p>BRIX: Bundles, Packs &amp; Upsells is a Shopify app for product bundles, packs and upsell offers.</p></div>
-    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://apps.shopify.com/thebrix-io" data-install data-cta="footer-install">Install on Shopify</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="mailto:support@brixupsell.thebrix.io">Support</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="https://apps.shopify.com/comboforge" data-install data-cta="footer-install">Install on Shopify</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="mailto:support@bundles.thebrix.io">Support</a></li><li><a href="https://thecomboforge.com/privacy.html">Privacy Policy</a></li></ul></div>
     <div><h4>Also from BRIX</h4><ul><li><a href="https://thebrix.io" rel="noopener">BRIX</a></li><li><a href="https://apps.shopify.com/brix-tryon" rel="noopener">BRIX TryOn</a></li><li><a href="https://connect.thebrix.io" rel="noopener">BRIX Connect</a></li></ul></div>
   </div>
-  <div class="foot-b"><span>support@brixupsell.thebrix.io</span><button class="reset" type="button" id="resetQuest">Reset my demo progress</button></div>
+  <div class="foot-b"><span>support@bundles.thebrix.io</span><button class="reset" type="button" id="resetQuest">Reset my demo progress</button></div>
 </div></footer>
 
 <div class="toasts" id="toasts"></div>
@@ -1218,7 +1211,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     <h2 id="legendTitle">You are an <em>AOV Legend.</em></h2>
     <p>You played every BRIX feature. Your demo order grew from <b>$48</b> to <b data-order>$48</b>.</p>
     <p style="margin-top:8px">Now give your own shoppers the same experience.</p>
-    <div class="actions"><a class="btn inv" href="https://apps.shopify.com/thebrix-io" data-install data-cta="legend-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="legend-demo" id="legendDemo">Book a demo</a></div>
+    <div class="actions"><a class="btn inv" href="https://apps.shopify.com/comboforge" data-install data-cta="legend-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="legend-demo" id="legendDemo">Book a demo</a></div>
     <button class="textbtn" type="button" id="legendClose">Keep exploring</button>
   </div>
 </dialog>
@@ -1230,10 +1223,10 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 
   /* ---------- Settings: change these when you go live ---------- */
   const CONFIG = {
-    installUrl: 'https://apps.shopify.com/thebrix-io',
+    installUrl: 'https://apps.shopify.com/comboforge',
     demoUrl: '',       // Optional booking page (for example a Calendly link). If set, the demo form opens it.
-    demoEndpoint: '',  // Optional URL that takes a JSON POST of the demo form (CRM, form service).
-    demoEmail: 'support@brixupsell.thebrix.io', // Used when neither of the two above is set.
+    demoEndpoint: 'api/lead.php',  // Saves the demo form in MySQL (this site's own PHP, see api/).
+    demoEmail: 'support@bundles.thebrix.io', // Used when neither of the two above is set.
     storageKey: 'brix-quest-v1'
   };
 
@@ -1622,7 +1615,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   /* ---------- Level 4: Match Maker ---------- */
   const ROUNDS = [
     { item: { name: 'Phone', ic: 'p-phone', img: 'phone.jpg' }, prompt: 'Tap the 2 items that go well with this phone.', options: [
-      { name: 'Charger', ic: 'p-plug', img: 'electronics-buds.jpg', ok: true }, { name: 'Wool socks', ic: 'p-socks', img: 'wool-socks.jpg' }, { name: 'Earbuds', ic: 'p-buds', img: 'electronics-buds.jpg', ok: true }, { name: 'Almonds', ic: 'p-pouch', img: 'almonds.jpg' }] },
+      { name: 'Charger', ic: 'p-plug', ok: true }, { name: 'Wool socks', ic: 'p-socks', img: 'wool-socks.jpg' }, { name: 'Earbuds', ic: 'p-buds', img: 'electronics-buds.jpg', ok: true }, { name: 'Almonds', ic: 'p-pouch', img: 'almonds.jpg' }] },
     { item: { name: 'Face wash', ic: 'p-pump', img: 'face-wash.jpg' }, prompt: 'Tap the 2 items that go well with this face wash.', options: [
       { name: 'Trail cap', ic: 'p-cap', img: 'trail-cap.jpg' }, { name: 'Serum', ic: 'p-dropper', img: 'serum.jpg', ok: true }, { name: 'Camp mug', ic: 'p-mug', img: 'camp-mug.jpg' }, { name: 'Cream', ic: 'p-jar', img: 'cream.jpg', ok: true }] }
   ];
@@ -1711,14 +1704,15 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   /* ---------- Level 5: Ask BRIX AI ---------- */
   function draftFor(text) {
     const t = text.toLowerCase();
-    const amt = (t.match(/\$\s?(\d+)/) || [])[1];
-    const pct = (t.match(/(\d+)\s?%/) || [])[1];
-    if (/bundle|combo|kit|set\b/.test(t)) return { title: 'Skin care bundle', rows: [['Products', /face|serum|cream|skin/.test(t) ? 'Face wash, Serum, Cream' : 'The products you pick'], ['Offer', (pct || 10) + '% off when bought together'], ['Shows on', 'Product page and cart']] };
-    if (/pack|weight|\bkg\b|gram|quantity/.test(t)) return { title: 'Custom packs', rows: [['Sizes', '250 g, 500 g and 1 kg'], ['Offer', 'Better price for bigger packs'], ['Shows on', 'Product page']] };
-    if (/together|fbt|match|goes with/.test(t)) return { title: 'Frequently Bought Together', rows: [['Items', 'Matching items for this product'], ['Offer', 'Shoppers add them with the main item'], ['Shows on', 'Product page and cart']] };
-    if (/ship|progress|bar|announce|banner/.test(t)) return { title: 'Free shipping progress bar', rows: [['Goal', 'Free shipping at $' + (amt || 75)], ['Message', 'Add $X more for free shipping'], ['Shows on', 'Cart']] };
-    if (/coupon|discount|code|%|off/.test(t)) return { title: 'Cart coupon', rows: [['Code', 'SAVE' + (pct || 10)], ['Offer', (pct || 10) + '% off orders over $' + (amt || 90)], ['Shows on', 'Cart coupon slider']] };
-    return { title: 'Draft offer', rows: [['Your idea', text.length > 70 ? text.slice(0, 67) + '…' : text], ['Next step', 'Pick your products and offer'], ['Shows on', 'Where you choose']] };
+    const short = text.length > 70 ? text.slice(0, 67) + '…' : text;
+    const inApp = (title, where, what) => ({ title, rows: [['Where', where], ['What you set', what], ['Good to know', 'You set this up yourself in the app, no prompt needed']] });
+    // Prompts write bundles and product pairings in BRIX. Other offers are set in their own editor.
+    if (/bundle|combo|kit|routine|set\b/.test(t)) return { title: /face|serum|cream|skin/.test(t) ? 'Skin care bundle' : 'Bundle page', rows: [['Your idea', short], ['BRIX AI drafts', 'Layout, matching collections, page text and colors'], ['Next step', 'Fine-tune it, add your discount and save']] };
+    if (/ship|progress|\bbar\b|reward|gift|announce|banner/.test(t)) return inApp('Progress bar', 'Cart Editor', 'Your goals, rewards and message');
+    if (/coupon|discount|code|%/.test(t)) return inApp('Coupons', 'Coupons and Cart Editor', 'Which of your Shopify discount codes to show');
+    if (/pack|weight|\bkg\b|gram|quantity/.test(t)) return inApp('Custom packs', 'Packs', 'Pack sizes and the price for each');
+    if (/together|fbt|match|pair|recommend|suggest|show|goes with|\bwith\b/.test(t)) return { title: 'Product pairing', rows: [['Your idea', short], ['BRIX AI drafts', 'A rule matched to products in your store'], ['Shows in', 'Cart upsell or Frequently Bought Together']] };
+    return { title: 'Tell me a bit more', rows: [['Your idea', short], ['Try a bundle', 'Make a gift box with a mug and socks'], ['Or a pairing', 'Show socks with every hoodie']] };
   }
   let aiBusy = false;
   function addMsg(who, text) {
@@ -1768,26 +1762,24 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 
   /* ---------- Level 6: Boss / Plan Finder ---------- */
   const QUESTIONS = [
-    { key: 'orders', q: 'How many orders does your store get a month?', a: [['new', 'Just starting out'], ['300', 'Up to 300'], ['1000', '300 to 1,000'], ['more', 'More than 1,000']] },
+    { key: 'orders', q: 'How many orders does your store get a month?', a: [['new', 'Up to 20'], ['more', 'More than 20']] },
     { key: 'wm', q: 'How do you feel about a small “Powered by BRIX” watermark?', a: [['ok', 'It is fine for now'], ['remove', 'I want it removed']] },
     { key: 'store', q: 'What do you sell?', a: [['fashion', 'Fashion'], ['beauty', 'Beauty'], ['food', 'Food'], ['electronics', 'Electronics'], ['other', 'Something else']] }
   ];
   const PLANS = {
-    free: { name: 'Free', price: '$0/month', sub: 'Free to install.', charge: 'Pay $0.03 per order, only after you get sales from the app features. Shows a “Powered by BRIX” watermark.', cta: 'Install free' },
-    lite: { name: 'Lite', price: '$9/month', sub: 'Or $90 billed yearly. 7-day free trial.', charge: 'No extra charges up to 300 orders a month, then $0.02 per order. No watermark.', cta: 'Start free trial' },
-    starter: { name: 'Starter', price: '$29/month', sub: 'Or $290 billed yearly. 7-day free trial.', charge: 'No extra charges up to 1,000 orders a month, then $0.01 per order. No watermark.', cta: 'Start free trial' },
-    pro: { name: 'Pro', price: '$59/month', sub: 'Or $590 billed yearly. 7-day free trial.', charge: 'No extra charges up to 3,000 orders a month, then $0.005 per order. No watermark.', cta: 'Start free trial' }
+    free: { name: 'Free', price: 'Free to install', sub: 'First 20 orders each month are free.', charge: 'After 20 orders, 0.8% commission applies only to orders using BRIX features, never more than $49 a month. Includes the “Powered by BRIX” watermark.', cta: 'Install free' },
+    starter: { name: 'Starter', price: '$29/month', sub: 'Or $290/year and save 17%. 7-day free trial.', charge: 'Unlimited orders with no extra charges and no “Powered by BRIX” watermark.', cta: 'Start free trial' }
   };
   const FIRST_MOVE = {
     fashion: 'Start with AI Bundles: sell a top, pants and a bag as one full look.',
     beauty: 'Start with Frequently Bought Together: show a serum and cream next to a face wash.',
     food: 'Start with Custom Packs: offer 250 g, 500 g and 1 kg packs.',
     electronics: 'Start with the AI Cart Upsell: show a case or charger that works with a phone.',
-    other: 'Start with the AI Cart Upsell and a progress bar, or tell BRIX AI your idea.'
+    other: 'Start with the AI Cart Upsell and a progress bar, or describe a pairing to BRIX AI.'
   };
   let bossStep = 0;
   const bossAns = {};
-  const pickPlan = a => a.orders === 'new' ? (a.wm === 'remove' ? 'lite' : 'free') : a.orders === '300' ? 'lite' : a.orders === '1000' ? 'starter' : 'pro';
+  const pickPlan = a => a.orders === 'more' || a.wm === 'remove' ? 'starter' : 'free';
 
   function renderBoss(focus) {
     const hp = Math.round(100 - bossStep / QUESTIONS.length * 100);
@@ -1803,11 +1795,9 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   function showResult() {
     const plan = pickPlan(bossAns), P = PLANS[plan];
     state.plan = plan; save();
-    const alt = plan === 'lite' && bossAns.orders === '300' && bossAns.wm === 'ok'
-      ? '<p>Want to start at $0? The Free plan has every feature too, with the watermark.</p>' : '';
     $('#bossQ').hidden = true;
     const r = $('#bossResult');
-    r.innerHTML = '<span class="victory">' + ICON('i-check') + 'Boss defeated</span><small>Your best plan</small><h3 tabindex="-1" id="bossPlan">' + P.name + ' <span>' + P.price + '</span></h3><p>' + P.sub + '</p><p>' + P.charge + '</p>' + alt +
+    r.innerHTML = '<span class="victory">' + ICON('i-check') + 'Boss defeated</span><small>Your best plan</small><h3 tabindex="-1" id="bossPlan">' + P.name + ' <span>' + P.price + '</span></h3><p>' + P.sub + '</p><p>' + P.charge + '</p>' +
       '<div class="first-move"><b>Your first move</b>' + FIRST_MOVE[bossAns.store || 'other'] + '</div>' +
       '<div class="actions"><a class="btn inv" href="' + CONFIG.installUrl + '" target="_blank" rel="noopener" data-cta="boss-install-' + plan + '">' + P.cta + ICON('i-ne') + '</a><a class="btn ghost" href="#demo" data-cta="boss-demo">Book a demo</a><a class="tlink" href="#pricing" data-cta="boss-pricing">Compare plans</a></div>' +
       '<button class="textbtn" type="button" id="bossReplay">Play again</button>';
@@ -1856,12 +1846,17 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 
   /* ---------- Demo booking ---------- */
   function buildDemo() {
+    // The visitor's own calendar date (toISOString would give the UTC one).
+    const isoDay = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    // One id per page view: sending the same request again after a slow answer never makes a second lead.
+    const leadId = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12);
+    let sending = false;
     const days = [], d = new Date();
     while (days.length < 6) {
       d.setDate(d.getDate() + 1);
       if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
     }
-    $('#dDays').innerHTML = days.map(x => '<button type="button" aria-pressed="false" data-day="' + x.toDateString() + '">' + x.toLocaleDateString(undefined, { weekday: 'short' }) + '<small>' + x.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '</small></button>').join('');
+    $('#dDays').innerHTML = days.map(x => '<button type="button" aria-pressed="false" data-day="' + x.toDateString() + '" data-iso="' + isoDay(x) + '">' + x.toLocaleDateString(undefined, { weekday: 'short' }) + '<small>' + x.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '</small></button>').join('');
     try { $('#tz').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your local time'; } catch (e) { /* keep default */ }
 
     const single = wrap => wrap.addEventListener('click', e => {
@@ -1878,6 +1873,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     const setErr = (id, input, msg) => { $(id).textContent = msg; if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
     $('#demoForm').addEventListener('submit', async e => {
       e.preventDefault();
+      if (sending) return;
       const name = $('#dName'), email = $('#dEmail');
       const day = $('#dDays [aria-pressed="true"]'), time = $('#dTime [aria-pressed="true"]');
       let ok = setErr('#eName', name, name.value.trim() ? '' : 'Please add your name.');
@@ -1894,11 +1890,25 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
       };
       let msg;
       if (CONFIG.demoEndpoint) {
+        const btn = $('#demoSubmit'), label = btn.innerHTML, stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), 20000);
+        let problem = '';
+        sending = true; btn.disabled = true; btn.textContent = 'Sending…'; $('#eSend').textContent = '';
         try {
-          const res = await fetch(CONFIG.demoEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error(res.status);
-          msg = 'Request sent. We will email you at ' + data.email + ' to confirm a time.';
-        } catch (err) { msg = null; }
+          // text/plain so the browser needs no extra permission request first.
+          const res = await fetch(CONFIG.demoEndpoint, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: stop.signal,
+            body: JSON.stringify(Object.assign({}, data, { id: leadId, day: day.dataset.iso, website: $('#dWebsite').value }))
+          });
+          const answer = await res.json().catch(() => ({}));
+          if (!res.ok || !answer.ok) problem = (res.status < 500 && answer.error) || 'We could not send your request. Please try again.';
+        } catch (err) { problem = 'We could not send your request. Check your connection and try again.'; }
+        clearTimeout(timer);
+        sending = false; btn.disabled = false; btn.innerHTML = label;
+        // The answers stay in the form, so the visitor can simply try again.
+        if (problem) { $('#eSend').textContent = problem; return; }
+        $('#successTitle').textContent = 'Demo request sent';
+        msg = 'Thank you. We will email you at ' + data.email + ' to confirm a time.';
       }
       if (!msg && CONFIG.demoUrl) {
         window.open(CONFIG.demoUrl, '_blank', 'noopener');
@@ -1940,7 +1950,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
     else window.addEventListener('resize', fit);
 
-    const PROMPT = 'Change the cart to increase the cart value';
+    const PROMPT = 'Show jeans with every shirt in the cart';
     const START = 62, END = 106;   // cart value before and after the jeans ($44) are added
     const typeEl = $('#phType'), send = $('#phSend'), val = $('#cartVal'), fill = $('#rwFill');
     const lines = $$('#phReply li'), ways = $$('.ways li');
