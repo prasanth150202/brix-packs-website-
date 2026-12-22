@@ -2065,15 +2065,13 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     function play() {
       timers.forEach(clearTimeout); timers = [];
       reset();
-      let t = 900;
-      for (let i = 1; i <= PROMPT.length; i++) { const s = PROMPT.slice(0, i); at(t, () => { typeEl.textContent = s; }); t += 45; }
-      t += 450; at(t, () => send.classList.add('press'));
-      t += 200; at(t, () => { send.classList.remove('press'); typeEl.textContent = ''; scene.classList.add('s-sent'); });
-      t += 500; at(t, () => scene.classList.add('s-typing'));
-      t += 1200; at(t, () => { scene.classList.remove('s-typing'); scene.classList.add('s-reply'); });
-      [300, 500, 500].forEach((gap, i) => { t += gap; at(t, () => lines[i].classList.add('on')); });
-      t += 1600; at(t, () => { show('cart'); ways[1].classList.add('on'); });
-      t += 1900; at(t, () => scene.classList.add('s-tap'));
+      // The message shows already typed, then it is sent: what BRIX adds to the store is the part to look at.
+      let t = 300; at(t, () => { typeEl.textContent = PROMPT; });
+      t += 500; at(t, () => send.classList.add('press'));
+      t += 150; at(t, () => { send.classList.remove('press'); typeEl.textContent = ''; scene.classList.add('s-sent', 's-typing'); });
+      t += 400; at(t, () => { scene.classList.remove('s-typing'); scene.classList.add('s-reply'); lines.forEach(x => x.classList.add('on')); });
+      t += 1200; at(t, () => { show('cart'); ways[1].classList.add('on'); });
+      t += 1500; at(t, () => scene.classList.add('s-tap'));
       t += 220; at(t, () => { scene.classList.remove('s-tap'); scene.classList.add('s-added', 's-prod'); ways[0].classList.add('on'); countTo(START, END, 1400); });
       t += 1000; at(t, () => ways[3].classList.add('on'));
       t += 2600; at(t, () => { show('fbt'); ways[2].classList.add('on'); });
