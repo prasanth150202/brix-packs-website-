@@ -82,7 +82,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 375, height: 800 }, extraHTTPHeaders: { 'CF-Connecting-IP': `10.0.1.${i}` } });
     page.setDefaultTimeout(8000);
     await page.goto(`http://127.0.0.1:${webPort}/${file}`, { waitUntil: 'domcontentloaded' });
-    if (file === 'features.html') { await page.click('[data-cta="l1-demo"]'); await page.waitForURL(/index\.html#demo$/); }
+    if (file === 'features.html') { await page.click('[data-cta="l1-demo"]'); await page.waitForURL(/\/#demo$/); }
     const before = rows(), email = `form${i}@example.com`;
     await page.fill('#dName', 'Form Test'); await page.fill('#dEmail', email);
     for (const g of ['#dFeat', '#dDays', '#dTime']) await page.locator(`${g} button`).first().click();

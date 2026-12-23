@@ -70,11 +70,14 @@ for (const p of PAGES) {
   const hrefs = [...html[p].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   const dead = [...new Set(hrefs.filter((h) => !/^(https?:|mailto:)/.test(h) && !h.startsWith('#i-') && !h.startsWith('#p-') && !h.includes("'")).filter((h) => {
     const [file, hash] = h.split('#');
-    const target = file || p;
+    // Clean addresses: "./" is Home, "features" is features.html (the hosting's .htaccess does the same).
+    const target = !file ? p : file === './' || file === '/' ? 'index.html' : path.extname(file) ? file : `${file}.html`;
     if (!fs.existsSync(path.join(ROOT, target))) return true;
     return hash && !fs.readFileSync(path.join(ROOT, target), 'utf8').includes(`id="${hash}"`);
   }))];
   check(`${p}: no dead links`, !dead.length, dead.join(', '));
+  const withExt = [...new Set([...hrefs, ...[...html[p].matchAll(/\.href = '([^']+)'/g)].map((m) => m[1])].filter((h) => /^[^:]*\.html(#|$)/.test(h)))];
+  check(`${p}: links have no .html in the address`, !withExt.length, withExt.join(', '));
   const wrong = hrefs.filter((h) => h.includes('apps.shopify.com/') && ![LISTING, 'https://apps.shopify.com/brix-tryon'].includes(h));
   check(`${p}: install buttons open the right app`, !wrong.length && hrefs.includes(LISTING), wrong.join(', '));
   const imgs = [...html[p].matchAll(/([\w-]+\.(?:jpg|png))/g)].map((m) => m[1]);
@@ -196,6 +199,11 @@ const status = (u) => fetch(u, { signal: AbortSignal.timeout(15000), redirect: '
 if (site) {
   check('Online: the lead address runs PHP', await status(`${site}/api/lead.php`) === 405);
   for (const f of ['api/config.php', 'api/database.sql', 'tests/check-site.mjs', '.git/config']) check(`Online: ${f} cannot be opened`, [403, 404].includes(await status(`${site}/${f}`)));
+  for (const p of ['features', 'pricing', 'privacy', 'terms']) check(`Online: /${p} opens without .html`, await status(`${site}/${p}`) === 200);
+  for (const [from, to] of [['features.html', '/features'], ['index.html', '/']]) {
+    const r = await fetch(`${site}/${from}`, { signal: AbortSignal.timeout(15000), redirect: 'manual' }).catch(() => null);
+    check(`Online: /${from} moves to ${to}`, r?.status === 301 && new URL(r.headers.get('location'), site).pathname === to, r ? `${r.status} ${r.headers.get('location')}` : 'no answer');
+  }
 } else check('Online site checked', false, 'run with SITE_URL=https://your-site once it is on the hosting');
 const domains = [...new Set(PAGES.flatMap((p) => [...html[p].matchAll(/mailto:[^"'@\s]+@([\w.-]+)/g)].map((m) => m[1])))];
 for (const d of domains) check(`Support email can receive mail (${d})`, await dns.resolveMx(d).then((x) => x.length > 0, () => false), 'no mail server for this domain');
