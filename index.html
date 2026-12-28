@@ -94,7 +94,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 30% 0%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse 75% 70% at 30% 0%,#000 20%,transparent 72%);opacity:.7;pointer-events:none}
 .hero .wrap{position:relative}
 .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.8rem,5.2vw,4.6rem)}
+.hero h1{font-size:clamp(2.5rem,4.4vw,3.9rem)}
+.nowrap{white-space:nowrap}
 .lead{font-size:1.15rem;line-height:1.65;max-width:540px;margin:30px 0 38px}
 .hero-alt{margin-top:22px;font-size:.95rem;color:var(--muted)}
 /* hero scene: drawn at a fixed size, then scaled to the column by JS */
@@ -265,6 +266,79 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .go{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:.9rem;margin-top:6px}
 .go .i{width:15px;height:15px;transition:transform .25s}
 .class:hover .go .i{transform:translateX(3px)}
+.classes-head{flex-wrap:wrap}
+.classes-head h3{font-size:clamp(1.7rem,2.6vw,2.3rem);letter-spacing:-.04em}
+.classes-head p{max-width:380px;font-size:1rem}
+.class{padding:16px 16px 22px}
+.class>:not(.cs){margin-left:6px;margin-right:6px}
+.class h3{font-size:1.2rem;line-height:1.15;letter-spacing:-.03em}
+.cnum{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:8px}
+
+/* Store-type cards: a looping store scene on top of each card. One 8s timeline per scene:
+   stage 1 at 14%, stage 2 at 32%, stage 3 at 50%, everything resets at 86%.
+   .st1/.st2/.st3 appear at that stage; .st1x/.st2x/.st3x leave at it; .st12/.st23 show only between two stages. */
+.cs{position:relative;height:200px;border-radius:16px;background:var(--wash2);border:1px solid var(--line);overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:.72rem;line-height:1.3}
+.cs>*{flex-shrink:0}
+.cs-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:.56rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--muted)}
+.cs .i{width:11px;height:11px;stroke-width:2.2}
+.cs-row{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;position:relative}
+.cs-item{position:relative;width:60px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.cs-item::before{content:"";position:absolute;top:0;left:0;width:60px;height:60px;border-radius:13px;border:1.5px dashed var(--line2);background:var(--wash2)}
+.cs-pic{position:relative;display:block;width:60px;height:60px}
+.cs-pic img,.cs-ln img,.cs-slot img{display:block;object-fit:cover;background:#fff}
+.cs-pic img{width:60px;height:60px;border-radius:13px;box-shadow:0 10px 18px -12px rgba(0,0,0,.45)}
+.cs-item small{font-family:var(--mono);font-size:.54rem;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.cs-plus{font-weight:500;color:var(--faint);font-size:.95rem}
+.cs-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--muted);animation:csPulse 8s infinite}
+.cs-foot b{color:var(--ink);font-weight:600;font-size:.84rem;font-variant-numeric:tabular-nums}
+.cs-foot em{font-family:var(--mono);font-style:normal;font-size:.56rem;letter-spacing:.04em;background:var(--ink);color:#fff;border-radius:999px;padding:2px 6px;margin-left:2px}
+.cs-swap{display:inline-grid}
+.cs-swap>span{grid-area:1/1;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+b.cs-swap{justify-items:end}
+/* Beauty: a line fills from step to step */
+.cs-routine .cs-row{gap:16px}
+.cs-line{position:absolute;left:calc(50% - 76px);right:calc(50% - 76px);top:calc(50% - 10px);height:2px;background:var(--line2);border-radius:2px}
+.cs-line b{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);animation:csLine 8s infinite both}
+.cs-n{position:absolute;z-index:1;top:-6px;left:-6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-family:var(--mono);font-size:.56rem;display:grid;place-items:center;border:2px solid var(--wash2)}
+/* Food: the pack fills and the bar moves to the reward */
+.cs-box{align-self:center;display:grid;grid-template-columns:repeat(3,34px);gap:5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;margin:auto 0}
+.cs-slot{width:34px;height:34px;border-radius:9px;border:1px dashed var(--line2);overflow:hidden}
+.cs-slot img{width:100%;height:100%}
+.cs-bar{height:6px;border-radius:99px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.cs-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.17);animation:csBar 8s infinite both}
+/* Electronics: add-ons join the cart */
+.cs-lines{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.cs-ln{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 6px 2px 2px}
+.cs-ln img,.cs-ic{width:26px;height:26px;border-radius:7px;flex:none}
+.cs-ic{display:grid;place-items:center;background:var(--wash2)}.cs .cs-ic .i{width:15px;height:15px;stroke-width:1.6}
+.cs-ln>span{flex:1;min-width:0;font-weight:500;color:var(--ink);line-height:1.15}
+.cs-ln small{display:block;font-weight:400;font-size:.6rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-ln>b{font-weight:600}
+.cs-btn{display:inline-grid;font-style:normal;font-family:var(--mono);font-size:.54rem;letter-spacing:.05em;text-transform:uppercase}
+.cs-btn>span{grid-area:1/1;text-align:center;padding:3px 6px;border-radius:999px;border:1px solid var(--ink)}
+.cs-btn>span:last-child{background:var(--ink);color:#fff}
+/* the timeline */
+.cs .st1{animation:csIn1 8s infinite both}.cs .st2{animation:csIn2 8s infinite both}.cs .st3{animation:csIn3 8s infinite both}
+.cs .st1x{animation:csOut1 8s infinite both}.cs .st2x{animation:csOut2 8s infinite both}.cs .st3x{animation:csOut3 8s infinite both}
+.cs .st12{animation:csOnly12 8s infinite both}.cs .st23{animation:csOnly23 8s infinite both}
+.cs .late{animation-delay:.3s}
+.cs:not(.on) *{animation-play-state:paused!important}
+@keyframes csIn1{0%,14%{opacity:0;transform:translateY(8px) scale(.9)}20%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(8px) scale(.9)}}
+@keyframes csIn2{0%,32%{opacity:0;transform:translateY(8px) scale(.9)}38%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(8px) scale(.9)}}
+@keyframes csIn3{0%,50%{opacity:0;transform:translateY(8px) scale(.9)}56%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(8px) scale(.9)}}
+@keyframes csOut1{0%,14%{opacity:1}15.5%,88%{opacity:0}94%,100%{opacity:1}}
+@keyframes csOut2{0%,32%{opacity:1}33.5%,88%{opacity:0}94%,100%{opacity:1}}
+@keyframes csOut3{0%,50%{opacity:1}51.5%,88%{opacity:0}94%,100%{opacity:1}}
+@keyframes csOnly12{0%,15.5%{opacity:0;transform:translateY(6px)}19%,32%{opacity:1;transform:none}33.5%,100%{opacity:0}}
+@keyframes csOnly23{0%,33.5%{opacity:0;transform:translateY(6px)}37%,50%{opacity:1;transform:none}51.5%,100%{opacity:0}}
+@keyframes csLine{0%,14%{transform:scaleX(0)}20%,32%{transform:scaleX(.5)}38%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes csBar{0%,14%{transform:scaleX(.17)}20%,32%{transform:scaleX(.5)}38%,50%{transform:scaleX(.83)}56%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(.17)}}
+@keyframes csPulse{0%,50%,62%,100%{transform:none;box-shadow:none}55%{transform:scale(1.04);box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){
+  .cs *{animation:none!important}
+  .cs .st1x,.cs .st2x,.cs .st3x,.cs .st12,.cs .st23{opacity:0}
+  .cs-line b,.cs-bar i{transform:none}
+}
 
 /* shared tiles */
 .thumb{width:48px;height:48px;border-radius:13px;background:var(--wash2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--ink)}
@@ -677,6 +751,15 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 .trophy{width:68px;height:68px;border-radius:20px;background:#fff;color:var(--ink);display:grid;place-items:center;margin:0 auto 24px;animation:pop .6s}
 .trophy .i{width:32px;height:32px;stroke-width:1.5}
 .legend h2{color:#fff;font-size:2.4rem;margin-bottom:14px}
+/* Centered headings (halfway band, pricing, final call to action, legend): in double quotes, on one line */
+h2.q{white-space:nowrap;max-width:none}
+h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
+/* Each size is the usual one, made smaller only when the screen is too narrow for one line
+   (the divisor is the heading width in font sizes, quotes included, plus a little room). */
+.band h2.q{font-size:min(clamp(2.1rem,3.8vw,3.3rem),calc((100vw - 48px) / 18.8))}
+.center-head h2.q{font-size:min(clamp(2.1rem,3.8vw,3.3rem),calc((100vw - 48px) / 11.4))}
+.cta h2.q{font-size:min(clamp(2.6rem,6vw,5rem),calc((100vw - 48px) / 11.2))}
+.legend h2.q{font-size:min(2.4rem,calc((100vw - 108px) / 10))}
 .legend p{color:#a3a3a3}
 .legend p b{color:#fff;font-weight:500}
 .legend .actions{justify-content:center;margin-top:28px}
@@ -793,8 +876,8 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-grid">
     <div>
-      <h1>Turn every cart into a <em>bigger order.</em></h1>
-      <p class="lead">BRIX: Bundles, Packs &amp; Upsells helps Shopify stores show the right products while shoppers buy. Play the demo below, try each feature for yourself, then bring the ones you like to your store.</p>
+      <h1>Why Stop at One Product? <em>Turn <span class="nowrap">Single-Item</span> Carts Into Bigger Orders.</em></h1>
+      <p class="lead">Pair products that go well together, reward customers for buying more and suggest relevant add-ons. BRIX helps you grow your average order value without spending more on ads.</p>
       <div class="actions">
         <a class="btn solid" href="#level-cart" data-cta="hero-play">Start the demo<svg class="i"><use href="#i-arr"/></svg></a>
         <a class="btn line" href="https://apps.shopify.com/comboforge" data-install data-cta="hero-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a>
@@ -901,20 +984,88 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <!-- HOW TO PLAY -->
 <section id="play" class="wash"><div class="wrap">
   <div class="sec-head">
-    <div><div class="eyebrow">How the demo works</div><h2>Six levels. Six features. <em>One bigger order.</em></h2></div>
-    <p>Each level is a BRIX feature in a sample store. Finish a level to unlock a badge, and watch the demo order grow. Play in any order.</p>
+    <div><div class="eyebrow">Experience BRIX in action</div><h2>One Cart. <em>Six Ways to Grow.</em></h2></div>
+    <p>Step into your customer's shoes. Explore six interactive features and see how bundles, packs and upsells can turn a single purchase into a bigger order.</p>
   </div>
   <div class="steps3">
-    <div class="step3 reveal"><span class="n">01</span><h3>Play a level</h3><p>Tap, pick and add, just like a shopper would.</p></div>
-    <div class="step3 reveal"><span class="n">02</span><h3>Unlock badges</h3><p>Every level you finish unlocks a badge and grows the demo order.</p></div>
-    <div class="step3 reveal"><span class="n">03</span><h3>Beat the boss</h3><p>Find the plan that fits your store.</p></div>
+    <div class="step3 reveal"><span class="n">01</span><h3>Shop Like a Customer</h3><p>Explore products, discover offers and add items to your cart.</p></div>
+    <div class="step3 reveal"><span class="n">02</span><h3>Unlock &amp; Level Up</h3><p>Earn a badge with every feature you try and watch your cart value grow.</p></div>
+    <div class="step3 reveal"><span class="n">03</span><h3>Find Your Winning Plan</h3><p>Choose the BRIX plan that fits your store’s growth goals.</p></div>
   </div>
-  <div class="classes-head"><h3>Or start with your store type</h3></div>
+  <div class="classes-head"><h3>Or Explore BRIX <em>Your Way.</em></h3><p>Pick your industry and explore how BRIX can help you sell more.</p></div>
   <div class="classes">
-    <a class="class reveal" href="#level-combo" data-cta="class-fashion"><span class="thumb lg"><svg class="i"><use href="#p-tee"/></svg></span><h3>Fashion</h3><p>Sell a top, pants and a bag as one full look.</p><span class="tags"><i>AI Bundles</i><i>Bought Together</i></span><span class="go">Combo Builder<svg class="i"><use href="#i-arr"/></svg></span></a>
-    <a class="class reveal" href="#level-match" data-cta="class-beauty"><span class="thumb lg"><svg class="i"><use href="#p-pump"/></svg></span><h3>Beauty</h3><p>Put a face wash, serum and cream together for daily skin care.</p><span class="tags"><i>Bought Together</i><i>AI Bundles</i></span><span class="go">Match Maker<svg class="i"><use href="#i-arr"/></svg></span></a>
-    <a class="class reveal" href="#level-pack" data-cta="class-food"><span class="thumb lg"><svg class="i"><use href="#p-cookie"/></svg></span><h3>Food</h3><p>Let shoppers pick their favorite flavors or buy a bigger pack.</p><span class="tags"><i>Custom Packs</i><i>Progress Bar</i></span><span class="go">Pack Picker<svg class="i"><use href="#i-arr"/></svg></span></a>
-    <a class="class reveal" href="#level-cart" data-cta="class-electronics"><span class="thumb lg"><svg class="i"><use href="#p-buds"/></svg></span><h3>Electronics</h3><p>Show a case or charger that works with a phone.</p><span class="tags"><i>Cart Upsell</i><i>Bought Together</i></span><span class="go">Cart Arena<svg class="i"><use href="#i-arr"/></svg></span></a>
+    <!-- Each card opens with a looping store scene (product photos from assets/products, sample prices from the levels below). -->
+    <a class="class reveal" href="#level-combo" data-cta="class-fashion">
+      <div class="cs cs-look" aria-hidden="true">
+        <span class="cs-tag"><svg class="i"><use href="#i-spark"/></svg>AI bundle</span>
+        <div class="cs-row">
+          <figure class="cs-item"><span class="cs-pic"><img src="assets/products/chambray-shirt.jpg" alt="" width="600" height="600" loading="lazy"></span><small>Shirt</small></figure>
+          <b class="cs-plus">+</b>
+          <figure class="cs-item"><span class="cs-pic st1"><img src="assets/products/dark-jeans.jpg" alt="" width="600" height="600" loading="lazy"></span><small class="st1">Jeans</small></figure>
+          <b class="cs-plus">+</b>
+          <figure class="cs-item"><span class="cs-pic st2"><img src="assets/products/canvas-tote.jpg" alt="" width="600" height="600" loading="lazy"></span><small class="st2">Tote</small></figure>
+        </div>
+        <div class="cs-foot"><span class="cs-swap"><span class="st1x">1 item</span><span class="st12">2 items</span><span class="st23">3 items</span><span class="st3">Complete look <em>−15%</em></span></span><b class="cs-swap"><span class="st1x">$32</span><span class="st12">$76</span><span class="st23">$106</span><span class="st3">$90.10</span></b></div>
+      </div>
+      <span class="cnum">01 — Fashion</span>
+      <h3>Turn a Single Piece Into a Complete Look.</h3>
+      <p>Pair outfits with matching accessories and let shoppers buy the entire look together.</p>
+      <span class="tags"><i>AI Bundles</i><i>Frequently Bought Together</i></span>
+      <span class="go">Try Combo Builder<svg class="i"><use href="#i-arr"/></svg></span>
+    </a>
+    <a class="class reveal" href="#level-match" data-cta="class-beauty">
+      <div class="cs cs-routine" aria-hidden="true">
+        <span class="cs-tag"><svg class="i"><use href="#i-spark"/></svg>Bought together</span>
+        <div class="cs-row">
+          <i class="cs-line"><b></b></i>
+          <figure class="cs-item"><i class="cs-n">1</i><span class="cs-pic"><img src="assets/products/face-wash.jpg" alt="" width="600" height="600" loading="lazy"></span><small>Cleanse</small></figure>
+          <figure class="cs-item"><i class="cs-n">2</i><span class="cs-pic st1"><img src="assets/products/serum.jpg" alt="" width="600" height="600" loading="lazy"></span><small class="st1">Treat</small></figure>
+          <figure class="cs-item"><i class="cs-n">3</i><span class="cs-pic st2"><img src="assets/products/cream.jpg" alt="" width="600" height="600" loading="lazy"></span><small class="st2">Moisturise</small></figure>
+        </div>
+        <div class="cs-foot"><span class="cs-swap"><span class="st1x">1 item</span><span class="st12">2 items</span><span class="st23">3 items</span><span class="st3"><svg class="i"><use href="#i-check"/></svg>Routine added</span></span><b class="cs-swap"><span class="st1x">$16</span><span class="st12">$38</span><span class="st2">$56</span></b></div>
+      </div>
+      <span class="cnum">02 — Beauty</span>
+      <h3>Turn One Product Into a Daily Routine.</h3>
+      <p>Recommend products that work well together, from cleansers to serums and moisturisers.</p>
+      <span class="tags"><i>Frequently Bought Together</i><i>AI Bundles</i></span>
+      <span class="go">Try Match Maker<svg class="i"><use href="#i-arr"/></svg></span>
+    </a>
+    <a class="class reveal" href="#level-pack" data-cta="class-food">
+      <div class="cs cs-pack" aria-hidden="true">
+        <span class="cs-tag">Mix your pack</span>
+        <div class="cs-box">
+          <span class="cs-slot"><img src="assets/products/cookies.jpg" alt="" width="600" height="600" loading="lazy"></span>
+          <span class="cs-slot"><img class="st1" src="assets/products/almonds.jpg" alt="" width="600" height="600" loading="lazy"></span>
+          <span class="cs-slot"><img class="st1 late" src="assets/products/cookies.jpg" alt="" width="600" height="600" loading="lazy"></span>
+          <span class="cs-slot"><img class="st2" src="assets/products/almonds.jpg" alt="" width="600" height="600" loading="lazy"></span>
+          <span class="cs-slot"><img class="st2 late" src="assets/products/cookies.jpg" alt="" width="600" height="600" loading="lazy"></span>
+          <span class="cs-slot"><img class="st3" src="assets/products/almonds.jpg" alt="" width="600" height="600" loading="lazy"></span>
+        </div>
+        <div class="cs-bar"><i></i></div>
+        <div class="cs-foot"><span class="cs-swap"><span class="st1x">Add 5 more to save 15%</span><span class="st12">Add 3 more to save 15%</span><span class="st23">Add 1 more to save 15%</span><span class="st3"><svg class="i"><use href="#i-gift"/></svg>15% off unlocked</span></span><b class="cs-swap"><span class="st1x">1/6</span><span class="st12">3/6</span><span class="st23">5/6</span><span class="st3">6/6</span></b></div>
+      </div>
+      <span class="cnum">03 — Food</span>
+      <h3>More Flavours. Bigger Packs.</h3>
+      <p>Let shoppers mix and match their favourites or unlock rewards as their cart grows.</p>
+      <span class="tags"><i>Custom Packs</i><i>Progress Bar</i></span>
+      <span class="go">Try Pack Picker<svg class="i"><use href="#i-arr"/></svg></span>
+    </a>
+    <a class="class reveal" href="#level-cart" data-cta="class-electronics">
+      <div class="cs cs-addon" aria-hidden="true">
+        <span class="cs-tag">Your cart</span>
+        <div class="cs-lines">
+          <div class="cs-ln"><img src="assets/products/phone.jpg" alt="" width="600" height="600" loading="lazy"><span>Phone</span><b>$299</b></div>
+          <div class="cs-ln st1"><span class="cs-ic"><svg class="i"><use href="#p-plug"/></svg></span><span>Charger<small>AI pick · USB-C</small></span><em class="cs-btn"><span class="st2x">Add</span><span class="st2">Added</span></em></div>
+          <div class="cs-ln st2 late"><img src="assets/products/electronics-buds.jpg" alt="" width="600" height="600" loading="lazy"><span>Earbuds<small>AI pick · wireless</small></span><em class="cs-btn"><span class="st3x">Add</span><span class="st3">Added</span></em></div>
+        </div>
+        <div class="cs-foot"><span>Subtotal</span><b class="cs-swap"><span class="st2x">$299</span><span class="st23">$318</span><span class="st3">$357</span></b></div>
+      </div>
+      <span class="cnum">04 — Electronics</span>
+      <h3>Every Device Has Its Perfect Add-On.</h3>
+      <p>Recommend compatible accessories like chargers, cases and cables right in the cart.</p>
+      <span class="tags"><i>Cart Upsell</i><i>Frequently Bought Together</i></span>
+      <span class="go">Try Cart Arena<svg class="i"><use href="#i-arr"/></svg></span>
+    </a>
   </div>
   <noscript><p style="margin-top:28px;text-align:center">Turn on JavaScript to play the demo levels.</p></noscript>
 </div></section>
@@ -923,10 +1074,10 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <section class="level" id="level-cart" data-level="cart"><div class="wrap level-grid">
   <div class="level-info">
     <div class="level-tag"><span class="lvl">Level 01<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
-    <div class="feat">Cart Arena · Cart upsell + progress bar</div>
-    <h2>AI cart upsell with a <em>coupon slider.</em></h2>
-    <p class="intro">The cart shows more products and a coupon slider before shoppers pay. A progress bar shows how close they are to a reward, and an announcement bar shows your store message.</p>
-    <div class="mission"><b>Mission</b><p>Help this shopper unlock free shipping and save with a coupon.</p></div>
+    <div class="feat">Cart Arena · AI Cart Upsell + Progress Bar</div>
+    <h2>Give Shoppers a Reason <em>to Add More.</em></h2>
+    <p class="intro">Recommend relevant products with AI, highlight available coupons and show shoppers how close they are to unlocking rewards. All within the cart, before checkout.</p>
+    <div class="mission"><b>Mission</b><p>Grow the cart, unlock free shipping and apply a coupon for extra savings.</p></div>
     <ul class="goals">
       <li data-goal="cart-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add an AI pick to the cart</span></li>
       <li data-goal="cart-goal"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Fill the progress bar to free shipping</span></li>
@@ -973,9 +1124,9 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   <div class="level-info">
     <div class="level-tag"><span class="lvl">Level 02<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
     <div class="feat">Combo Builder · AI Bundles</div>
-    <h2>Let shoppers build <em>their own combo.</em></h2>
-    <p class="intro">Shoppers pick products from different collections and make their own combo.</p>
-    <div class="mission"><b>Mission</b><p>Build one full look: a top, a bottom and an accessory. Follow the AI pick if you like.</p></div>
+    <h2>From Individual Picks to <em>One Perfect Bundle.</em></h2>
+    <p class="intro">Let shoppers mix and match products across collections, with AI-powered suggestions to help them build a bundle they love.</p>
+    <div class="mission"><b>Mission</b><p>Create a complete look with a top, a bottom and an accessory. Follow the AI suggestions or style it your way.</p></div>
     <ul class="goals">
       <li data-goal="combo-pick"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Pick one item from each collection</span></li>
       <li data-goal="combo-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add the bundle to the cart</span></li>
@@ -1007,9 +1158,9 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   <div class="level-info">
     <div class="level-tag"><span class="lvl">Level 03<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
     <div class="feat">Pack Picker · Custom Packs</div>
-    <h2>Custom packs by <em>weight or quantity.</em></h2>
-    <p class="intro">You make packs by weight or by number of items, with a better price for bigger packs.</p>
-    <div class="mission"><b>Mission</b><p>Switch between weight and quantity, then add the pack you like best.</p></div>
+    <h2>The More They Pack, <em>The More They Save.</em></h2>
+    <p class="intro">Create custom packs by weight or quantity and offer better prices on larger packs, giving shoppers a reason to buy more.</p>
+    <div class="mission"><b>Mission</b><p>Switch between weight and quantity, compare the savings and add your favourite pack to the cart.</p></div>
     <ul class="goals">
       <li data-goal="pack-add"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Add a pack to the cart</span></li>
     </ul>
@@ -1037,7 +1188,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <!-- MID BAND -->
 <section class="band dark" aria-label="Get started"><div class="wrap">
   <div class="eyebrow">Halfway point</div>
-  <h2>Every feature you are playing is in <em>every plan.</em></h2>
+  <h2 class="q">Every feature you are playing is in <em>every plan.</em></h2>
   <p>You have finished <b data-levels>0 of 6</b> levels so far. Even the Free plan has every feature.</p>
   <div class="actions"><a class="btn inv" href="https://apps.shopify.com/comboforge" data-install data-cta="band-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="band-demo">Book a demo</a></div>
 </div></section>
@@ -1047,9 +1198,9 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
   <div class="level-info">
     <div class="level-tag"><span class="lvl">Level 04<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
     <div class="feat">Match Maker · Frequently Bought Together</div>
-    <h2>AI based <em>Frequently Bought Together.</em></h2>
-    <p class="intro">Matching items show on product pages and cart pages.</p>
-    <div class="mission"><b>Mission</b><p>Think like BRIX AI: find the items that go well together. Two quick rounds.</p></div>
+    <h2>Better Together. <em>Bought Together.</em></h2>
+    <p class="intro">BRIX AI identifies products that complement each other and recommends them on product and cart pages, making it easier for shoppers to discover and buy more.</p>
+    <div class="mission"><b>Mission</b><p>Think like BRIX AI. Match the products that go best together in two quick rounds.</p></div>
     <ul class="goals">
       <li data-goal="match-1"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Round 1: match the phone</span></li>
       <li data-goal="match-2"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Round 2: match the face wash</span></li>
@@ -1088,10 +1239,10 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <section class="level" id="level-ai" data-level="ai"><div class="wrap level-grid">
   <div class="level-info">
     <div class="level-tag"><span class="lvl">Level 05<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
-    <div class="feat">Ask BRIX AI · Prompt based updates</div>
-    <h2>Set it up with <em>one prompt.</em></h2>
-    <p class="intro">Describe a bundle, or say which products go together. BRIX AI makes a draft, and you check it before it goes live.</p>
-    <div class="mission"><b>Mission</b><p>Tap a prompt or type your own idea. Then review the draft.</p></div>
+    <div class="feat">Ask BRIX AI · Prompt-Based Setup</div>
+    <h2>You Describe It. <em>BRIX AI Builds It.</em></h2>
+    <p class="intro">Simply tell BRIX AI which products to bundle or recommend together. It creates a draft for you to review and approve before going live.</p>
+    <div class="mission"><b>Mission</b><p>Pick a suggested prompt or type your own idea. See BRIX AI turn it into a ready-to-review draft.</p></div>
     <ul class="goals">
       <li data-goal="ai-ask"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Ask BRIX AI for an offer</span></li>
       <li data-goal="ai-review"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Review the draft</span></li>
@@ -1123,10 +1274,10 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <section class="level boss-sec dark" id="level-boss" data-level="boss"><div class="wrap level-grid">
   <div class="level-info">
     <div class="level-tag"><span class="lvl">Level 06<span> / 06</span></span><span class="donec"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
-    <div class="feat">Boss level · Plan Finder</div>
-    <h2>Beat the boss. <em>Find your plan.</em></h2>
-    <p class="intro">Answer three quick questions. Every plan has all features, so your pick only depends on your orders and the watermark.</p>
-    <div class="mission"><b>Mission</b><p>Each answer is a hit. Bring the Pricing Puzzle to 0 HP.</p></div>
+    <div class="feat">Boss Level · Plan Finder</div>
+    <h2>Three Questions. <em>One Right Plan.</em></h2>
+    <p class="intro">Every BRIX plan includes all features. Find the right plan for your store based on your order volume.</p>
+    <div class="mission"><b>Mission</b><p>Answer three quick questions, defeat the Pricing Puzzle and unlock your recommended plan.</p></div>
     <ul class="goals">
       <li data-goal="boss-done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span class="gtxt">Defeat the Pricing Puzzle</span></li>
     </ul>
@@ -1144,20 +1295,20 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <!-- HOW IT WORKS -->
 <section id="how"><div class="wrap">
   <div class="sec-head">
-    <div><div class="eyebrow">How it works</div><h2>From demo to your store in <em>three moves.</em></h2></div>
-    <p>Many shoppers buy one item and leave. BRIX helps you show the right products while they shop. This can help you increase your average order value: the average amount a shopper spends in one order.</p>
+    <div><div class="eyebrow">How it works</div><h2>Three Simple Steps to <em>Bigger Orders.</em></h2></div>
+    <p>Give shoppers more reasons to add to their cart. With smart bundles, custom packs and relevant upsells, BRIX helps you increase your average order value without spending more on ads.</p>
   </div>
   <div class="moves">
-    <div class="move reveal"><span class="n">01</span><h3>Install the app</h3><p>Add BRIX to your Shopify store.</p></div>
-    <div class="move reveal"><span class="n">02</span><h3>Make your offer</h3><p>Pick your products and set your offer. You can also describe a bundle or pairing to BRIX AI.</p></div>
-    <div class="move reveal"><span class="n">03</span><h3>Go live</h3><p>Check your offer, then show it to shoppers.</p></div>
+    <div class="move reveal"><span class="n">01</span><h3>Install BRIX</h3><p>Add BRIX to your Shopify store and get started.</p></div>
+    <div class="move reveal"><span class="n">02</span><h3>Build Your Offer</h3><p>Choose your products, create your offers or let BRIX AI do the setup with a simple prompt.</p></div>
+    <div class="move reveal"><span class="n">03</span><h3>Go Live &amp; Grow</h3><p>Preview your offers, publish them and start tracking your results.</p></div>
   </div>
   <div class="center-cta"><a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="how-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn line" href="#demo" data-cta="how-demo">Book a demo</a></div>
 </div></section>
 
 <!-- PRICING -->
 <section id="pricing" class="wash"><div class="wrap">
-  <div class="center-head"><div class="eyebrow">Pricing</div><h2>Simple pricing. <em>Every feature, every plan.</em></h2><p>Start free, then choose a plan as your store grows.</p></div>
+  <div class="center-head"><div class="eyebrow">Plans &amp; Pricing</div><h2 class="q">Full Access. <em>On Every Plan.</em></h2><p>Start free with all BRIX features included. Upgrade as your order volume grows.</p></div>
   <div class="plans" id="plans">
     <article class="plan" data-plan="free">
       <span class="pickflag">Your pick</span>
@@ -1183,13 +1334,13 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <!-- BOOK A DEMO -->
 <section id="demo"><div class="wrap demo-grid">
   <div>
-    <div class="level-tag"><span class="lvl">Bonus quest</span><span class="donec" id="demoDone"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
-    <h2>See BRIX live on a store <em>like yours.</em></h2>
-    <p style="margin-top:20px;font-size:1.05rem">Get a live walkthrough with the BRIX team. Bring your questions.</p>
+    <div class="level-tag"><span class="lvl">Bonus quest · Live demo</span><span class="donec" id="demoDone"><svg class="i"><use href="#i-check"/></svg>Complete</span></div>
+    <h2>See What BRIX Can Do <em>for Your Store.</em></h2>
+    <p style="margin-top:20px;font-size:1.05rem">Join the BRIX team for a live walkthrough and discover how bundles, packs and upsells can work for your business.</p>
     <ul class="checks">
-      <li><svg class="i"><use href="#i-check"/></svg>See each feature on a Shopify store</li>
-      <li><svg class="i"><use href="#i-check"/></svg>Get help picking your first offer</li>
-      <li><svg class="i"><use href="#i-check"/></svg>Ask about plans, order charges and setup</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Explore every feature on a live Shopify store.</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Find the right offer for your products.</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Get answers on pricing, order charges and setup.</li>
     </ul>
     <div class="self"><p>Rather try it yourself first?</p><a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="demo-side-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a></div>
   </div>
@@ -1250,7 +1401,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 
 <!-- FINAL CTA -->
 <section class="cta dark"><div class="wrap">
-  <h2>Your store is the <em>next level.</em></h2>
+  <h2 class="q">Your store is the <em>next level.</em></h2>
   <p>Start free with every feature. Pick a paid plan when your orders grow.</p>
   <div class="actions"><a class="btn inv" href="https://apps.shopify.com/comboforge" data-install data-cta="final-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="final-demo">Book a live demo</a></div>
 </div></section>
@@ -1273,7 +1424,7 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
 <dialog class="legend" id="legend" aria-labelledby="legendTitle">
   <div class="legend-in">
     <div class="trophy" aria-hidden="true"><svg class="i"><use href="#i-trophy"/></svg></div>
-    <h2 id="legendTitle">You are an <em>AOV Legend.</em></h2>
+    <h2 class="q" id="legendTitle">You are an <em>AOV Legend.</em></h2>
     <p>You played every BRIX feature. Your demo order grew from <b>$48</b> to <b data-order>$48</b>.</p>
     <p style="margin-top:8px">Now give your own shoppers the same experience.</p>
     <div class="actions"><a class="btn inv" href="https://apps.shopify.com/comboforge" data-install data-cta="legend-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a><a class="btn ghost" href="#demo" data-cta="legend-demo" id="legendDemo">Book a demo</a></div>
@@ -2108,6 +2259,12 @@ dialog.legend::backdrop{background:rgba(255,255,255,.55);-webkit-backdrop-filter
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
     $$('.reveal').forEach(r => io.observe(r));
   } else $$('.reveal').forEach(r => r.classList.add('in'));
+
+  // Store-type card scenes loop only while they are on screen (CSS holds them still otherwise).
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('on', x.isIntersecting)), { threshold: .3 });
+    $$('.cs').forEach(s => so.observe(s));
+  } else $$('.cs').forEach(s => s.classList.add('on'));
 
   buildScene();
   buildCart();

@@ -58,7 +58,7 @@ for (const p of ['index.html', 'features.html']) {
   const bad = prompts.filter((x) => /ship|progress|coupon|discount|%|reward/i.test(x));
   // The live app's prompts write bundles and product pairings only. Remove this check once the BRIX AI chat is released.
   check(`${p}: AI example prompts are bundles or pairings`, prompts.length > 0 && !bad.length, bad.join('; '));
-  check(`${p}: says AI drafts are checked first`, /check it before it goes live/.test(text[p]));
+  check(`${p}: says AI drafts are checked first`, /check it before it goes live|review and approve before going live/.test(text[p]));
 }
 for (const [name, file] of [['bundle builder', 'app/routes/app.bundles.customize.jsx'], ['packs', 'app/routes/app.packs.new.jsx'],
   ['Frequently Bought Together', 'app/routes/app.fbt.jsx'], ['cart upsell, coupons and progress bar', 'app/routes/app.cartdrawer.jsx'],
