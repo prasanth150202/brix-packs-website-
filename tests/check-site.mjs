@@ -198,8 +198,10 @@ const site = process.env.SITE_URL?.replace(/\/+$/, '');
 const status = (u) => fetch(u, { signal: AbortSignal.timeout(15000), redirect: 'follow' }).then((r) => r.status, () => 0);
 if (site) {
   check('Online: the lead address runs PHP', await status(`${site}/api/lead.php`) === 405);
-  for (const f of ['api/config.php', 'api/database.sql', 'tests/check-site.mjs', '.git/config']) check(`Online: ${f} cannot be opened`, [403, 404].includes(await status(`${site}/${f}`)));
+  for (const f of ['api/config.php', 'api/database.sql', 'tests/check-site.mjs', '.git/config', 'education/config.php', 'education/app/content.php']) check(`Online: ${f} cannot be opened`, [403, 404].includes(await status(`${site}/${f}`)));
   for (const p of ['features', 'pricing', 'privacy', 'terms']) check(`Online: /${p} opens without .html`, await status(`${site}/${p}`) === 200);
+  // The AOV guide (PHP, in education/): /education moves to /education/ so its own assets/ folder loads.
+  check('Online: /education opens the AOV guide', await status(`${site}/education`) === 200);
   for (const [from, to] of [['features.html', '/features'], ['index.html', '/']]) {
     const r = await fetch(`${site}/${from}`, { signal: AbortSignal.timeout(15000), redirect: 'manual' }).catch(() => null);
     check(`Online: /${from} moves to ${to}`, r?.status === 301 && new URL(r.headers.get('location'), site).pathname === to, r ? `${r.status} ${r.headers.get('location')}` : 'no answer');

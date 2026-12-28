@@ -1,0 +1,6 @@
+DirectoryIndex index.php
+
+# Settings and templates are read by index.php only, never served directly.
+<Files "config.php">
+  Require all denied
+</Files>
