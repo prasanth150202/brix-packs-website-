@@ -91,7 +91,7 @@ for (const p of PAGES) {
 }
 
 // 4. The demo, in a browser.
-for (const p of ['index.html', 'features.html']) check(`${p}: demo form saves to this site's own PHP`, html[p].includes("demoEndpoint: 'api/lead.php'") && fs.existsSync(path.join(ROOT, 'api/lead.php')));
+for (const p of ['index.html', 'features.html']) check(`${p}: demo form saves to the Google Sheet`, /demoSheetUrl: 'https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec'/.test(html[p]) && fs.existsSync(path.join(ROOT, 'google-sheet/demo-form.gs')));
 check('The database password file is kept out of GitHub', /^api\/config\.php$/m.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')));
 
 section('Demo in a real browser');
@@ -125,10 +125,12 @@ if (chromium) {
       const at = `${p} at ${width}px`;
       const posts = []; let reply = 500; const server200 = () => { reply = 200; };
       // Every request that leaves this computer is stopped here, except the fonts.
+      // The demo form posts to the Google Sheet without reading the answer, so only a lost connection counts as failed.
       await page.route((u) => (u.hostname !== '127.0.0.1' || u.pathname === '/api/lead.php') && !u.hostname.endsWith('googleapis.com') && !u.hostname.endsWith('gstatic.com'), async (route) => {
         if (route.request().method() !== 'POST') return route.abort();
         posts.push(route.request().postData());
         await new Promise((r) => setTimeout(r, 150));
+        if (reply !== 200) return route.abort('failed');
         return route.fulfill({ status: reply, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ ok: reply === 200 }) });
       });
       try {
@@ -161,23 +163,33 @@ if (chromium) {
           check(`${at}: all 6 levels can be finished`, await page.locator('.level.is-done').count() === 6);
         }
         if (p === 'index.html') {
-          await page.locator('#demoSubmit').click();
-          const errs = await page.locator('#demoForm .err').allInnerTexts();
-          check(`${at}: empty demo form asks for the 4 required answers`, errs.filter(Boolean).length === 4, errs.join('|'));
-          await page.fill('#dName', 'Test Person'); await page.fill('#dEmail', 'test@example.com');
-          await page.locator('#dDays button').first().click(); await page.locator('#dTime button').first().click();
-          const submit = () => page.locator('#demoSubmit').click();
+          // Every "Book a demo" link opens the pop-up; this one is in the hero.
+          const modal = page.locator('#demoModal');
+          await page.locator('a[data-cta="hero-demo"]').click();
+          await page.locator('#demoModal[open]').waitFor();
+          check(`${at}: Book a demo opens the form pop-up`, await page.locator('#mName').evaluate((x) => x === document.activeElement));
+          const submit = () => modal.locator('[type="submit"]').click();
           await submit();
-          await page.locator('#eSend', { hasText: 'try again' }).waitFor();
-          check(`${at}: a failed request says so and keeps the answers`, !(await page.locator('#demoSuccess').isVisible()) && await page.inputValue('#dEmail') === 'test@example.com');
+          const errs = await modal.locator('.err').allInnerTexts();
+          check(`${at}: empty demo form asks for the 3 required answers`, errs.filter(Boolean).length === 3, errs.join('|'));
+          await page.fill('#mName', 'Test Person'); await page.fill('#mPhone', '+91 98765 43210'); await page.fill('#mEmail', 'test@example.com');
+          await page.fill('#mSite', 'not a store');
+          await submit();
+          check(`${at}: a wrong website is caught before sending`, !posts.length && (await page.textContent('#emSite')).includes('valid website'));
+          await page.fill('#mSite', 'teststore.myshopify.com');
+          await submit();
+          await page.locator('#emSend', { hasText: 'try again' }).waitFor();
+          check(`${at}: a failed request says so and keeps the answers`, !(await modal.locator('.success').isVisible()) && await page.inputValue('#mEmail') === 'test@example.com');
           server200();
-          await page.locator('#demoSubmit').dblclick();
-          await page.locator('#demoSuccess').waitFor();
-          const sent = posts.map((x) => JSON.parse(x));
+          await modal.locator('[type="submit"]').dblclick();
+          await modal.locator('.success').waitFor();
+          const sent = posts.map((x) => Object.fromEntries(new URLSearchParams(x)));
           const last = sent.at(-1);
           check(`${at}: a double click sends one request`, sent.length === 2, `${sent.length - 1} sent`);
           check(`${at}: the retry reuses the same id, so it is one lead`, sent[0].id === last.id && last.id.length >= 16);
-          check(`${at}: the lead is filled in correctly`, last.name === 'Test Person' && last.email === 'test@example.com' && /^\d{4}-\d\d-\d\d$/.test(last.day) && last.time === 'Morning' && last.website === '', JSON.stringify(last));
+          check(`${at}: the lead is filled in correctly`, last.name === 'Test Person' && last.phone === '+91 98765 43210' && last.email === 'test@example.com' && last.site === 'teststore.myshopify.com' && last.bot_check === '', JSON.stringify(last));
+          await modal.locator('.success [data-close]').click();
+          check(`${at}: closing after sending empties the pop-up`, !(await page.locator('#demoModal[open]').count()) && await page.inputValue('#mName') === '');
         }
         check(`${at}: no script errors`, !errors.length, errors.join('; '));
       } catch (e) { check(`${at}: played through`, false, e.message.split('\n')[0]); }

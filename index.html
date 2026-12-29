@@ -765,6 +765,26 @@ h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
 .legend .actions{justify-content:center;margin-top:28px}
 .legend .textbtn{color:#8a8a8a;margin-top:18px}
 .legend .textbtn:hover{color:#fff}
+/* Book a demo pop-up */
+dialog.dm{border:0;border-radius:28px;padding:0;max-width:460px;width:calc(100% - 32px);max-height:calc(100% - 32px);margin:auto;background:#fff;color:var(--ink);box-shadow:0 50px 120px rgba(0,0,0,.35)}
+dialog.dm::backdrop{background:rgba(10,10,10,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dm-in{position:relative;padding:34px 30px 26px}
+.dm-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background .2s,color .2s}
+.dm-x:hover{background:var(--wash2);color:var(--ink)}
+.dm-x:disabled{opacity:.3;cursor:not-allowed}
+.dm-x .i{width:18px;height:18px}
+.dm h2{font-size:2.2rem;margin-bottom:8px}
+.dm-sub{margin-bottom:24px}
+.dm .field{margin-bottom:16px}
+.dm .send-err{margin:0 0 12px}
+.dm-note{font-size:.78rem;color:var(--soft);text-align:center;margin-top:14px}
+@media(max-width:720px){.dm-in{padding:30px 20px 22px}}
+/* sending: the button stays solid with a spinner, the answers fade and lock */
+.btn.is-loading,.btn.is-loading:disabled{opacity:1;cursor:progress}
+.spin{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+form[aria-busy="true"] .field input{opacity:.55;cursor:progress}
+@media(prefers-reduced-motion:reduce){.spin{animation:spin 1.6s linear infinite!important}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
 
 /* reveal */
@@ -1345,30 +1365,23 @@ h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
     <div class="self"><p>Rather try it yourself first?</p><a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="demo-side-install">Install free on Shopify<svg class="i ne"><use href="#i-ne"/></svg></a></div>
   </div>
   <form class="form reveal" id="demoForm" novalidate>
-    <div id="formIn">
+    <div class="df-fields">
       <div class="two-f">
-        <div class="field"><label for="dName">Your name *</label><input id="dName" name="name" autocomplete="name" aria-describedby="eName"><p class="err" id="eName"></p></div>
-        <div class="field"><label for="dEmail">Work email *</label><input id="dEmail" name="email" type="email" autocomplete="email" aria-describedby="eEmail"><p class="err" id="eEmail"></p></div>
+        <div class="field"><label for="dName">Your name *</label><input id="dName" name="name" autocomplete="name" maxlength="100" aria-describedby="eName"><p class="err" id="eName"></p></div>
+        <div class="field"><label for="dPhone">Phone *</label><input id="dPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="ePhone"><p class="err" id="ePhone"></p></div>
       </div>
-      <div class="field"><label for="dStore">Store URL</label><input id="dStore" name="store" placeholder="yourstore.myshopify.com" autocomplete="url"></div>
-      <div class="field"><span class="lbl" id="lFeat">What do you want to see?</span>
-        <div class="pick" role="group" aria-labelledby="lFeat" id="dFeat">
-          <button type="button" aria-pressed="false">AI Bundles</button><button type="button" aria-pressed="false">Custom Packs</button><button type="button" aria-pressed="false">Cart Upsell</button><button type="button" aria-pressed="false">Progress Bar</button><button type="button" aria-pressed="false">Bought Together</button><button type="button" aria-pressed="false">BRIX AI</button>
-        </div>
+      <div class="two-f">
+        <div class="field"><label for="dEmail">Work email *</label><input id="dEmail" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="eEmail"><p class="err" id="eEmail"></p></div>
+        <div class="field"><label for="dSite">Website URL</label><input id="dSite" name="site" type="url" placeholder="yourstore.com" autocomplete="url" maxlength="200" aria-describedby="eSite"><p class="err" id="eSite"></p></div>
       </div>
-      <div class="field"><span class="lbl" id="lDay">Pick a day *</span><div class="pick days" role="group" aria-labelledby="lDay" id="dDays"></div><p class="err" id="eDay"></p></div>
-      <div class="field"><span class="lbl" id="lTime">Pick a time *</span>
-        <div class="pick" role="group" aria-labelledby="lTime" id="dTime"><button type="button" aria-pressed="false" data-time="Morning">Morning</button><button type="button" aria-pressed="false" data-time="Afternoon">Afternoon</button><button type="button" aria-pressed="false" data-time="Evening">Evening</button></div>
-        <p class="tz">Times are in your time zone: <b id="tz">your local time</b></p><p class="err" id="eTime"></p>
-      </div>
-      <div class="sr" aria-hidden="true"><label for="dWebsite">Leave this empty</label><input id="dWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="err" id="eSend" role="alert"></p>
+      <div class="sr" aria-hidden="true"><label for="dBot">Leave this empty</label><input id="dBot" name="bot_check" tabindex="-1" autocomplete="off"></div>
+      <p class="err send-err" id="eSend" role="alert"></p>
       <button class="btn solid full" type="submit" id="demoSubmit">Request my demo<svg class="i"><use href="#i-arr"/></svg></button>
     </div>
     <div class="success" id="demoSuccess" role="status" hidden>
       <div class="ok-big" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
-      <h3 id="successTitle">Demo request ready</h3>
-      <p id="successMsg"></p>
+      <h3 class="df-title">Demo request sent</h3>
+      <p class="df-msg"></p>
       <a class="btn solid" href="https://apps.shopify.com/comboforge" data-install data-cta="demo-success-install">While you wait: install free<svg class="i ne"><use href="#i-ne"/></svg></a>
     </div>
   </form>
@@ -1395,7 +1408,7 @@ h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
     <details><summary>Do paid plans show the BRIX watermark?<svg class="i"><use href="#i-plus"/></svg></summary><p>Starter does not show the “Powered by BRIX” watermark. The Free plan does.</p></details>
     <details><summary>Are there extra charges?<svg class="i"><use href="#i-plus"/></svg></summary><p>On Free, after your first 20 BRIX orders each month, there is a 0.8% commission on what BRIX sold through bundles, packs and Frequently Bought Together. It is never more than $49 a month. Starter has no extra order charges.</p></details>
     <details><summary>Will I sell more with BRIX?<svg class="i"><use href="#i-plus"/></svg></summary><p>It helps you show more products to shoppers. Sales depend on your products, prices and offers.</p></details>
-    <details><summary>How do I book a demo?<svg class="i"><use href="#i-plus"/></svg></summary><p>Fill in the form in the Book a Demo section above. We will reply by email to confirm a time.</p></details>
+    <details><summary>How do I book a demo?<svg class="i"><use href="#i-plus"/></svg></summary><p>Click any Book a demo button and leave your name, phone, email and website. We will get in touch to set up a time.</p></details>
   </div>
 </div></section>
 
@@ -1416,6 +1429,31 @@ h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
   </div>
   <div class="foot-b"><span>support@bundles.thebrix.io</span><button class="reset" type="button" id="resetQuest">Reset my demo progress</button></div>
 </div></footer>
+
+<!-- BOOK A DEMO pop-up: every "Book a demo" link opens it. It saves to the Google Sheet (CONFIG.demoSheetUrl). -->
+<dialog class="dm" id="demoModal" aria-labelledby="dmTitle">
+  <form class="dm-in" id="demoModalForm" novalidate>
+    <button class="dm-x" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="df-fields">
+      <h2 id="dmTitle">Book a <em>demo.</em></h2>
+      <p class="dm-sub">Leave your details and the BRIX team will get in touch to set up your live walkthrough.</p>
+      <div class="field"><label for="mName">Name *</label><input id="mName" name="name" autocomplete="name" maxlength="100" aria-describedby="emName"><p class="err" id="emName"></p></div>
+      <div class="field"><label for="mPhone">Phone *</label><input id="mPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="emPhone"><p class="err" id="emPhone"></p></div>
+      <div class="field"><label for="mEmail">Email *</label><input id="mEmail" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="emEmail"><p class="err" id="emEmail"></p></div>
+      <div class="field"><label for="mSite">Website URL</label><input id="mSite" name="site" type="url" placeholder="yourstore.com" autocomplete="url" maxlength="200" aria-describedby="emSite"><p class="err" id="emSite"></p></div>
+      <div class="sr" aria-hidden="true"><label for="mBot">Leave this empty</label><input id="mBot" name="bot_check" tabindex="-1" autocomplete="off"></div>
+      <p class="err send-err" id="emSend" role="alert"></p>
+      <button class="btn solid full" type="submit" id="demoModalSubmit">Request my demo<svg class="i"><use href="#i-arr"/></svg></button>
+      <p class="dm-note">We only use these details to contact you about BRIX. <a class="tlink" href="https://thecomboforge.com/privacy.html">Privacy Policy</a></p>
+    </div>
+    <div class="success" role="status" hidden>
+      <div class="ok-big" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
+      <h3 class="df-title">Demo request sent</h3>
+      <p class="df-msg"></p>
+      <button class="btn line" type="button" data-close>Close</button>
+    </div>
+  </form>
+</dialog>
 
 <div class="toasts" id="toasts"></div>
 <div class="sr" id="srLive" aria-live="polite"></div>
@@ -1440,9 +1478,10 @@ h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
   /* ---------- Settings: change these when you go live ---------- */
   const CONFIG = {
     installUrl: 'https://apps.shopify.com/comboforge',
-    demoUrl: '',       // Optional booking page (for example a Calendly link). If set, the demo form opens it.
-    demoEndpoint: 'api/lead.php',  // Saves the demo form in MySQL (this site's own PHP, see api/).
-    demoEmail: 'support@bundles.thebrix.io', // Used when neither of the two above is set.
+    // Book a demo (the section's form and the pop-up every "Book a demo" link opens):
+    // the Google Sheet web app address (ends in /exec). Set up with google-sheet/demo-form.gs.
+    demoSheetUrl: 'https://script.google.com/macros/s/AKfycbw5pb9vPN5vfYztDsnQGeFgQ-i6xnXI8cCF_JNShVBxXYCZ67dG22yqUS7v3Ga4vN0IPg/exec',
+    demoEmail: 'support@bundles.thebrix.io', // Used only when demoSheetUrl is empty: the visitor's email app opens, addressed here.
     storageKey: 'brix-quest-v1'
   };
 
@@ -2060,92 +2099,120 @@ h2.q::before{content:"\201C"}h2.q::after{content:"\201D"}
     } else fill();
   }
 
-  /* ---------- Demo booking ---------- */
+  /* ---------- Book a demo: name, phone, email and website go to a Google Sheet ---------- */
+  // The same form twice: in the Book a Demo section, and in a pop-up that every "Book a demo" link opens.
   function buildDemo() {
-    // The visitor's own calendar date (toISOString would give the UTC one).
-    const isoDay = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-    // One id per page view: sending the same request again after a slow answer never makes a second lead.
-    const leadId = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12);
-    let sending = false;
-    const days = [], d = new Date();
-    while (days.length < 6) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
-    }
-    $('#dDays').innerHTML = days.map(x => '<button type="button" aria-pressed="false" data-day="' + x.toDateString() + '" data-iso="' + isoDay(x) + '">' + x.toLocaleDateString(undefined, { weekday: 'short' }) + '<small>' + x.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '</small></button>').join('');
-    try { $('#tz').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your local time'; } catch (e) { /* keep default */ }
+    const dlg = $('#demoModal'), modalForm = $('#demoModalForm');
+    // The same checks as the sheet script (google-sheet/demo-form.gs). It saves nothing that fails them,
+    // and this page cannot read its answer, so a request only goes out once they pass here.
+    const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const phoneOk = v => /^[+()\d\s.\-]{6,30}$/.test(v) && v.replace(/\D/g, '').length >= 6;
+    const siteOk = v => /^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(v);
+    const newId = () => window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12);
+    const busy = form => form.getAttribute('aria-busy') === 'true';
 
-    const single = wrap => wrap.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      $$('button', wrap).forEach(x => x.setAttribute('aria-pressed', x === b));
-    });
-    single($('#dDays'));
-    single($('#dTime'));
-    $('#dFeat').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-    });
-
-    const setErr = (id, input, msg) => { $(id).textContent = msg; if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
-    $('#demoForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      if (sending) return;
-      const name = $('#dName'), email = $('#dEmail');
-      const day = $('#dDays [aria-pressed="true"]'), time = $('#dTime [aria-pressed="true"]');
-      let ok = setErr('#eName', name, name.value.trim() ? '' : 'Please add your name.');
-      ok = setErr('#eEmail', email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please add a valid email.') && ok;
-      ok = setErr('#eDay', null, day ? '' : 'Please pick a day.') && ok;
-      ok = setErr('#eTime', null, time ? '' : 'Please pick a time.') && ok;
-      if (!ok) { const first = $('#demoForm [aria-invalid="true"]') || $('#dDays button'); first.focus(); return; }
-
-      const data = {
-        name: name.value.trim(), email: email.value.trim(), store: $('#dStore').value.trim(),
-        features: $$('#dFeat [aria-pressed="true"]').map(b => b.textContent),
-        day: day.dataset.day, time: time.dataset.time, timezone: $('#tz').textContent,
-        planPick: state.plan ? PLANS[state.plan].name : '', levelsDone: levelsDone()
+    // Checks and sends one of the two forms; onSent runs once the request is in.
+    function wire(form, onSent) {
+      const q = s => $(s, form);
+      const f = { name: q('[name="name"]'), phone: q('[name="phone"]'), email: q('[name="email"]'), site: q('[name="site"]') };
+      const btn = q('[type="submit"]'), label = btn.innerHTML;
+      const val = k => f[k].value.trim();
+      const setErr = (k, msg) => { $('#' + f[k].getAttribute('aria-describedby')).textContent = msg; f[k].setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
+      // One id per request: when a visitor retries after a slow answer, the sheet script saves it only once.
+      let id = newId();
+      // Sending: a spinner in the button, and the answers locked until the request is in (usually 1 to 3 seconds).
+      const sendingState = on => {
+        btn.disabled = on; btn.classList.toggle('is-loading', on);
+        btn.innerHTML = on ? '<span class="spin" aria-hidden="true"></span>Sending your request…' : label;
+        form.setAttribute('aria-busy', on ? 'true' : 'false');
+        Object.values(f).forEach(x => { x.readOnly = on; });
+        $$('[data-close]', form).forEach(x => { x.disabled = on; });
       };
-      let msg;
-      if (CONFIG.demoEndpoint) {
-        const btn = $('#demoSubmit'), label = btn.innerHTML, stop = new AbortController();
-        const timer = setTimeout(() => stop.abort(), 20000);
-        let problem = '';
-        sending = true; btn.disabled = true; btn.textContent = 'Sending…'; $('#eSend').textContent = '';
-        try {
-          // text/plain so the browser needs no extra permission request first.
-          const res = await fetch(CONFIG.demoEndpoint, {
-            method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: stop.signal,
-            body: JSON.stringify(Object.assign({}, data, { id: leadId, day: day.dataset.iso, website: $('#dWebsite').value }))
-          });
-          const answer = await res.json().catch(() => ({}));
-          if (!res.ok || !answer.ok) problem = (res.status < 500 && answer.error) || 'We could not send your request. Please try again.';
-        } catch (err) { problem = 'We could not send your request. Check your connection and try again.'; }
-        clearTimeout(timer);
-        sending = false; btn.disabled = false; btn.innerHTML = label;
-        // The answers stay in the form, so the visitor can simply try again.
-        if (problem) { $('#eSend').textContent = problem; return; }
-        $('#successTitle').textContent = 'Demo request sent';
-        msg = 'Thank you. We will email you at ' + data.email + ' to confirm a time.';
-      }
-      if (!msg && CONFIG.demoUrl) {
-        window.open(CONFIG.demoUrl, '_blank', 'noopener');
-        msg = 'Pick your exact time on the booking page we just opened.';
-      }
-      if (!msg) {
-        const body = ['Hi BRIX team, I would like a demo of BRIX: Bundles, Packs & Upsells.', '',
-          'Name: ' + data.name, 'Email: ' + data.email, 'Store: ' + (data.store || 'Not given'),
-          'Want to see: ' + (data.features.join(', ') || 'Everything'),
-          'Preferred day: ' + data.day, 'Preferred time: ' + data.time + ' (' + data.timezone + ')',
-          data.planPick ? 'Plan Finder pick: ' + data.planPick : ''].filter(Boolean).join('\n');
-        location.href = 'mailto:' + CONFIG.demoEmail + '?subject=' + encodeURIComponent('Demo request: BRIX Bundles, Packs & Upsells') + '&body=' + encodeURIComponent(body);
-        msg = 'Your email app opened with your request. Just press send, and we will reply to confirm a time.';
-      }
-      $('#formIn').hidden = true;
-      $('#successMsg').textContent = msg;
-      $('#demoSuccess').hidden = false;
-      award('demo', $('#demoSuccess'));
-      confetti();
-      track('brix_demo_request', { features: data.features.join('|'), plan: data.planPick });
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (busy(form)) return;
+        let ok = setErr('name', val('name') ? '' : 'Please add your name.');
+        ok = setErr('phone', phoneOk(val('phone')) ? '' : 'Please add a valid phone number.') && ok;
+        ok = setErr('email', emailOk(val('email')) ? '' : 'Please add a valid email.') && ok;
+        ok = setErr('site', !val('site') || siteOk(val('site')) ? '' : 'Please add a valid website, like yourstore.com.') && ok;
+        if (!ok) { q('[aria-invalid="true"]').focus(); return; }
+
+        const data = { name: val('name'), phone: val('phone'), email: val('email'), site: val('site') };
+        let title, msg;
+        if (CONFIG.demoSheetUrl) {
+          const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+          let problem = '';
+          sendingState(true); q('.send-err').textContent = '';
+          try {
+            // no-cors: Google answers through a redirect whose reply this page may not read, but the entry still arrives.
+            // Only a network failure or the 20 second timeout ends up in catch.
+            await fetch(CONFIG.demoSheetUrl, {
+              method: 'POST', mode: 'no-cors', signal: stop.signal,
+              body: new URLSearchParams(Object.assign({ id }, data, { bot_check: q('[name="bot_check"]').value }))
+            });
+          } catch (err) { problem = 'We could not send your request. Check your connection and try again.'; }
+          clearTimeout(timer);
+          sendingState(false);
+          // The answers stay in the form, so the visitor can simply try again.
+          if (problem) { q('.send-err').textContent = problem; return; }
+          title = 'Demo request sent';
+          msg = 'Thank you. We will get in touch at ' + data.email + ' to set up your demo.';
+        } else {
+          const body = ['Hi BRIX team, I would like a demo of BRIX: Bundles, Packs & Upsells.', '',
+            'Name: ' + data.name, 'Phone: ' + data.phone, 'Email: ' + data.email, 'Website: ' + (data.site || 'Not given')].join('\n');
+          location.href = 'mailto:' + CONFIG.demoEmail + '?subject=' + encodeURIComponent('Demo request: BRIX Bundles, Packs & Upsells') + '&body=' + encodeURIComponent(body);
+          title = 'Demo request ready';
+          msg = 'Your email app opened with your request. Just press send, and we will get in touch to set up your demo.';
+        }
+        id = newId();
+        q('.df-fields').hidden = true;
+        q('.df-title').textContent = title;
+        q('.df-msg').textContent = msg;
+        q('.success').hidden = false;
+        track('brix_demo_request', { form: form.id });
+        onSent();
+      });
+    }
+
+    // The form in the Book a Demo section.
+    wire($('#demoForm'), () => { award('demo', $('#demoSuccess')); confetti(); });
+
+    // The pop-up. While it is open it covers the page's own messages and confetti,
+    // so the bonus quest is counted when it closes.
+    let opener = null, sent = false;
+    wire(modalForm, () => { sent = true; $('.success [data-close]', modalForm).focus(); });
+    const open = from => {
+      if (dlg.open) return;
+      opener = from;
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      $('[name="name"]', modalForm).focus();
+      track('brix_demo_open');
+    };
+    const afterClose = () => {
+      if (!sent) return;
+      sent = false;
+      // After a sent request, the next visit to the pop-up starts empty.
+      modalForm.reset(); $('.success', modalForm).hidden = true; $('.df-fields', modalForm).hidden = false;
+      award('demo', opener && opener.isConnected ? opener : $('#demo')); confetti();
+    };
+    const close = () => {
+      if (busy(modalForm)) return;
+      if (typeof dlg.close === 'function') dlg.close(); else { dlg.removeAttribute('open'); afterClose(); }
+    };
+    dlg.addEventListener('close', afterClose);
+    dlg.addEventListener('cancel', e => { if (busy(modalForm)) e.preventDefault(); }); // Esc waits until the request is in
+    $$('[data-close]', dlg).forEach(b => b.addEventListener('click', close));
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); // a click on the dimmed page around it
+
+    // Every "Book a demo" link opens the pop-up. On the features page they point to the home page (./#demo).
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href="#demo"], a[href="./#demo"]');
+      if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(a);
     });
+    // Arriving from another page's "Book a demo" link (/#demo) opens it as well.
+    if (location.hash === '#demo') open($('#demo'));
   }
 
   /* ---------- Hero scene: BRIX AI edits a cart ---------- */

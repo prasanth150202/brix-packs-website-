@@ -1,5 +1,5 @@
 # Files that are in this folder for the team, not for visitors.
-<FilesMatch "\.(md|sql|mjs)$|^config(\.sample)?\.php$|^\.">
+<FilesMatch "\.(md|sql|mjs|gs)$|^config(\.sample)?\.php$|^\.">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
