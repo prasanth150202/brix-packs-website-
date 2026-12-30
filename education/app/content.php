@@ -193,5 +193,8 @@ return [
         ['#lv-bundles', 'Bundles'],
         ['#lv-upsells', 'Upsells'],
         ['#calculator', 'Calculator'],
+        // The website's own Privacy Policy and Terms pages, one folder up (privacy.html and terms.html).
+        ['../privacy', 'Privacy Policy'],
+        ['../terms', 'Terms and Conditions'],
     ],
 ];

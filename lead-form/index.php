@@ -86,5 +86,6 @@ $field = static function (string $name, string $id, string $type, string $auto, 
     </div>
   </form>
 </main>
+<footer class="foot"><nav aria-label="Footer"><?php foreach ($c['footer'] as $i => [$label, $href]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach; ?></nav></footer>
 </body>
 </html>

@@ -38,4 +38,10 @@ return [
         'done_text'  => 'The Brix team will contact you soon by email or WhatsApp.',
         'done_link'  => 'See Brix on the Shopify App Store',
     ],
+
+    // Under the form: the website's own Privacy Policy and Terms pages, one folder up (privacy.html and terms.html).
+    'footer' => [
+        ['Privacy Policy', '../privacy'],
+        ['Terms and Conditions', '../terms'],
+    ],
 ];

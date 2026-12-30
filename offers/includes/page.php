@@ -19,8 +19,11 @@ $meta = $offer['meta'];
 $ai = $offer['ai'];
 // This page's own questions first, then the ones every page shares.
 $faq = array_merge($offer['faq']['items'], $c['faq']['items']);
-// The footer links to this page and to sections on it, never to the other feature pages.
-$footLinks = array_values(array_filter($c['footer']['links'], static fn($l) => $l[1][0] === '#' || $l[1] === $slug));
+// The footer links to this page, to sections on it and to the Privacy Policy and Terms, never to the other feature pages.
+$footLinks = [
+    ...array_values(array_filter($c['footer']['links'], static fn($l) => $l[1][0] === '#' || $l[1] === $slug)),
+    ...$c['footer']['legal'],
+];
 
 $installBtn = static fn(string $label = 'Install Brix', string $style = 'solid'): string
     => '<a class="btn ' . $style . '" href="' . e($install) . '"' . ext($install) . '>' . e($label) . '</a>';
@@ -229,7 +232,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 
 <footer class="foot"><div class="wrap foot-in">
   <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
-  <nav aria-label="On this page"><?php foreach ($footLinks as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
+  <nav aria-label="Footer"><?php foreach ($footLinks as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
 </div></footer>
 </body>
 </html>

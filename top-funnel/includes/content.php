@@ -245,6 +245,9 @@ return [
             ['Quantity breaks', '#lesson-1'],
             ['Upsells', '#lesson-4'],
             ['Pricing', '#pricing'],
+            // The website's own Privacy Policy and Terms pages, one folder up (privacy.html and terms.html).
+            ['Privacy Policy', '../privacy'],
+            ['Terms and Conditions', '../terms'],
         ],
     ],
 ];

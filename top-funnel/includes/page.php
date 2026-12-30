@@ -284,7 +284,7 @@ $faqLd = [
 
 <footer class="foot"><div class="wrap foot-in">
   <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
-  <nav aria-label="On this page"><?php foreach ($c['footer']['links'] as $i => [$label, $href]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
+  <nav aria-label="Footer"><?php foreach ($c['footer']['links'] as $i => [$label, $href]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
 </div></footer>
 </body>
 </html>

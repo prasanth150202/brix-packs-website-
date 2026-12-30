@@ -20,6 +20,8 @@ if (!defined('BRIX_APP')) {
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
       <a href="<?= e(config('install_url')) ?>"<?= link_attrs(config('install_url')) ?>>Install BRIX free</a>
+      <a href="<?= e(config('privacy_url')) ?>"<?= link_attrs(config('privacy_url')) ?>>Privacy Policy</a>
+      <a href="<?= e(config('terms_url')) ?>"<?= link_attrs(config('terms_url')) ?>>Terms and Conditions</a>
     </nav>
   </div>
   <div class="wrap site-footer__note">

@@ -23,7 +23,9 @@ return [
     // Links. "Know More About BRIX" scrolls to the features section unless EXPLORE_URL is set.
     'install_url'   => env('INSTALL_URL', 'https://apps.shopify.com/comboforge'),
     'explore_url'   => env('EXPLORE_URL', '#features'),
-    'privacy_url'   => env('PRIVACY_URL', ''),
+    // The website's own Privacy Policy and Terms pages, one folder up (privacy.html and terms.html).
+    'privacy_url'   => env('PRIVACY_URL', '../privacy'),
+    'terms_url'     => env('TERMS_URL', '../terms'),
     // Optional: a scheduling link (Calendly, HubSpot...) shown after a lead is saved.
     'scheduler_url' => env('DEMO_SCHEDULER_URL', ''),
     'contact_email' => env('CONTACT_EMAIL', 'support@thebrix.io'),

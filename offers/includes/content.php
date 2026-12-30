@@ -291,5 +291,10 @@ return [
             ['Cart upsells', 'upsell'],
             ['Pricing', '#pricing'],
         ],
+        // On every page, after those: the website's own Privacy Policy and Terms pages (privacy.html and terms.html).
+        'legal' => [
+            ['Privacy Policy', 'privacy'],
+            ['Terms and Conditions', 'terms'],
+        ],
     ],
 ];
