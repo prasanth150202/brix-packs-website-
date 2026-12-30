@@ -12,6 +12,11 @@
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
+  # One address per page: /index moves to /, and /features/ to /features.
+  RewriteCond %{THE_REQUEST} \s/+index[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteRule ^(features|pricing|privacy|terms)/$ /$1 [R=301,L]
+
   # Feature pages (PHP, in offers/): /bundle, /packs, /fbt and /upsell. A trailing slash moves to the address without one.
   RewriteRule ^(bundle|packs|fbt|upsell)/$ /$1 [R=301,L]
   RewriteRule ^(bundle|packs|fbt|upsell)$ offers/index.php?offer=$1 [L,QSA]

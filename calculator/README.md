@@ -51,7 +51,7 @@ site uses relative URLs, so it also works from a sub-folder such as
 |---|---|
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` | MySQL connection (read only on the server) |
 | `APP_SECRET` | Hashes visitor IPs for rate limiting (raw IPs are never stored) |
-| `INSTALL_URL` | "Install free" links (default `https://apps.shopify.com/comboforge`) |
+| `INSTALL_URL` | "Install free" links (default `https://apps.shopify.com/brix-bundles`) |
 | `EXPLORE_URL` | "Know More About BRIX" buttons. Default `#features` scrolls to the features section |
 | `DEMO_SCHEDULER_URL` | Optional Calendly/HubSpot link, shown as "Pick a demo time" after booking |
 | `PRIVACY_URL` | Optional link under the form |

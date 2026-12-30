@@ -31,7 +31,7 @@ $faqLd = [
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/assets/gtm.js"></script>
+<script async src="/assets/gtm.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($c['meta']['title']) ?></title>
 <meta name="description" content="<?= e($c['meta']['description']) ?>">

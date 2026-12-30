@@ -6,8 +6,8 @@ declare(strict_types=1);
  * Change these values; the page content itself lives in app/content.php.
  */
 return [
-    // Where every "Install free" button points: the BRIX bundles app (ComboForge) on the Shopify App Store.
-    'install_url' => 'https://apps.shopify.com/comboforge',
+    // Where every "Install free" button points: the BRIX bundles app on the Shopify App Store.
+    'install_url' => 'https://apps.shopify.com/brix-bundles',
 
     // Added to every install link. utm_content is set per button from its CTA id (e.g. "hero-install").
     'utm' => [

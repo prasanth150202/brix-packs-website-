@@ -21,7 +21,7 @@ return [
     'secret'     => env('APP_SECRET', ''),
 
     // Links. "Know More About BRIX" scrolls to the features section unless EXPLORE_URL is set.
-    'install_url'   => env('INSTALL_URL', 'https://apps.shopify.com/comboforge'),
+    'install_url'   => env('INSTALL_URL', 'https://apps.shopify.com/brix-bundles'),
     'explore_url'   => env('EXPLORE_URL', '#features'),
     // The website's own Privacy Policy and Terms pages, one folder up (privacy.html and terms.html).
     'privacy_url'   => env('PRIVACY_URL', '../privacy'),

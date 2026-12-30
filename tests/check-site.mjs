@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.resolve(process.env.BRIX_APP || path.join(ROOT, '..', 'Brix-packs'));
-const LISTING = 'https://apps.shopify.com/comboforge';
+const LISTING = 'https://apps.shopify.com/brix-bundles';
 const PAGES = ['index.html', 'features.html', 'pricing.html'];
 let passed = 0; const failed = [];
 const check = (name, ok, detail = '', log = console.log) => {
