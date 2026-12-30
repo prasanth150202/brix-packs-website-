@@ -25,7 +25,7 @@ $footLinks = [
     ...$c['footer']['legal'],
 ];
 
-$installBtn = static fn(string $label = 'Install Brix', string $style = 'solid'): string
+$installBtn = static fn(string $label = 'Install BRIX', string $style = 'solid'): string
     => '<a class="btn ' . $style . '" href="' . e($install) . '"' . ext($install) . '>' . e($label) . '</a>';
 $planBtn = static fn(string $style = 'line'): string
     => '<a class="btn ' . $style . '" href="#setup-plan">Get my free setup plan</a>';
@@ -96,11 +96,11 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="<?= e(SITE_WEB) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix home" width="90" height="26"></a>
+  <a class="logo" href="<?= e(SITE_WEB) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX home" width="90" height="26"></a>
   <p class="top-msg"><?= e($c['topbar']) ?></p>
   <div class="top-cta">
     <a class="btn ghost sm" href="#setup-plan"><span>Get my free<span class="xl"> setup</span> plan</span></a>
-    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install Brix</a>
+    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install BRIX</a>
   </div>
 </div></header>
 
@@ -173,7 +173,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
   <div class="rv">
     <h2><?= rich($c['ai']['title']) ?></h2>
     <p class="sub"><?= e($ai['text']) ?></p>
-    <div class="actions"><?= $installBtn('Install Brix', 'inv') ?></div>
+    <div class="actions"><?= $installBtn('Install BRIX', 'inv') ?></div>
   </div>
   <div class="rv"><?php $demoLabel = $ai['demo_label']; require OF_ROOT . '/includes/demos/ai.php'; ?></div>
 </div></section>
@@ -186,7 +186,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
     <?php endforeach; ?>
   </div>
   <div class="fair rv"><h3><?= e($c['pricing']['fair_title']) ?></h3><p><?= e($c['pricing']['fair_text']) ?></p></div>
-  <div class="actions after"><?= $installBtn('Install Brix free') ?><?= $planBtn() ?></div>
+  <div class="actions after"><?= $installBtn('Install BRIX for free') ?><?= $planBtn() ?></div>
 </div></section>
 
 <section id="faq" class="wash"><div class="wrap narrow">
@@ -202,7 +202,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
   <div class="rv">
     <h2><?= rich($c['cta']['title']) ?></h2>
     <p class="sub"><?= e($offer['cta']) ?></p>
-    <div class="actions"><?= $installBtn('Install Brix free', 'inv') ?></div>
+    <div class="actions"><?= $installBtn('Install BRIX for free', 'inv') ?></div>
   </div>
   <form class="xform rv" id="talkForm" method="post" action="<?= e(OF_WEB . 'api/expert.php') ?>" novalidate
         data-sending="<?= e($form['sending']) ?>" data-error="<?= e($form['error']) ?>" data-done="<?= e($form['done_text']) ?>"
@@ -236,7 +236,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 </main>
 
 <footer class="foot"><div class="wrap foot-in">
-  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
+  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
   <nav aria-label="Footer"><?php foreach ($footLinks as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
 </div></footer>
 </body>

@@ -1,5 +1,5 @@
 # Feature pages. The website's .htaccess shows /bundle, /packs, /fbt and /upsell from index.php here;
-# api/expert.php takes the "Talk to a Brix expert" form.
+# api/expert.php takes the "Talk to a BRIX expert" form.
 DirectoryIndex index.php
 
 # Settings and notes are read by PHP only. (The website's own .htaccess also blocks config.php and .md files.)

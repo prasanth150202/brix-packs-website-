@@ -294,7 +294,7 @@ $('#qReset').addEventListener('click', () => {
   $('#quiz').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 });
 
-/* Brix AI prompt demo */
+/* BRIX AI prompt demo */
 const ai = $('#ai');
 if (ai && !RM) {
   const prompts = [
@@ -312,7 +312,7 @@ if (ai && !RM) {
       ai.classList.remove('busy'); st.textContent = 'Describe the offer you want';
       for (let k = 0; k <= p.length; k++) { if (!alive()) return; txt.textContent = p.slice(0, k); await sleep(34); }
       await sleep(450); if (!alive()) return;
-      ai.classList.add('busy'); st.textContent = 'Brix AI is building your offer…';
+      ai.classList.add('busy'); st.textContent = 'BRIX AI is building your offer…';
       await sleep(1200); if (!alive()) return;
       ai.classList.remove('busy'); st.textContent = 'Ready to publish';
       outs[idx].classList.add('on');

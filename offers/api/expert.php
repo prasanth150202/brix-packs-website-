@@ -1,6 +1,6 @@
 <?php
 /**
- * POST api/expert.php: "Talk to a Brix expert" on the feature pages.
+ * POST api/expert.php: "Talk to a BRIX expert" on the feature pages.
  * Checks the details, then adds them to the BRIX Google Sheet through the Apps Script web app in
  * config.php (sheet_url). Source says which page it came from ("Feature page /packs"); Setup plan
  * holds the visitor's free setup plan answers and top 3 offers, when they answered it.

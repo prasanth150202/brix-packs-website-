@@ -12,11 +12,11 @@ if (!defined('BRIX_LF')) {
 return [
     'meta' => [
         'title'       => 'Book a BRIX Demo: Bundles & Upsells for Shopify',
-        'description' => 'Share your store details and see how Brix can sell more in every order. Bundles, packs and upsells for Shopify. No results, no pay.',
+        'description' => 'Share your store details and see how BRIX can sell more in every order. Bundles, packs and upsells for Shopify. No results, no pay.',
     ],
 
-    'title' => 'Brix: bundles, packs and upsells that raise your Shopify order value',
-    'text'  => 'Share your store details and see how Brix can sell more in every order. No results, no pay.',
+    'title' => 'BRIX: bundles, packs and upsells that raise your Shopify order value',
+    'text'  => 'Share your store details and see how BRIX can sell more in every order. No results, no pay.',
 
     'form' => [
         'name'      => 'Name',
@@ -24,8 +24,8 @@ return [
         'email'     => 'Email',
         'site'      => 'Website URL',
         'site_hint' => 'https://yourstore.com',
-        'button'    => 'Know more about Brix',
-        'consent'   => 'By submitting, you agree to be contacted by Brix by email and WhatsApp.',
+        'button'    => 'Know more about BRIX',
+        'consent'   => 'By submitting, you agree to be contacted by BRIX by email and WhatsApp.',
         // After the consent line: the website's own Privacy Policy page, one folder up (privacy.html).
         'privacy'   => ['Privacy Policy', '../privacy'],
         'sending'   => 'Sending…',
@@ -37,8 +37,8 @@ return [
             'site'  => 'Please enter your store website, like yourstore.com.',
         ],
         'done_title' => 'Thank you',
-        'done_text'  => 'The Brix team will contact you soon by email or WhatsApp.',
-        'done_link'  => 'See Brix on the Shopify App Store',
+        'done_text'  => 'The BRIX team will contact you soon by email or WhatsApp.',
+        'done_link'  => 'See BRIX on the Shopify App Store',
     ],
 
     // Under the form: the website's own Privacy Policy and Terms pages, one folder up (privacy.html and terms.html).

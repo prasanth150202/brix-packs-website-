@@ -6,7 +6,7 @@
       <p class="lead rv"<?= delay(.12) ?>>Two stores. The same 1,000 visitors. One earns far more per order. This guide shows exactly why — product bundles, quantity packs and cart upsells — with real before/after store flows.</p>
       <div class="ctas rv" id="heroCtas"<?= delay(.18) ?>>
         <a class="btn solid lg shine" href="#experiment" data-cta="hero-experiment">See Merchant A vs Merchant B<?= icon('down') ?></a>
-        <a class="btn line lg"<?= install_attrs('hero-install') ?>>Install Brix free</a>
+        <a class="btn line lg"<?= install_attrs('hero-install') ?>>Install BRIX for free</a>
       </div>
       <p class="meta rv"<?= delay(.24) ?>><span><?= icon('tag') ?>Free to install</span><span><?= icon('layers') ?>6 AOV levers explained</span><span><?= icon('clock') ?>4-minute read</span></p>
     </div>

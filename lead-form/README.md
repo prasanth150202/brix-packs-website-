@@ -1,6 +1,6 @@
 # Lead form (/lead-form)
 
-A one-screen page: the heading "Brix: bundles, packs and upsells that raise your Shopify order value", one line,
+A one-screen page: the heading "BRIX: bundles, packs and upsells that raise your Shopify order value", one line,
 and a form that asks for name, phone number, email and store website (all four required). PHP, no database.
 
 | File | What it holds |

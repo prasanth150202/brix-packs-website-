@@ -3,8 +3,8 @@
  * (The form in the Book a Demo section and the pop-up every "Book a demo" link opens, on the home and features pages,
  * the demo form of the AOV calculator at /calculator, whose server sends each saved lead here too,
  * "Send me the checklist" on the bundles tutorial at /top-funnel, which sends an email only,
- * "Talk to a Brix expert" on the feature pages /bundle, /packs, /fbt and /upsell,
- * and "Know more about Brix" on the lead form at /lead-form.)
+ * "Talk to a BRIX expert" on the feature pages /bundle, /packs, /fbt and /upsell,
+ * and "Know more about BRIX" on the lead form at /lead-form.)
  * Every time a visitor sends it, one row is added to the first tab of the sheet below (SHEET_ID),
  * each answer under its column: Name, Phone, Email, Website URL, Submitted at, Source, Setup plan.
  * Source says which form it came from: "Book a demo (home page)", "Book a demo (features page)", "AOV calculator",

@@ -1,5 +1,5 @@
 // Checks the website against the BRIX app, then plays the demo in a real browser.
-// Run:  node tests/check-site.mjs            (app expected in ../Brix-packs, or set BRIX_APP=/path)
+// Run:  node tests/check-site.mjs            (app expected in ../BRIX-packs, or set BRIX_APP=/path)
 // Sends nothing: the demo form's request is answered here, inside the test, and never reaches the server.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const APP = path.resolve(process.env.BRIX_APP || path.join(ROOT, '..', 'Brix-packs'));
+const APP = path.resolve(process.env.BRIX_APP || path.join(ROOT, '..', 'BRIX-packs'));
 const LISTING = 'https://apps.shopify.com/brix-bundles';
 const PAGES = ['index.html', 'features.html', 'pricing.html'];
 let passed = 0; const failed = [];

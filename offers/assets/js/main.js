@@ -142,7 +142,7 @@
     if (talk) talk.addEventListener('click', () => setTimeout(() => $('#xName')?.focus({ preventScroll: true }), 500));
   }
 
-  /* "Talk to a Brix expert": checked here first, then saved by api/expert.php. Without the
+  /* "Talk to a BRIX expert": checked here first, then saved by api/expert.php. Without the
      script, the form posts normally and the page comes back with the result. */
   const form = $('#talkForm');
   if (form) {

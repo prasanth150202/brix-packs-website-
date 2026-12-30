@@ -12,8 +12,8 @@ if (!defined('BRIX_TF')) {
 $install = (string) tf_config('install_url');
 $more = (string) tf_config('more_url');
 $pageUrl = (string) tf_config('page_url');
-$installLink = '<a class="btn solid" href="' . e($install) . '"' . ext($install) . '>Install Brix</a>';
-$moreLink = '<a class="btn line" href="' . e($more) . '"' . ext($more) . '>Know more about Brix</a>';
+$installLink = '<a class="btn solid" href="' . e($install) . '"' . ext($install) . '>Install BRIX</a>';
+$moreLink = '<a class="btn line" href="' . e($more) . '"' . ext($more) . '>Know more about BRIX</a>';
 $hero = $c['hero'];
 $card = $hero['card'];
 $picked = (int) $card['picked'];
@@ -67,11 +67,11 @@ $faqLd = [
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="<?= e($more) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="90" height="26"></a>
+  <a class="logo" href="<?= e($more) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX" width="90" height="26"></a>
   <p class="top-msg"><?= e($c['topbar']) ?></p>
   <div class="top-cta">
-    <a class="btn ghost sm" href="<?= e($more) ?>"<?= ext($more) ?>>Know more<span class="xl"> about Brix</span></a>
-    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install Brix</a>
+    <a class="btn ghost sm" href="<?= e($more) ?>"<?= ext($more) ?>>Know more<span class="xl"> about BRIX</span></a>
+    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install BRIX</a>
   </div>
 </div></header>
 
@@ -84,8 +84,8 @@ $faqLd = [
     <p class="lead"><?= e($hero['lead']) ?></p>
     <div class="actions">
       <a class="btn solid" href="#lessons"><?= e($hero['start']) ?><?= icon('down') ?></a>
-      <a class="btn line" href="<?= e($install) ?>"<?= ext($install) ?>>Install Brix</a>
-      <a class="btn line" href="<?= e($more) ?>"<?= ext($more) ?>>Know more about Brix</a>
+      <a class="btn line" href="<?= e($install) ?>"<?= ext($install) ?>>Install BRIX</a>
+      <a class="btn line" href="<?= e($more) ?>"<?= ext($more) ?>>Know more about BRIX</a>
     </div>
     <p class="facts"><?= e($hero['facts']) ?></p>
   </div>
@@ -198,7 +198,7 @@ $faqLd = [
     </ol>
     <div class="actions">
       <?php if ($yt !== ''): ?><a class="btn line" href="<?= e($yt) ?>"<?= ext($yt) ?>><?= e($c['videos']['button']) ?><?= icon('ext') ?></a><?php endif; ?>
-      <a class="btn solid" href="<?= e($more) ?>"<?= ext($more) ?>>Know more about Brix</a>
+      <a class="btn solid" href="<?= e($more) ?>"<?= ext($more) ?>>Know more about BRIX</a>
     </div>
   </div>
   <div class="player rv" id="player" data-video="<?= e($first['youtube']) ?>">
@@ -232,7 +232,7 @@ $faqLd = [
 
 <section id="compare" class="wash"><div class="wrap">
   <div class="head rv"><p class="eyebrow"><?= e($c['compare']['eyebrow']) ?></p><h2><?= rich($c['compare']['title']) ?></h2><p class="sub"><?= e($c['compare']['text']) ?></p></div>
-  <div class="table-wrap rv" tabindex="0" role="region" aria-label="Brix compared with other bundle apps">
+  <div class="table-wrap rv" tabindex="0" role="region" aria-label="BRIX compared with other bundle apps">
     <table class="compare">
       <thead><tr><td></td><?php foreach ($c['compare']['columns'] as $i => $col): ?><th scope="col"<?= $i === 0 ? ' class="us"' : '' ?>><?= e($col) ?></th><?php endforeach; ?></tr></thead>
       <tbody>
@@ -261,8 +261,8 @@ $faqLd = [
     <h2><?= rich($c['cta']['title']) ?></h2>
     <p class="sub"><?= e($c['cta']['text']) ?></p>
     <div class="actions">
-      <a class="btn inv" href="<?= e($install) ?>"<?= ext($install) ?>>Install Brix</a>
-      <a class="btn ghost" href="<?= e($more) ?>"<?= ext($more) ?>>Know more about Brix</a>
+      <a class="btn inv" href="<?= e($install) ?>"<?= ext($install) ?>>Install BRIX</a>
+      <a class="btn ghost" href="<?= e($more) ?>"<?= ext($more) ?>>Know more about BRIX</a>
     </div>
   </div>
   <form class="guide rv" id="guideForm" method="post" action="api/checklist.php" novalidate data-sending="<?= e($form['sending']) ?>" data-error="<?= e($form['error']) ?>" data-done="<?= e($form['done_text']) ?>">
@@ -288,7 +288,7 @@ $faqLd = [
 </main>
 
 <footer class="foot"><div class="wrap foot-in">
-  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
+  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
   <nav aria-label="Footer"><?php foreach ($c['footer']['links'] as $i => [$label, $href]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
 </div></footer>
 </body>

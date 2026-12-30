@@ -171,7 +171,7 @@ return [
     ],
 
     'brix_points' => [
-        'Free plan: $0 to install, $0.03 per order only after Brix drives a sale',
+        'Free plan: $0 to install, $0.03 per order only after BRIX drives a sale',
         'Paid plans from $9/month with a 7-day free trial',
         'Offers on product page, combo page and cart',
     ],
@@ -183,7 +183,7 @@ return [
         ['q' => 'Do product bundles really increase AOV?', 'a' => 'Yes, when the bundle is priced above your current AOV and combines products people already buy together. Bundles priced below it can lower AOV.'],
         ['q' => 'What\'s the difference between upselling and cross-selling?', 'a' => 'Upselling moves a shopper to a bigger or premium option (a 3-pack instead of 1). Cross-selling adds a related product (sunscreen with a serum).'],
         ['q' => 'Should I send ad traffic to a product page or a combo page?', 'a' => 'Test both. Product pages suit single-need buyers; combo pages suit shoppers who need a full routine, set or kit — and usually lift order value.'],
-        ['q' => 'Can I add bundles on Shopify without code?', 'a' => 'Yes. Bundle apps like Brix add bundles, packs and cart offers to your theme without editing code.'],
+        ['q' => 'Can I add bundles on Shopify without code?', 'a' => 'Yes. Bundle apps like BRIX add bundles, packs and cart offers to your theme without editing code.'],
     ],
 
     'final_points' => ['$0 to install', 'No code needed', 'All 6 levers in one app'],

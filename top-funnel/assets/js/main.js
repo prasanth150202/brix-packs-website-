@@ -82,7 +82,7 @@
       player.innerHTML = '';
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-      f.title = 'Brix video tutorial';
+      f.title = 'BRIX video tutorial';
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
       player.appendChild(f);

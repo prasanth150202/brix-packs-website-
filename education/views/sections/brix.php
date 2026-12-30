@@ -4,7 +4,7 @@
       <div>
         <p class="kicker">Put it into practice</p>
         <h2>Run every AOV lever from one Shopify app: <em>BRIX</em></h2>
-        <p class="lead">Everything in this playbook — bundles, packs, bundle builder, frequently bought together, cart progress bar and cart upsells — set up in minutes. Describe the offer you want and Brix AI builds it.</p>
+        <p class="lead">Everything in this playbook — bundles, packs, bundle builder, frequently bought together, cart progress bar and cart upsells — set up in minutes. Describe the offer you want and BRIX AI builds it.</p>
         <ul class="ticks">
           <?php foreach ($c['brix_points'] as $point): ?>
           <li><?= icon('check') ?><?= e($point) ?></li>
@@ -13,10 +13,10 @@
         <?= install_button('Install free on Shopify', 'brix-install', 'btn solid lg shine') ?>
       </div>
 
-      <?php /* Brix AI demo: assets/js/main.js types each prompt and shows the matching result below. */ ?>
-      <figure class="ai" id="ai" aria-label="Brix dashboard: create a bundle from a prompt">
+      <?php /* BRIX AI demo: assets/js/main.js types each prompt and shows the matching result below. */ ?>
+      <figure class="ai" id="ai" aria-label="BRIX dashboard: create a bundle from a prompt">
         <div class="win">
-          <div class="atop"><img src="<?= e(asset('favicon.png')) ?>" alt="" width="22" height="22">Brix dashboard<span class="pill"><?= icon('spark') ?>Brix AI</span></div>
+          <div class="atop"><img src="<?= e(asset('favicon.png')) ?>" alt="" width="22" height="22">BRIX dashboard<span class="pill"><?= icon('spark') ?>BRIX AI</span></div>
           <div class="abody">
             <div class="ain"><?= icon('spark') ?><p><span id="aiTxt">Create a 3-step skincare routine bundle with my serum, save 10%</span><span class="caret"></span></p></div>
             <p class="ast"><span class="spin"></span><span id="aiSt">Ready to publish</span></p>
@@ -38,7 +38,7 @@
             </div>
           </div>
         </div>
-        <figcaption>Brix dashboard — create a bundle from a prompt</figcaption>
+        <figcaption>BRIX dashboard — create a bundle from a prompt</figcaption>
       </figure>
     </div>
   </div>

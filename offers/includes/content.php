@@ -4,7 +4,7 @@
  * "Features landing page packs, bundles, upsells + lead finder" document.
  * In a heading, <em>…</em> sets words in the slanted serif.
  * Every page shows the same top bar, hero and free setup plan. After those, a page shows only its own offer:
- * the offer section, the Brix AI band, the FAQ's first questions and the closing line come from its entry in 'offers'.
+ * the offer section, the BRIX AI band, the FAQ's first questions and the closing line come from its entry in 'offers'.
  * Pricing, the FAQ's last questions and the expert form are the same on every page.
  */
 declare(strict_types=1);
@@ -15,21 +15,21 @@ if (!defined('BRIX_OF')) {
 }
 
 return [
-    'topbar' => 'Brix · Packs, bundles & upsells for Shopify · Free to install',
+    'topbar' => 'BRIX · Packs, bundles & upsells for Shopify · Free to install',
 
     'hero' => [
         'eyebrow' => 'Shopify bundle app · free to install',
         'title'   => 'Packs, bundles and upsells for Shopify, <em>in one app</em>',
-        'lead'    => 'Brix gives you the three offers that raise average order value: bundles, packs and upsells. Set up in minutes, with no code.',
+        'lead'    => 'BRIX gives you the three offers that raise average order value: bundles, packs and upsells. Set up in minutes, with no code.',
         'facts'   => 'Free to install · No results, no pay · No code needed',
-        'demo_label' => 'Animation: a quick tour of Brix. A shopper picks the 2-pack, a three-product kit drops from $70 to $59.50, and a $12 cart add-on unlocks free shipping.',
+        'demo_label' => 'Animation: a quick tour of BRIX. A shopper picks the 2-pack, a three-product kit drops from $70 to $59.50, and a $12 cart add-on unlocks free shipping.',
     ],
 
     // "Free setup plan": the lead finder. Answers are scored with 'scores'; the three highest offers are shown.
     'planner' => [
         'eyebrow' => 'Free setup plan',
         'title'   => 'What do you sell? <em>We will pick the offers that fit.</em>',
-        'text'    => 'Choose everything that applies. Brix picks the three offers most likely to raise your order value.',
+        'text'    => 'Choose everything that applies. BRIX picks the three offers most likely to raise your order value.',
         'questions' => [
             'types' => [
                 'label'   => '1. What type of products do you sell? (choose all that apply)',
@@ -57,7 +57,7 @@ return [
         'result_title' => 'Your top 3 offers',
         'result_empty' => 'Answer the three questions and your top 3 offers appear here.',
         'show'         => 'Show my top 3 offers', // Only seen when the page's script does not run.
-        'result_button' => 'Get this plan from a Brix expert',
+        'result_button' => 'Get this plan from a BRIX expert',
         'here'         => 'On this page',
         'see'          => 'See how it works',
 
@@ -93,15 +93,15 @@ return [
         ],
     ],
 
-    // One entry per page: its address (the key), search listing, offer section, Brix AI band ('ai'),
+    // One entry per page: its address (the key), search listing, offer section, BRIX AI band ('ai'),
     // its own FAQ questions ('faq', shown before the shared ones) and the closing line ('cta').
     // In 'ai', keep 'prompt' short (about 24 characters) so it fits the animation's box on a phone.
-    // 'draft' is the offer Brix AI shows: photo (a file in assets/img/, without .jpg), name, detail and price.
+    // 'draft' is the offer BRIX AI shows: photo (a file in assets/img/, without .jpg), name, detail and price.
     'offers' => [
         'bundle' => [
             'meta' => [
-                'title'       => 'Shopify Bundle Builder: Build Your Own Bundle | Brix',
-                'description' => 'Let shoppers build their own bundle on Shopify. Mix and match products from different collections with the Brix bundle builder. Free to install.',
+                'title'       => 'Shopify Bundle Builder: Build Your Own Bundle | BRIX',
+                'description' => 'Let shoppers build their own bundle on Shopify. Mix and match products from different collections with the BRIX bundle builder. Free to install.',
             ],
             'eyebrow' => 'Offer · Bundles',
             'title'   => 'Bundles: sell a set, <em>not a single product</em>',
@@ -114,10 +114,10 @@ return [
                 ['Bundle builder', 'Shoppers pick any 4 items for $48 and fill the box themselves.', ''],
             ],
             'ai' => [
-                'text'   => 'Type “Make a skincare bundle” and Brix AI builds the bundle as a draft for you to review. No code.',
+                'text'   => 'Type “Make a skincare bundle” and BRIX AI builds the bundle as a draft for you to review. No code.',
                 'prompt' => 'Make a skincare bundle',
                 'draft'  => ['img' => 'serum', 'name' => 'The Glow Kit', 'detail' => 'Cleanser, toner, moisturiser · save 15%', 'price' => '$59.50'],
-                'demo_label' => 'Animation: a merchant types “Make a skincare bundle” and Brix AI builds a draft to review: the Glow Kit, cleanser, toner and moisturiser at 15% off, $59.50.',
+                'demo_label' => 'Animation: a merchant types “Make a skincare bundle” and BRIX AI builds a draft to review: the Glow Kit, cleanser, toner and moisturiser at 15% off, $59.50.',
             ],
             'faq' => [
                 'title' => 'Questions about <em>Shopify bundles</em>',
@@ -127,12 +127,12 @@ return [
                     ['How much discount should a bundle have?', 'Usually 5–20%. Keep the bundle price above your current average order so order value rises.'],
                 ],
             ],
-            'cta' => 'Install Brix free and launch your first bundle today. No results, no pay.',
+            'cta' => 'Install BRIX for free and launch your first bundle today. No results, no pay.',
         ],
         'packs' => [
             'meta' => [
-                'title'       => 'Shopify Quantity Breaks & Volume Discount App | Brix',
-                'description' => 'Add quantity breaks to Shopify: buy 2 save 10%, buy 3 save 15%, or sell packs by weight. Set up volume discounts with Brix. Free to install.',
+                'title'       => 'Shopify Quantity Breaks & Volume Discount App | BRIX',
+                'description' => 'Add quantity breaks to Shopify: buy 2 save 10%, buy 3 save 15%, or sell packs by weight. Set up volume discounts with BRIX. Free to install.',
             ],
             'eyebrow' => 'Offer · Packs',
             'title'   => 'Packs: sell 2 and 3 at a <em>lower price per unit</em>',
@@ -145,10 +145,10 @@ return [
                 ['Packs by weight or quantity', 'Sell 250 g, 500 g and 1 kg, or 6, 12 and 24 units.', ''],
             ],
             'ai' => [
-                'text'   => 'Type “2-pack at 10% off” and Brix AI builds the pack as a draft for you to review. No code.',
+                'text'   => 'Type “2-pack at 10% off” and BRIX AI builds the pack as a draft for you to review. No code.',
                 'prompt' => '2-pack at 10% off',
                 'draft'  => ['img' => 'serum', 'name' => 'Glow Serum · 2-pack', 'detail' => '2 bottles · save 10%', 'price' => '$54'],
-                'demo_label' => 'Animation: a merchant types “2-pack at 10% off” and Brix AI builds a draft to review: Glow Serum, 2 bottles, save 10%, $54.',
+                'demo_label' => 'Animation: a merchant types “2-pack at 10% off” and BRIX AI builds a draft to review: Glow Serum, 2 bottles, save 10%, $54.',
             ],
             'faq' => [
                 'title' => 'Questions about <em>quantity packs</em>',
@@ -158,43 +158,43 @@ return [
                     ['Can I sell packs by weight?', 'Yes. Sell 250 g, 500 g and 1 kg, or 6, 12 and 24 units of the same product.'],
                 ],
             ],
-            'cta' => 'Install Brix free and launch your first pack today. No results, no pay.',
+            'cta' => 'Install BRIX for free and launch your first pack today. No results, no pay.',
         ],
         'fbt' => [
             'meta' => [
-                'title'       => 'Shopify Frequently Bought Together App | Brix',
-                'description' => 'Show Frequently Bought Together add-ons on Shopify product and cart pages, AI-picked and pre-ticked with one total price. Free to install with Brix.',
+                'title'       => 'Shopify Frequently Bought Together App | BRIX',
+                'description' => 'Show Frequently Bought Together add-ons on Shopify product and cart pages, AI-picked and pre-ticked with one total price. Free to install with BRIX.',
             ],
             'eyebrow' => 'Offer · Frequently bought together',
             'title'   => 'Frequently bought together: <em>better together, bought together</em>',
-            'text'    => 'Brix AI finds products that go well together and recommends them on the product and cart pages, pre-ticked with one total price.',
+            'text'    => 'BRIX AI finds products that go well together and recommends them on the product and cart pages, pre-ticked with one total price.',
             'example' => 'A $25 tee page shows $9 socks pre-ticked. One click adds both and the order becomes $34.',
             'demo'    => 'fbt',
             'demo_label' => 'Animation: a $25 tee page shows $9 socks pre-ticked. One click adds both and the order becomes $34.',
             'cards' => [
                 ['AI-picked add-ons', 'AI-picked add-ons, pre-ticked with one total price.', ''],
-                ['Product and cart pages', 'Brix AI recommends products that complement each other on product and cart pages.', ''],
+                ['Product and cart pages', 'BRIX AI recommends products that complement each other on product and cart pages.', ''],
             ],
             'ai' => [
-                'text'   => 'Type “Show socks with every tee” and Brix AI builds the pairing as a draft for you to review. No code.',
+                'text'   => 'Type “Show socks with every tee” and BRIX AI builds the pairing as a draft for you to review. No code.',
                 'prompt' => 'Socks with every tee',
                 'draft'  => ['img' => 'tee', 'name' => 'Tee + socks', 'detail' => 'Socks pre-ticked on the tee page', 'price' => '$34'],
-                'demo_label' => 'Animation: a merchant types “Socks with every tee” and Brix AI builds a draft to review: $9 socks pre-ticked on the $25 tee page, $34 together.',
+                'demo_label' => 'Animation: a merchant types “Socks with every tee” and BRIX AI builds a draft to review: $9 socks pre-ticked on the $25 tee page, $34 together.',
             ],
             'faq' => [
                 'title' => 'Questions about <em>frequently bought together</em>',
                 'items' => [
                     ['What is frequently bought together?', 'Products that go well together, shown next to the one a shopper is viewing, pre-ticked with one total price. One click adds them all.'],
-                    ['How does Brix pick the add-ons?', 'Brix AI finds products that go well together and recommends them as add-ons.'],
+                    ['How does BRIX pick the add-ons?', 'BRIX AI finds products that go well together and recommends them as add-ons.'],
                     ['Where do the add-ons show?', 'On the product page and in the cart.'],
                 ],
             ],
-            'cta' => 'Install Brix free and launch frequently bought together today. No results, no pay.',
+            'cta' => 'Install BRIX for free and launch frequently bought together today. No results, no pay.',
         ],
         'upsell' => [
             'meta' => [
-                'title'       => 'Shopify Cart Upsell App with Free Shipping Bar | Brix',
-                'description' => 'Add Shopify cart upsells and a free shipping progress bar, and raise each order before checkout. Free to install with Brix.',
+                'title'       => 'Shopify Cart Upsell App with Free Shipping Bar | BRIX',
+                'description' => 'Add Shopify cart upsells and a free shipping progress bar, and raise each order before checkout. Free to install with BRIX.',
             ],
             'eyebrow' => 'Offer · Upsells',
             'title'   => 'Upsells: raise the order at <em>the moment of purchase</em>',
@@ -208,10 +208,10 @@ return [
                 ['Progress bar', '“$12 away from free shipping”. Set the goal 20–30% above your AOV.', ''],
             ],
             'ai' => [
-                'text'   => 'Type “Offer a cap in the cart” and Brix AI builds the upsell as a draft for you to review. No code.',
+                'text'   => 'Type “Offer a cap in the cart” and BRIX AI builds the upsell as a draft for you to review. No code.',
                 'prompt' => 'Offer a cap in the cart',
                 'draft'  => ['img' => 'cap', 'name' => 'Cap · cart upsell', 'detail' => 'Shown in the cart drawer', 'price' => '$12'],
-                'demo_label' => 'Animation: a merchant types “Offer a cap in the cart” and Brix AI builds a draft to review: a $12 cap shown as an upsell in the cart drawer.',
+                'demo_label' => 'Animation: a merchant types “Offer a cap in the cart” and BRIX AI builds a draft to review: a $12 cap shown as an upsell in the cart drawer.',
             ],
             'faq' => [
                 'title' => 'Questions about <em>cart upsells</em>',
@@ -221,36 +221,36 @@ return [
                     ['Where do upsells show?', 'On the product page and in the cart, while the shopper is already buying.'],
                 ],
             ],
-            'cta' => 'Install Brix free and launch your first upsell today. No results, no pay.',
+            'cta' => 'Install BRIX for free and launch your first upsell today. No results, no pay.',
         ],
     ],
 
-    // The Brix AI band's heading. Its text and animation come from each page's 'ai' in 'offers'.
+    // The BRIX AI band's heading. Its text and animation come from each page's 'ai' in 'offers'.
     'ai' => [
-        'title' => 'Built with <em>Brix AI</em>',
+        'title' => 'Built with <em>BRIX AI</em>',
     ],
 
-    // Free for the first 20 Brix orders (confirmed by the BRIX team; the document said 200 in two places).
+    // Free for the first 20 BRIX orders (confirmed by the BRIX team; the document said 200 in two places).
     'pricing' => [
         'eyebrow' => 'Pricing',
         'title'   => 'Free to use. <em>No results, no pay.</em>',
-        'text'    => 'Brix is free to install and has no monthly fee. If Brix brings you fewer than 20 orders, you pay nothing.',
+        'text'    => 'BRIX is free to install and has no monthly fee. If BRIX brings you fewer than 20 orders, you pay nothing.',
         'steps' => [
-            ['Step 1', 'Install for $0', 'No monthly plan. Add the Brix button to your store and start selling.'],
-            ['Step 2', 'First 20 Brix orders: no commission', 'Brix-button orders are free until you have proof it works.'],
-            ['Step 3', 'After 20, a small commission', 'We charge only on orders from shoppers who click the Brix button and buy.'],
+            ['Step 1', 'Install for $0', 'No monthly plan. Add the BRIX button to your store and start selling.'],
+            ['Step 2', 'First 20 BRIX orders: no commission', 'BRIX-button orders are free until you have proof it works.'],
+            ['Step 3', 'After 20, a small commission', 'We charge only on orders from shoppers who click the BRIX button and buy.'],
         ],
-        'fair_title' => 'The Brix button keeps it fair',
-        'fair_text'  => 'Shoppers who click the Brix button and buy from it are the only orders we take a commission on. Every other sale on your store stays 100% yours.',
+        'fair_title' => 'The BRIX button keeps it fair',
+        'fair_text'  => 'Shoppers who click the BRIX button and buy from it are the only orders we take a commission on. Every other sale on your store stays 100% yours.',
     ],
 
     // The FAQ's heading comes from each page's 'faq' in 'offers', and so do its first questions. These come after them on every page.
     'faq' => [
         'eyebrow' => 'FAQ',
         'items' => [
-            ['Is Brix free to use?', 'Brix is free to install. No results, no pay: if Brix brings you fewer than 20 orders you pay nothing, and commission applies only to Brix-button orders after your first 20.'],
-            ['Do I need to code to use Brix?', 'No. Brix adds offers to your theme without code, and Brix AI builds an offer from a plain-language prompt.'],
-            ['What is the Brix button?', 'A button on your store that shoppers click to see your offer. Orders that come through it are the only ones we charge on.'],
+            ['Is BRIX free to use?', 'BRIX is free to install. No results, no pay: if BRIX brings you fewer than 20 orders you pay nothing, and commission applies only to BRIX-button orders after your first 20.'],
+            ['Do I need to code to use BRIX?', 'No. BRIX adds offers to your theme without code, and BRIX AI builds an offer from a plain-language prompt.'],
+            ['What is the BRIX button?', 'A button on your store that shoppers click to see your offer. Orders that come through it are the only ones we charge on.'],
         ],
     ],
 
@@ -258,7 +258,7 @@ return [
     'cta' => [
         'title' => 'Ready to raise your <em>average order value?</em>',
         'form' => [
-            'title'       => 'Want help choosing? Talk to a Brix expert',
+            'title'       => 'Want help choosing? Talk to a BRIX expert',
             'text'        => 'Tell us about your store. We reply with the offers that fit.',
             'name'        => 'Your name',
             'phone'       => 'Phone number',
@@ -266,14 +266,14 @@ return [
             'site'        => 'Store website',
             'site_hint'   => 'https://yourstore.com',
             'optional'    => 'optional',
-            'button'      => 'Talk to a Brix expert',
+            'button'      => 'Talk to a BRIX expert',
             'sending'     => 'Sending your details…',
             'plan_note'   => 'Your free setup plan answers are sent too.',
             // Under the button; the link goes to the website's own Privacy Policy (privacy.html).
-            'privacy_note' => 'We only use these details to contact you about Brix.',
+            'privacy_note' => 'We only use these details to contact you about BRIX.',
             'privacy_link' => 'Privacy Policy',
             'done_title'  => 'Thank you',
-            'done_text'   => 'A Brix expert will reply to %s with the offers that fit your store.',
+            'done_text'   => 'A BRIX expert will reply to %s with the offers that fit your store.',
             'error'       => 'We could not send this just now. Please try again in a minute.',
             'errors' => [
                 'name'  => 'Please enter your name.',

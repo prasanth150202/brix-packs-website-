@@ -15,10 +15,10 @@ return [
     // The page's public address: used for the canonical link and share previews.
     'page_url' => 'https://bundles.thebrix.io/top-funnel/',
 
-    // "Install Brix" and "See all features on Shopify".
+    // "Install BRIX" and "See all features on Shopify".
     'install_url' => 'https://apps.shopify.com/brix-bundles',
 
-    // "Know more about Brix": the BRIX bundles home page (one folder up).
+    // "Know more about BRIX": the BRIX bundles home page (one folder up).
     'more_url' => '../',
 
     // "Send me the checklist" saves the email in the BRIX Google Sheet, through the same
@@ -35,6 +35,6 @@ return [
         ['title' => 'Build a mix-and-match box', 'length' => '', 'youtube' => ''],
         ['title' => 'Add frequently bought together', 'length' => '', 'youtube' => ''],
         ['title' => 'Set up the cart bar and upsells', 'length' => '', 'youtube' => ''],
-        ['title' => 'Build an offer with Brix AI', 'length' => '', 'youtube' => ''],
+        ['title' => 'Build an offer with BRIX AI', 'length' => '', 'youtube' => ''],
     ],
 ];
