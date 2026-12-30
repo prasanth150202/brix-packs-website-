@@ -34,6 +34,8 @@ img { display: block; max-width: 100% }
 .sprite { position: absolute }
 .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+/* The spam trap: not shown at all, so browsers' autofill skips it (bots that ignore the stylesheet still fill it in). */
+.trap { display: none !important }
 .skip { position: absolute; left: -999px; top: 10px; z-index: 99; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 999px; font-size: .9rem }
 .skip:focus { left: 10px }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
@@ -86,14 +88,6 @@ section { padding: 112px 0 }
 .facts { margin-top: 22px; font-size: .86rem; color: var(--soft) }
 .hero-side { width: 100% }
 
-/* offer buttons under the hero */
-.pills { border-bottom: 1px solid var(--line); background: #fff }
-.pills-in { display: flex; justify-content: center; gap: 10px; padding-top: 18px; padding-bottom: 18px; overflow-x: auto; scrollbar-width: none }
-.pills-in::-webkit-scrollbar { display: none }
-.pill { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border: 1px solid var(--line2); border-radius: 999px; font-weight: 500; font-size: .92rem; text-decoration: none; white-space: nowrap; transition: border-color .2s, background .2s, color .2s }
-.pill:hover { border-color: var(--ink) }
-.pill[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff }
-
 /* cards */
 .cards { display: grid; gap: 16px }
 .c2 { grid-template-columns: repeat(2, 1fr) }
@@ -145,10 +139,6 @@ a:hover > .more .i, .more:hover .i { transform: translateX(3px) }
 .example { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; max-width: 560px }
 .example .lbl { margin-bottom: 6px; font-family: var(--mono); font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft) }
 .example p + p { color: var(--ink) }
-.others .card { display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s, transform .25s }
-.others .card:hover { border-color: var(--ink); transform: translateY(-2px) }
-.others .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; letter-spacing: -.03em; line-height: 1.15 }
-.others .more { margin-top: auto; padding-top: 18px }
 
 /* ---------- animations ---------- */
 .demo { position: relative; display: grid; place-items: center; min-height: 460px; padding: 36px; border-radius: 24px; background-color: var(--wash2); background-image: radial-gradient(#dcdcdc 1px, transparent 1px); background-size: 18px 18px; overflow: hidden }

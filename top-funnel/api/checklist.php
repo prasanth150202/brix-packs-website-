@@ -52,8 +52,12 @@ if (!is_string($token) || !is_string($known) || $known === '' || !hash_equals($k
 }
 
 // Bots fill in the hidden field, or send within a moment of the page loading: thank them and keep nothing.
+// The field is named bot_check and not shown at all, so a browser's autofill never fills it in for a real visitor.
 $shownAt = (int) ($_SESSION['tf_shown_at'] ?? 0);
-if (trim((string) ($_POST['company'] ?? '')) !== '' || $shownAt === 0 || time() - $shownAt < 2) {
+$bot = trim((string) ($_POST['bot_check'] ?? '')) !== '' ? 'the hidden field was filled in'
+    : ($shownAt === 0 ? 'the page was not loaded first' : (time() - $shownAt < 2 ? 'it came within 2 seconds of the page loading' : ''));
+if ($bot !== '') {
+    error_log('[brix-top-funnel] checklist: not sent to the sheet, it looked like a bot: ' . $bot);
     reply(true, 'ok', 'Thanks.', 200, $json);
 }
 

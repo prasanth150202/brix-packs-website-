@@ -267,7 +267,7 @@ $faqLd = [
       <p class="guide-sub"><?= e($form['text']) ?></p>
       <label for="gEmail"><?= e($form['label']) ?></label>
       <input id="gEmail" name="email" type="email" autocomplete="email" maxlength="150" placeholder="<?= e($form['placeholder']) ?>" required aria-describedby="gErr">
-      <div class="sr" aria-hidden="true"><label for="gCompany">Leave this empty</label><input id="gCompany" name="company" tabindex="-1" autocomplete="off"></div>
+      <div class="trap" aria-hidden="true"><label for="gBot">Leave this empty</label><input id="gBot" name="bot_check" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="_token" value="<?= e($csrf) ?>">
       <p class="err" id="gErr" role="alert"><?= $result === 'error' ? e($form['error']) : ($result === 'invalid' ? 'Please enter a valid email, like you@yourstore.com.' : '') ?></p>
       <button class="btn solid full" type="submit" id="gSend"><?= e($form['button']) ?></button>

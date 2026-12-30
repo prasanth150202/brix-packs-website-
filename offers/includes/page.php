@@ -16,6 +16,11 @@ $hero = $c['hero'];
 $pl = $c['planner'];
 $form = $c['cta']['form'];
 $meta = $offer['meta'];
+$ai = $offer['ai'];
+// This page's own questions first, then the ones every page shares.
+$faq = array_merge($offer['faq']['items'], $c['faq']['items']);
+// The footer links to this page and to sections on it, never to the other feature pages.
+$footLinks = array_values(array_filter($c['footer']['links'], static fn($l) => $l[1][0] === '#' || $l[1] === $slug));
 
 $installBtn = static fn(string $label = 'Install Brix', string $style = 'solid'): string
     => '<a class="btn ' . $style . '" href="' . e($install) . '"' . ext($install) . '>' . e($label) . '</a>';
@@ -40,7 +45,7 @@ $faqLd = [
         '@type' => 'Question',
         'name' => $q[0],
         'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]],
-    ], $c['faq']['items']),
+    ], $faq),
 ];
 $json = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
 
@@ -105,13 +110,6 @@ $field = static function (string $name, string $id, string $type, string $auto, 
   <div class="hero-side rv"><?php $demoLabel = $hero['demo_label']; require OF_ROOT . '/includes/demos/tour.php'; ?></div>
 </div></section>
 
-<nav class="pills" aria-label="Brix offers"><div class="wrap pills-in">
-  <?php foreach ($c['offers'] as $k => $o): ?>
-  <a class="pill" href="<?= e($offerLink($k)) ?>"<?= $k === $slug ? ' aria-current="page"' : '' ?>><?= e($o['pill']) ?></a>
-  <?php endforeach; ?>
-  <a class="pill" href="#pricing"><?= e($c['pricing_pill']) ?></a>
-</div></nav>
-
 <section id="setup-plan"><div class="wrap">
   <div class="head rv"><p class="eyebrow"><?= e($pl['eyebrow']) ?></p><h2><?= rich($pl['title']) ?></h2><p class="sub"><?= e($pl['text']) ?></p></div>
   <div class="plan">
@@ -164,22 +162,13 @@ $field = static function (string $name, string $id, string $type, string $auto, 
   <div class="actions after"><?= $installBtn() ?><?= $planBtn() ?></div>
 </div></section>
 
-<section id="more"><div class="wrap">
-  <div class="head rv"><p class="eyebrow"><?= e($c['others']['eyebrow']) ?></p><h2><?= rich($c['others']['title']) ?></h2></div>
-  <div class="cards c3 others">
-    <?php foreach ($c['offers'] as $k => $o): if ($k === $slug) { continue; } ?>
-    <a class="card rv" href="<?= e(page_url($k)) ?>"><span class="tag"><?= e($o['pill']) ?></span><h3><?= e(plain($o['title'])) ?></h3><p><?= e($o['text']) ?></p><span class="more"><?= e($c['others']['link']) ?><?= icon('arrow') ?></span></a>
-    <?php endforeach; ?>
-  </div>
-</div></section>
-
 <section id="ai" class="dark ai"><div class="wrap ai-grid">
   <div class="rv">
     <h2><?= rich($c['ai']['title']) ?></h2>
-    <p class="sub"><?= e($c['ai']['text']) ?></p>
+    <p class="sub"><?= e($ai['text']) ?></p>
     <div class="actions"><?= $installBtn('Install Brix', 'inv') ?></div>
   </div>
-  <div class="rv"><?php $demoLabel = $c['ai']['demo_label']; require OF_ROOT . '/includes/demos/ai.php'; ?></div>
+  <div class="rv"><?php $demoLabel = $ai['demo_label']; require OF_ROOT . '/includes/demos/ai.php'; ?></div>
 </div></section>
 
 <section id="pricing"><div class="wrap">
@@ -194,9 +183,9 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 </div></section>
 
 <section id="faq" class="wash"><div class="wrap narrow">
-  <div class="head rv"><p class="eyebrow"><?= e($c['faq']['eyebrow']) ?></p><h2><?= rich($c['faq']['title']) ?></h2></div>
+  <div class="head rv"><p class="eyebrow"><?= e($c['faq']['eyebrow']) ?></p><h2><?= rich($offer['faq']['title']) ?></h2></div>
   <div class="faq rv">
-    <?php foreach ($c['faq']['items'] as $i => [$q, $a]): ?>
+    <?php foreach ($faq as $i => [$q, $a]): ?>
     <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($q) ?><?= icon('plus') ?></summary><p><?= e($a) ?></p></details>
     <?php endforeach; ?>
   </div>
@@ -205,7 +194,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <section id="talk" class="dark cta"><div class="wrap split">
   <div class="rv">
     <h2><?= rich($c['cta']['title']) ?></h2>
-    <p class="sub"><?= e($c['cta']['text']) ?></p>
+    <p class="sub"><?= e($offer['cta']) ?></p>
     <div class="actions"><?= $installBtn('Install Brix free', 'inv') ?></div>
   </div>
   <form class="xform rv" id="talkForm" method="post" action="<?= e(OF_WEB . 'api/expert.php') ?>" novalidate
@@ -218,7 +207,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
       <?= $field('phone', 'xPhone', 'tel', 'tel', 30, true) ?>
       <?= $field('email', 'xEmail', 'email', 'email', 150, true) ?>
       <?= $field('site', 'xSite', 'text', 'url', 200, false, ' inputmode="url" placeholder="' . e($form['site_hint']) . '"') ?>
-      <div class="sr" aria-hidden="true"><label for="xCompany">Leave this empty</label><input id="xCompany" name="company" tabindex="-1" autocomplete="off"></div>
+      <div class="trap" aria-hidden="true"><label for="xBot">Leave this empty</label><input id="xBot" name="bot_check" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="_token" value="<?= e($csrf) ?>">
       <input type="hidden" name="page" value="<?= e($slug) ?>">
       <input type="hidden" name="types" id="xTypes" value="<?= e(implode(',', $answers['types'])) ?>">
@@ -240,7 +229,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 
 <footer class="foot"><div class="wrap foot-in">
   <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
-  <nav aria-label="Brix offers and pricing"><?php foreach ($c['footer']['links'] as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
+  <nav aria-label="On this page"><?php foreach ($footLinks as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
 </div></footer>
 </body>
 </html>

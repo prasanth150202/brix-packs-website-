@@ -1,14 +1,15 @@
 # Feature pages: /bundle, /packs, /fbt and /upsell
 
 Four landing pages, one per Brix offer, built from the document "Features landing page packs, bundles, upsells + lead finder".
-Every page has the same top bar, hero, free setup plan, Brix AI band, pricing, FAQ and closing form. Only the offer section in the middle changes.
+Every page has the same top bar, hero and free setup plan. After those, a page shows only its own offer: there is no row of buttons to switch to the other pages, and no links to them below the offer or in the footer.
+Each page's offer section, Brix AI band, first FAQ questions and closing line are its own. Pricing, the last FAQ questions and the expert form are the same on every page.
 
 The website's `.htaccess` sends `/bundle`, `/packs`, `/fbt` and `/upsell` to `offers/index.php` here, with `?offer=bundle` and so on.
 `/offers/` on its own moves to `/bundle`. The server needs PHP 8.1 or later with the curl extension.
 
 | File | What it holds |
 |---|---|
-| `includes/content.php` | All the words. Each page's offer section is under `offers`. Also: the free setup plan's questions, its offers and the points each answer gives them. |
+| `includes/content.php` | All the words. Each page's own sections are under `offers`. Also: the free setup plan's questions, its offers and the points each answer gives them. |
 | `config.php` | The website's address (for canonical links), the Install Brix link and the Google Sheet web app address. |
 | `includes/page.php` | The layout. |
 | `includes/demos/` | The animations that replace the document's video and GIF placeholders: the hero tour and one per offer, plus the Brix AI one. |

@@ -3,8 +3,9 @@
  * The words on the feature pages (/bundle, /packs, /fbt and /upsell), from the
  * "Features landing page packs, bundles, upsells + lead finder" document.
  * In a heading, <em>…</em> sets words in the slanted serif.
- * Every page shows the same top bar, hero, free setup plan, Brix AI band, pricing, FAQ and closing form;
- * only the offer section (in 'offers') changes from page to page.
+ * Every page shows the same top bar, hero and free setup plan. After those, a page shows only its own offer:
+ * the offer section, the Brix AI band, the FAQ's first questions and the closing line come from its entry in 'offers'.
+ * Pricing, the FAQ's last questions and the expert form are the same on every page.
  */
 declare(strict_types=1);
 
@@ -23,9 +24,6 @@ return [
         'facts'   => 'Free to install · No results, no pay · No code needed',
         'demo_label' => 'Animation: a quick tour of Brix. A shopper picks the 2-pack, a three-product kit drops from $70 to $59.50, and a $12 cart add-on unlocks free shipping.',
     ],
-
-    // The row of buttons under the hero. Each page's own button comes from 'offers' below.
-    'pricing_pill' => 'Pricing',
 
     // "Free setup plan": the lead finder. Answers are scored with 'scores'; the three highest offers are shown.
     'planner' => [
@@ -95,10 +93,12 @@ return [
         ],
     ],
 
-    // One entry per page: its address (the key), button label, search listing and offer section.
+    // One entry per page: its address (the key), search listing, offer section, Brix AI band ('ai'),
+    // its own FAQ questions ('faq', shown before the shared ones) and the closing line ('cta').
+    // In 'ai', keep 'prompt' short (about 24 characters) so it fits the animation's box on a phone.
+    // 'draft' is the offer Brix AI shows: photo (a file in assets/img/, without .jpg), name, detail and price.
     'offers' => [
         'bundle' => [
-            'pill' => 'Bundles',
             'meta' => [
                 'title'       => 'Shopify bundle app: product bundles and bundle builder | Brix',
                 'description' => 'A bundle puts products together at one price, so shoppers buy more in one order. Product bundles and a bundle builder in Brix, free to install. No results, no pay.',
@@ -113,9 +113,23 @@ return [
                 ['Product bundle', 'A fixed set at one price, on the product page or a combo page.', ''],
                 ['Bundle builder', 'Shoppers pick any 4 items for $48 and fill the box themselves.', ''],
             ],
+            'ai' => [
+                'text'   => 'Type “Make a skincare bundle” and Brix AI builds the bundle as a draft for you to review. No code.',
+                'prompt' => 'Make a skincare bundle',
+                'draft'  => ['img' => 'serum', 'name' => 'The Glow Kit', 'detail' => 'Cleanser, toner, moisturiser · save 15%', 'price' => '$59.50'],
+                'demo_label' => 'Animation: a merchant types “Make a skincare bundle” and Brix AI builds a draft to review: the Glow Kit, cleanser, toner and moisturiser at 15% off, $59.50.',
+            ],
+            'faq' => [
+                'title' => 'Questions about <em>Shopify bundles</em>',
+                'items' => [
+                    ['What is a product bundle?', 'A group of different products that shoppers buy together at one price, on the product page or a combo page.'],
+                    ['Can shoppers choose what goes in the bundle?', 'Yes. With the bundle builder, shoppers pick any 4 items for $48 and fill the box themselves.'],
+                    ['How much discount should a bundle have?', 'Usually 5–20%. Keep the bundle price above your current average order so order value rises.'],
+                ],
+            ],
+            'cta' => 'Install Brix free and launch your first bundle today. No results, no pay.',
         ],
         'packs' => [
-            'pill' => 'Packs',
             'meta' => [
                 'title'       => 'Quantity packs and volume discounts for Shopify | Brix',
                 'description' => 'Sell 2 and 3 at a lower price per unit: buy 2 save 10%, buy 3 save 15%, or packs by weight. Quantity packs in Brix, free to install. No results, no pay.',
@@ -130,9 +144,23 @@ return [
                 ['Quantity breaks', 'Buy 2 save 10%, buy 3 save 15%, with a “most popular” tier highlighted.', ''],
                 ['Packs by weight or quantity', 'Sell 250 g, 500 g and 1 kg, or 6, 12 and 24 units.', ''],
             ],
+            'ai' => [
+                'text'   => 'Type “2-pack at 10% off” and Brix AI builds the pack as a draft for you to review. No code.',
+                'prompt' => '2-pack at 10% off',
+                'draft'  => ['img' => 'serum', 'name' => 'Glow Serum · 2-pack', 'detail' => '2 bottles · save 10%', 'price' => '$54'],
+                'demo_label' => 'Animation: a merchant types “2-pack at 10% off” and Brix AI builds a draft to review: Glow Serum, 2 bottles, save 10%, $54.',
+            ],
+            'faq' => [
+                'title' => 'Questions about <em>quantity packs</em>',
+                'items' => [
+                    ['What is a quantity break?', 'A lower price per unit when a shopper buys more of the same product: buy 2 save 10%, buy 3 save 15%.'],
+                    ['What is the difference between a pack and a bundle?', 'A pack sells more units of one product at a lower unit price. A bundle combines different products at one price.'],
+                    ['Can I sell packs by weight?', 'Yes. Sell 250 g, 500 g and 1 kg, or 6, 12 and 24 units of the same product.'],
+                ],
+            ],
+            'cta' => 'Install Brix free and launch your first pack today. No results, no pay.',
         ],
         'fbt' => [
-            'pill' => 'Frequently bought together',
             'meta' => [
                 'title'       => 'Frequently bought together for Shopify | Brix',
                 'description' => 'AI-picked add-ons on the product and cart pages, pre-ticked with one total price. Frequently bought together in Brix, free to install. No results, no pay.',
@@ -147,9 +175,23 @@ return [
                 ['AI-picked add-ons', 'AI-picked add-ons, pre-ticked with one total price.', ''],
                 ['Product and cart pages', 'Brix AI recommends products that complement each other on product and cart pages.', ''],
             ],
+            'ai' => [
+                'text'   => 'Type “Show socks with every tee” and Brix AI builds the pairing as a draft for you to review. No code.',
+                'prompt' => 'Socks with every tee',
+                'draft'  => ['img' => 'tee', 'name' => 'Tee + socks', 'detail' => 'Socks pre-ticked on the tee page', 'price' => '$34'],
+                'demo_label' => 'Animation: a merchant types “Socks with every tee” and Brix AI builds a draft to review: $9 socks pre-ticked on the $25 tee page, $34 together.',
+            ],
+            'faq' => [
+                'title' => 'Questions about <em>frequently bought together</em>',
+                'items' => [
+                    ['What is frequently bought together?', 'Products that go well together, shown next to the one a shopper is viewing, pre-ticked with one total price. One click adds them all.'],
+                    ['How does Brix pick the add-ons?', 'Brix AI finds products that go well together and recommends them as add-ons.'],
+                    ['Where do the add-ons show?', 'On the product page and in the cart.'],
+                ],
+            ],
+            'cta' => 'Install Brix free and launch frequently bought together today. No results, no pay.',
         ],
         'upsell' => [
-            'pill' => 'Upsells',
             'meta' => [
                 'title'       => 'Cart upsells and progress bar for Shopify | Brix',
                 'description' => 'Raise the order at the moment of purchase: frequently bought together, cart upsells and a free-shipping progress bar in Brix, free to install. No results, no pay.',
@@ -161,25 +203,31 @@ return [
             'demo'    => 'upsell',
             'demo_label' => 'Animation: a cart drawer shows the shopper is $12 away from free shipping. They add a $12 cap from the upsell slider and free shipping unlocks.',
             'cards' => [
-                ['Frequently bought together', 'AI-picked add-ons, pre-ticked with one total price.', 'fbt'],
+                ['Frequently bought together', 'AI-picked add-ons, pre-ticked with one total price.', ''],
                 ['Cart upsell', 'A slider says “Add $8 more to unlock 10% off”.', ''],
                 ['Progress bar', '“$12 away from free shipping”. Set the goal 20–30% above your AOV.', ''],
             ],
+            'ai' => [
+                'text'   => 'Type “Offer a cap in the cart” and Brix AI builds the upsell as a draft for you to review. No code.',
+                'prompt' => 'Offer a cap in the cart',
+                'draft'  => ['img' => 'cap', 'name' => 'Cap · cart upsell', 'detail' => 'Shown in the cart drawer', 'price' => '$12'],
+                'demo_label' => 'Animation: a merchant types “Offer a cap in the cart” and Brix AI builds a draft to review: a $12 cap shown as an upsell in the cart drawer.',
+            ],
+            'faq' => [
+                'title' => 'Questions about <em>cart upsells</em>',
+                'items' => [
+                    ['What is a cart upsell?', 'One more item or a reward offered while the shopper is already buying. In the cart, a slider says “Add $8 more to unlock 10% off”.'],
+                    ['Where should I set the free-shipping goal?', '20–30% above your average order value. The progress bar shows shoppers how close they are, such as “$12 away from free shipping”.'],
+                    ['Where do upsells show?', 'On the product page and in the cart, while the shopper is already buying.'],
+                ],
+            ],
+            'cta' => 'Install Brix free and launch your first upsell today. No results, no pay.',
         ],
     ],
 
-    // Under each offer: links to the other three pages.
-    'others' => [
-        'eyebrow' => 'More offers in Brix',
-        'title'   => 'Bundles, packs and upsells, <em>in one app</em>',
-        'link'    => 'See how it works',
-    ],
-
+    // The Brix AI band's heading. Its text and animation come from each page's 'ai' in 'offers'.
     'ai' => [
         'title' => 'Built with <em>Brix AI</em>',
-        'text'  => 'Type “2-pack at 10% off” and Brix AI builds the offer. Works for bundles, packs and upsells. No code.',
-        'prompt' => '2-pack at 10% off',
-        'demo_label' => 'Animation: a merchant types “2-pack at 10% off” and Brix AI builds a draft offer to review: Glow Serum, 2 bottles, save 10%, $54.',
     ],
 
     // Free for the first 20 Brix orders (confirmed by the BRIX team; the document said 200 in two places).
@@ -196,21 +244,19 @@ return [
         'fair_text'  => 'Shoppers who click the Brix button and buy from it are the only orders we take a commission on. Every other sale on your store stays 100% yours.',
     ],
 
+    // The FAQ's heading comes from each page's 'faq' in 'offers', and so do its first questions. These come after them on every page.
     'faq' => [
         'eyebrow' => 'FAQ',
-        'title'   => 'Questions about <em>Shopify bundle apps</em>',
         'items' => [
-            ['What is the best bundle app for Shopify?', 'The best one fits how your shoppers buy. Brix covers quantity packs, product bundles, a mix-and-match builder, frequently bought together, cart upsells and a progress bar in one app, and it is free to install.'],
             ['Is Brix free to use?', 'Brix is free to install. No results, no pay: if Brix brings you fewer than 20 orders you pay nothing, and commission applies only to Brix-button orders after your first 20.'],
-            ['What is the difference between a pack and a bundle?', 'A pack sells more units of one product at a lower unit price. A bundle combines different products at one price.'],
             ['Do I need to code to use Brix?', 'No. Brix adds offers to your theme without code, and Brix AI builds an offer from a plain-language prompt.'],
             ['What is the Brix button?', 'A button on your store that shoppers click to see your offer. Orders that come through it are the only ones we charge on.'],
         ],
     ],
 
+    // The closing band. Its line under the heading comes from each page's 'cta' in 'offers'.
     'cta' => [
         'title' => 'Ready to raise your <em>average order value?</em>',
-        'text'  => 'Install Brix free and launch your first pack, bundle or upsell today. No results, no pay.',
         'form' => [
             'title'       => 'Want help choosing? Talk to a Brix expert',
             'text'        => 'Tell us about your store. We reply with the offers that fit.',
@@ -237,7 +283,7 @@ return [
 
     'footer' => [
         'copy' => '© 2026 BRIX by DF Technologies',
-        // [label, page] — a page key from 'offers', or '#pricing'.
+        // [label, page] — a page key from 'offers', or '#pricing'. A page shows only its own link and the # links.
         'links' => [
             ['Shopify bundle app', 'bundle'],
             ['Quantity packs', 'packs'],

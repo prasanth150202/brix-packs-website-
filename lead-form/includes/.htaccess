@@ -1,0 +1,2 @@
+# The page's words and helpers are read by index.php and api/submit.php only, never served directly.
+Require all denied

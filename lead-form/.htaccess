@@ -1,0 +1,13 @@
+# Lead form (/lead-form). index.php shows the page; api/submit.php takes the form.
+DirectoryIndex index.php
+
+# Settings and notes are read by PHP only. (The website's own .htaccess also blocks config.php and .md files.)
+<FilesMatch "^(config\.php|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|png)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

@@ -3,10 +3,12 @@
  * (The form in the Book a Demo section and the pop-up every "Book a demo" link opens, on the home and features pages,
  * the demo form of the AOV calculator at /calculator, whose server sends each saved lead here too,
  * "Send me the checklist" on the bundles tutorial at /top-funnel, which sends an email only,
- * and "Talk to a Brix expert" on the feature pages /bundle, /packs, /fbt and /upsell.)
+ * "Talk to a Brix expert" on the feature pages /bundle, /packs, /fbt and /upsell,
+ * and "Know more about Brix" on the lead form at /lead-form.)
  * Every time a visitor sends it, one row is added to the first tab of the sheet below (SHEET_ID),
  * each answer under its column: Name, Phone, Email, Website URL, Submitted at, Source, Setup plan.
- * Source says which form it came from: "Website", "AOV calculator", "Top-funnel checklist" or "Feature page /packs" (and so on).
+ * Source says which form it came from: "Book a demo (home page)", "Book a demo (features page)", "AOV calculator",
+ * "Top-funnel checklist", "Lead form" or "Feature page /packs" (and so on). A row from a form that sends no Source says "Website".
  * Setup plan holds a feature-page visitor's free setup plan answers and top 3 offers, when they answered it.
  * The columns can be in any order; they are matched by their names in row 1. Missing ones are added at the end.
  *
@@ -22,7 +24,8 @@
  *
  * If you change this script later: paste it, save, run "setup" once, then
  * Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
- * The URL stays the same, so the website needs no change.
+ * The URL stays the same, so the website needs no change. (A "New deployment" instead would make a new URL.)
+ * To check which copy is live, open the URL in a browser: it shows the VERSION below.
  *
  * The sheet itself does not need to be shared with anyone: the script writes to it as you.
  * Keep its sharing "Restricted", because it holds visitors' names, phones and emails.
@@ -31,6 +34,9 @@
 // The sheet entries go to: the part of its link between /d/ and /edit.
 // https://docs.google.com/spreadsheets/d/1bMsN2s9iMwoo6FZ7vEN0P6NIAjwFRwtveu5ftH_z9Gg/edit
 const SHEET_ID = '1bMsN2s9iMwoo6FZ7vEN0P6NIAjwFRwtveu5ftH_z9Gg';
+
+// Shown when the web app's URL is opened in a browser, to check the live copy is this one. Change it with each update.
+const VERSION = '2026-12-30';
 
 // Column names in row 1 (matched without caring about capitals). Missing ones are added at the end, in this order.
 const COLUMNS = { name: 'Name', phone: 'Phone', email: 'Email', site: 'Website URL', at: 'Submitted at', source: 'Source', plan: 'Setup plan' };
@@ -85,7 +91,7 @@ function doPost(e) {
 
 // Opening the URL in a browser shows this, which is a quick way to check the deployment works.
 function doGet() {
-  return reply({ ok: true, info: 'BRIX forms (Book a demo on the website and the AOV calculator, the tutorial checklist and the feature pages). Requests sent here are saved in the sheet.' });
+  return reply({ ok: true, version: VERSION, info: 'BRIX forms (Book a demo on the website, the AOV calculator, the tutorial checklist, the feature pages and the lead form). Requests sent here are saved in the sheet.' });
 }
 
 // Run once from the editor (step 3): asks for access and adds any missing column names.

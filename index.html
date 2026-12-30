@@ -1481,6 +1481,7 @@ form[aria-busy="true"] .field input{opacity:.55;cursor:progress}
     // Book a demo (the section's form and the pop-up every "Book a demo" link opens):
     // the Google Sheet web app address (ends in /exec). Set up with google-sheet/demo-form.gs.
     demoSheetUrl: 'https://script.google.com/macros/s/AKfycbw5pb9vPN5vfYztDsnQGeFgQ-i6xnXI8cCF_JNShVBxXYCZ67dG22yqUS7v3Ga4vN0IPg/exec',
+    demoSource: 'Book a demo (home page)', // The sheet's Source column for requests from this page (at most 40 characters).
     demoEmail: 'support@bundles.thebrix.io', // Used only when demoSheetUrl is empty: the visitor's email app opens, addressed here.
     storageKey: 'brix-quest-v1'
   };
@@ -2148,7 +2149,7 @@ form[aria-busy="true"] .field input{opacity:.55;cursor:progress}
             // Only a network failure or the 20 second timeout ends up in catch.
             await fetch(CONFIG.demoSheetUrl, {
               method: 'POST', mode: 'no-cors', signal: stop.signal,
-              body: new URLSearchParams(Object.assign({ id }, data, { bot_check: q('[name="bot_check"]').value }))
+              body: new URLSearchParams(Object.assign({ id }, data, { source: CONFIG.demoSource, bot_check: q('[name="bot_check"]').value }))
             });
           } catch (err) { problem = 'We could not send your request. Check your connection and try again.'; }
           clearTimeout(timer);

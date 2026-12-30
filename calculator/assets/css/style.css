@@ -266,7 +266,8 @@ button { cursor: pointer; }
 .modal__done .modal__title { outline: none; }
 .form-alert { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--err-bg); color: var(--err); font-size: .86rem; animation: rise-sm .25s var(--ease); }
 .demo-form { display: grid; gap: 14px; margin-top: 18px; }
-.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* The spam trap: not shown at all, so browsers' autofill skips it (bots that ignore the stylesheet still fill it in). */
+.hp { display: none !important; }
 .btn--submit { margin-top: 4px; }
 .btn__spinner { display: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: spin .7s linear infinite; }
 .btn--submit.is-loading { pointer-events: none; opacity: .9; }
