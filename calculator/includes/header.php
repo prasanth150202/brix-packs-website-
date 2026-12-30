@@ -39,8 +39,8 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JS
   <meta property="og:description" content="<?= e($page['description']) ?>">
   <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
   <?php // Same URL as the @font-face src in style.css (no ?v=), so the preload is reused instead of downloaded twice. ?>
-  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
   <script type="application/ld+json" nonce="<?= e(csp_nonce()) ?>"><?= json_encode($faqLd, $jsonFlags) ?></script>
   <script type="application/json" id="brix-boot" nonce="<?= e(csp_nonce()) ?>"><?= json_encode($boot, $jsonFlags) ?></script>

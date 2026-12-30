@@ -9,9 +9,7 @@ the left and the calculator card on the right (three result tiles, the monthly o
 features list, the AOV formula and "how it works" next to the FAQ, a black call-to-action
 panel and a black footer. Black and white are the BRIX brand colours.
 
-**Type:** Inter Tight for headings and big numbers, Instrument Serif italic for the slanted
-words in headings, Inter for body text, labels, inputs and buttons, JetBrains Mono for small
-uppercase labels, and Caveat for the two handwritten notes in the hero. All five are
+**Type:** Poppins everywhere: headings bold, body text regular. It is
 self-hosted in `assets/fonts` (Latin subsets, SIL Open Font License), because the Content
 Security Policy only allows fonts from this site.
 
@@ -87,7 +85,7 @@ includes/sections/            hero (holds the calculator card), calculator, feat
 includes/partials/            demo-modal, unlock-bar, icons (SVG sprite)
 assets/css/style.css          All styles, mobile-first
 assets/js/calculator.js       Step 1, sliders, blurred results, modal, AJAX submit, reveal
-assets/fonts, assets/img      Inter, Inter Tight, Instrument Serif italic, JetBrains Mono, Caveat; BRIX logos
+assets/fonts, assets/img      Poppins (6 files); BRIX logos
 database/schema.sql           brix_aov_leads table
 database/setup.php            CLI: creates the database and table from .env
 tests/run.php                 CLI unit checks (no database needed)

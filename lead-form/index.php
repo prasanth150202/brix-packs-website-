@@ -55,8 +55,8 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <meta property="og:description" content="<?= e($c['meta']['description']) ?>">
 <meta name="theme-color" content="#f4f5f7">
 <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
-<link rel="preload" href="<?= e(LF_WEB) ?>assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="<?= e(LF_WEB) ?>assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= e(LF_WEB) ?>assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= e(LF_WEB) ?>assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 <script src="<?= e(asset('js/main.js')) ?>" defer></script>
 </head>

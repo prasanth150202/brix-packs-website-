@@ -13,10 +13,10 @@
 <link rel="icon" href="assets/brix-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0a0a0a;--muted:#525252;--soft:#737373;--faint:#a3a3a3;--line:#e9e9e9;--line2:#d4d4d4;--wash:#fafafa;--wash2:#f4f4f4;--red:#b42318;--top:76px;
-  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Inter Tight",Inter,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  --sans:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--display:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -103,7 +103,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .scene{position:relative;width:600px;height:600px;margin:0 auto;transform-origin:top left}
 .scene.compact{width:480px;height:560px}
 .scene::before{content:"";position:absolute;left:50%;top:46%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,#efefef 0%,rgba(244,244,244,.6) 40%,transparent 70%);pointer-events:none}
-.hand{position:absolute;font-family:Caveat,"Segoe Print",cursive;font-weight:600;font-size:1.9rem;line-height:.95;color:var(--ink);transform:rotate(-6deg);white-space:nowrap}
+.hand{position:absolute;font-family:var(--sans);font-weight:600;font-size:1.25rem;line-height:1.05;color:var(--ink);transform:rotate(-6deg);white-space:nowrap}
 .hand svg{position:absolute;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hand path{stroke-dasharray:1;stroke-dashoffset:1}
 .scene-wrap.in .hand path{animation:draw 1s cubic-bezier(.6,0,.3,1) forwards}
@@ -111,10 +111,10 @@ nav{display:flex;align-items:center;justify-content:space-between;height:70px;ga
 .hand .ar path{animation-delay:.9s!important}
 .hand .ar path+path{animation-delay:1.6s!important;animation-duration:.35s!important}
 .hand-1{left:22px;top:122px}
-.hand-1 .ul{left:-4px;top:62px;width:112px;height:12px}
+.hand-1 .ul{left:-4px;top:52px;width:96px;height:12px}
 .hand-1 .ar{left:98px;top:-50px;width:80px;height:60px}
-.hand-2{left:452px;top:236px;transform:rotate(-4deg);font-size:1.7rem}
-.hand-2 .ar{left:36px;top:56px;width:34px;height:52px}
+.hand-2{left:452px;top:274px;transform:rotate(-4deg);font-size:1rem}
+.hand-2 .ar{left:30px;top:38px;width:21px;height:32px}
 .phone{position:absolute;left:185px;top:24px;width:230px;height:500px;background:#0a0a0a;border-radius:40px;padding:9px;box-shadow:inset 0 0 0 1px #2c2c2c,0 60px 90px -40px rgba(0,0,0,.55),0 24px 40px -24px rgba(0,0,0,.35)}
 .compact .phone{left:125px;top:20px}
 .screen{position:relative;height:100%;background:#fff;border-radius:31px;overflow:hidden;display:flex;flex-direction:column}
@@ -843,6 +843,9 @@ form[aria-busy="true"] .field input{opacity:.55;cursor:progress}
   .foot{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}.marquee-track{animation:none}}
+/* Poppins everywhere: headings bold (and the slanted words in them), all other text keeps its own weight, body text regular.
+   Poppins is wider than the old heading font, so big headings get a little more letter spacing. */
+h1,h2,h3,h4,h5,h6{font-weight:700!important}:is(h1,h2,h3,h4,h5,h6) em{font-weight:inherit!important}h1,h2{letter-spacing:-.02em!important}
 </style>
 </head>
 <body>

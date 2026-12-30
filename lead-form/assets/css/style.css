@@ -1,14 +1,18 @@
 /* Lead form (/lead-form). One centred column: heading, one line, the form card.
-   Type: Inter Tight (heading), Inter (text), self-hosted in assets/fonts (Latin subsets, SIL Open Font License). */
+   Type: Poppins (heading bold, text regular), self-hosted in assets/fonts (Latin subset, SIL Open Font License). */
 
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/inter.woff2") format("woff2"); }
-@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 500 600; font-display: swap; src: url("../fonts/inter-tight.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/poppins-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/poppins-700-italic.woff2") format("woff2"); }
 
 :root {
   --ink: #0f1115; --text: #474c58; --soft: #7c828b; --line: #dcdfe4; --bg: #f4f5f7;
   --blue: #2549e8; --blue-dark: #1c39c4; --red: #b42318;
-  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Inter Tight", Inter, system-ui, sans-serif;
+  --sans: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 [hidden] { display: none !important }
@@ -62,3 +66,9 @@ h1 { max-width: 620px; margin: 0 auto; font-family: var(--display); font-weight:
   .spin { animation-duration: 2.4s }
   .f input, .btn { transition: none }
 }
+
+/* Poppins everywhere: headings bold (and the slanted words in them), all other text keeps its own weight, body text regular.
+   Poppins is wider than the old heading font, so big headings get a little more letter spacing. */
+h1, h2, h3, h4, h5, h6 { font-weight: 700 !important }
+:is(h1, h2, h3, h4, h5, h6) em { font-weight: inherit !important }
+h1, h2 { letter-spacing: -.02em !important }
