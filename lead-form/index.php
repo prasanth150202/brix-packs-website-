@@ -76,7 +76,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
       <input type="hidden" name="_token" value="<?= e($csrf) ?>">
       <p class="err form-err" id="lfErr" role="alert"><?= $result === 'error' ? e($f['error']) : '' ?></p>
       <button class="btn" type="submit" id="lfSend"><?= e($f['button']) ?></button>
-      <p class="consent"><?= e($f['consent']) ?></p>
+      <p class="consent"><?= e($f['consent']) ?> <a href="<?= e($f['privacy'][1]) ?>"><?= e($f['privacy'][0]) ?></a></p>
     </div>
     <div class="done" role="status"<?= $result === 'sent' ? '' : ' hidden' ?>>
       <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>

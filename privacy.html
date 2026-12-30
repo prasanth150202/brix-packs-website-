@@ -20,14 +20,12 @@ header nav{height:76px;display:flex;align-items:center;justify-content:space-bet
 .links{display:flex;gap:26px;align-items:center}.links a{text-decoration:none;color:var(--muted);font-size:.88rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-size:.86rem;font-weight:500;white-space:nowrap}.solid{background:var(--ink);color:#fff}
 .main{padding:80px 0 110px;background:linear-gradient(#fff,var(--wash))}
-.intro{max-width:760px;margin:0 auto 40px;text-align:center}
+.intro{max-width:760px;margin:0 auto 64px;text-align:center}
 .eyebrow{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:1.1}
 h1{font-size:clamp(2.5rem,5vw,4.1rem);margin:18px 0}
 .intro p{color:var(--muted);font-size:1.05rem;margin:0}
-.intro .meta{margin-top:14px;font-size:.86rem;color:var(--soft)}
 mark{background:#fff3b0;color:var(--ink);padding:1px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.draft{max-width:760px;margin:0 auto 56px;padding:14px 18px;border:1px solid #f1d675;background:#fffbea;border-radius:12px;font-size:.88rem;color:#5c4813;text-align:center}
 .doc{display:grid;grid-template-columns:230px minmax(0,720px);gap:64px;justify-content:center;align-items:start}
 .toc{position:sticky;top:110px;font-size:.84rem}
 .toc b{display:block;font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
@@ -47,7 +45,7 @@ mark{background:#fff3b0;color:var(--ink);padding:1px 4px;border-radius:4px;box-d
 .contact dt{color:var(--soft);font-size:.86rem;padding-top:2px}.contact dd{margin:0}
 .footer{text-align:center;padding:36px 20px;border-top:1px solid var(--line);color:var(--soft);font-size:.82rem}.footer a{margin:0 9px}.footer a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
 @media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr);gap:36px}.toc{position:static;border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}.toc ol{border:0;columns:2;column-gap:24px}.toc a{padding:4px 0;border:0}}
-@media(max-width:620px){.wrap{padding:0 18px}header nav{height:64px;gap:12px}.links{gap:12px}.nav-cta .btn{padding:9px 14px}.main{padding:56px 0 80px}.intro{text-align:left}.draft{text-align:left;margin-bottom:40px}.toc ol{columns:1}.contact{grid-template-columns:1fr;gap:2px}.contact dd{margin-bottom:10px}}
+@media(max-width:620px){.wrap{padding:0 18px}header nav{height:64px;gap:12px}.links{gap:12px}.nav-cta .btn{padding:9px 14px}.main{padding:56px 0 80px}.intro{text-align:left;margin-bottom:44px}.toc ol{columns:1}.contact{grid-template-columns:1fr;gap:2px}.contact dd{margin-bottom:10px}}
 @media(max-width:360px){.logo{font-size:0}}
 @media print{header,.toc,.footer,.skip{display:none}.main{padding:0;background:none}.doc{display:block}.prose section{break-inside:avoid-page}}
 </style>
@@ -65,10 +63,7 @@ mark{background:#fff3b0;color:var(--ink);padding:1px 4px;border-radius:4px;box-d
     <div class="eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
     <p>How we collect, use and protect information when you use BRIX: Bundles, Packs &amp; Upsells.</p>
-    <p class="meta">Effective: <mark>[Effective date]</mark></p>
   </div>
-
-  <p class="draft" role="note"><b>Draft for legal review.</b> Fill in every highlighted detail before publishing.</p>
 
   <div class="doc">
     <nav class="toc" aria-label="On this page">
@@ -209,7 +204,6 @@ mark{background:#fff3b0;color:var(--ink);padding:1px 4px;border-radius:4px;box-d
         <dl class="contact">
           <dt>Email</dt><dd><a href="mailto:support@brixupsell.thebrix.io">support@brixupsell.thebrix.io</a></dd>
           <dt>Address</dt><dd><address>DF Technologies, No. 3-4 Theppakulam Street 1, Flower Market, Coimbatore, Tamil Nadu 641001, India</address></dd>
-          <dt>Grievance Officer</dt><dd><mark>[Name]</mark>, <mark>[email]</mark></dd>
         </dl>
       </section>
     </article>

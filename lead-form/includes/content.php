@@ -26,6 +26,8 @@ return [
         'site_hint' => 'https://yourstore.com',
         'button'    => 'Know more about Brix',
         'consent'   => 'By submitting, you agree to be contacted by Brix by email and WhatsApp.',
+        // After the consent line: the website's own Privacy Policy page, one folder up (privacy.html).
+        'privacy'   => ['Privacy Policy', '../privacy'],
         'sending'   => 'Sending…',
         'error'     => 'We could not send this just now. Please try again in a minute.',
         'errors' => [

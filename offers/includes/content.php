@@ -269,6 +269,9 @@ return [
             'button'      => 'Talk to a Brix expert',
             'sending'     => 'Sending your details…',
             'plan_note'   => 'Your free setup plan answers are sent too.',
+            // Under the button; the link goes to the website's own Privacy Policy (privacy.html).
+            'privacy_note' => 'We only use these details to contact you about Brix.',
+            'privacy_link' => 'Privacy Policy',
             'done_title'  => 'Thank you',
             'done_text'   => 'A Brix expert will reply to %s with the offers that fit your store.',
             'error'       => 'We could not send this just now. Please try again in a minute.',

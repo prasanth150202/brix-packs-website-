@@ -271,6 +271,7 @@ $faqLd = [
       <input type="hidden" name="_token" value="<?= e($csrf) ?>">
       <p class="err" id="gErr" role="alert"><?= $result === 'error' ? e($form['error']) : ($result === 'invalid' ? 'Please enter a valid email, like you@yourstore.com.' : '') ?></p>
       <button class="btn solid full" type="submit" id="gSend"><?= e($form['button']) ?></button>
+      <p class="g-fine"><?= e($form['privacy_note']) ?> <a href="<?= e($form['privacy'][1]) ?>"><?= e($form['privacy'][0]) ?></a></p>
     </div>
     <div class="guide-done" role="status"<?= $result === 'sent' ? '' : ' hidden' ?>>
       <span class="done-ic"><?= icon('check') ?></span>

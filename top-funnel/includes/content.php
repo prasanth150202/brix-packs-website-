@@ -231,6 +231,9 @@ return [
             'label'       => 'Work email',
             'placeholder' => 'you@yourstore.com',
             'button'      => 'Send me the checklist',
+            // Under the button; the link goes to the website's own Privacy Policy, one folder up (privacy.html).
+            'privacy_note' => 'We only use your email to send the checklist and the weekly tip.',
+            'privacy'      => ['Privacy Policy', '../privacy'],
             'sending'     => 'Sending…',
             'done_title'  => 'Check your inbox',
             'done_text'   => 'Thanks. The BRIX team will email the checklist to %s.',

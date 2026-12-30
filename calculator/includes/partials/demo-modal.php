@@ -59,7 +59,7 @@ $req = '<span class="req" aria-hidden="true">*</span>';
         <span class="btn__spinner" aria-hidden="true"></span>
         <span data-submit-label>Book My Demo &amp; Reveal Results</span>
       </button>
-      <p class="form-fine">We only use your details to arrange your demo.<?php if ($privacy !== ''): ?> <a href="<?= e($privacy) ?>"<?= link_attrs($privacy) ?>>Privacy policy</a><?php endif; ?></p>
+      <p class="form-fine">We only use your details to arrange your demo.<?php if ($privacy !== ''): ?> <a href="<?= e($privacy) ?>"<?= link_attrs($privacy) ?>>Privacy Policy</a><?php endif; ?></p>
     </form>
   </div>
 

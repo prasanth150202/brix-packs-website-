@@ -36,6 +36,8 @@ h1 { max-width: 620px; margin: 0 auto; font-family: var(--display); font-weight:
 .btn:hover { background: var(--blue-dark) }
 .btn:disabled { cursor: progress; opacity: .85 }
 .consent { margin-top: 14px; color: var(--soft); font-size: .78rem; text-align: center; text-wrap: balance }
+.consent a { color: var(--text); text-underline-offset: 2px; white-space: nowrap }
+.consent a:hover { color: var(--ink) }
 .spin { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite }
 @keyframes spin { to { transform: rotate(360deg) } }
 

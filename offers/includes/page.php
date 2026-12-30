@@ -219,6 +219,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
       <p class="plan-note" id="xPlan"<?= $picks ? '' : ' hidden' ?>><?= icon('check') ?><?= e($form['plan_note']) ?></p>
       <p class="err" id="xErr" role="alert"><?= $result === 'error' ? e($form['error']) : '' ?></p>
       <button class="btn solid full" type="submit" id="xSend"><?= e($form['button']) ?></button>
+      <p class="x-fine"><?= e($form['privacy_note']) ?> <a href="<?= e(page_url('privacy')) ?>"><?= e($form['privacy_link']) ?></a></p>
     </div>
     <div class="x-done" role="status"<?= $result === 'sent' ? '' : ' hidden' ?>>
       <span class="done-ic"><?= icon('check') ?></span>
