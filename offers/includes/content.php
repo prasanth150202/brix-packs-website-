@@ -100,8 +100,8 @@ return [
     'offers' => [
         'bundle' => [
             'meta' => [
-                'title'       => 'Shopify bundle app: product bundles and bundle builder | Brix',
-                'description' => 'A bundle puts products together at one price, so shoppers buy more in one order. Product bundles and a bundle builder in Brix, free to install. No results, no pay.',
+                'title'       => 'Shopify Bundle Builder: Build Your Own Bundle | Brix',
+                'description' => 'Let shoppers build their own bundle on Shopify. Mix and match products from different collections with the Brix bundle builder. Free to install.',
             ],
             'eyebrow' => 'Offer · Bundles',
             'title'   => 'Bundles: sell a set, <em>not a single product</em>',
@@ -131,8 +131,8 @@ return [
         ],
         'packs' => [
             'meta' => [
-                'title'       => 'Quantity packs and volume discounts for Shopify | Brix',
-                'description' => 'Sell 2 and 3 at a lower price per unit: buy 2 save 10%, buy 3 save 15%, or packs by weight. Quantity packs in Brix, free to install. No results, no pay.',
+                'title'       => 'Shopify Quantity Breaks & Volume Discount App | Brix',
+                'description' => 'Add quantity breaks to Shopify: buy 2 save 10%, buy 3 save 15%, or sell packs by weight. Set up volume discounts with Brix. Free to install.',
             ],
             'eyebrow' => 'Offer · Packs',
             'title'   => 'Packs: sell 2 and 3 at a <em>lower price per unit</em>',
@@ -162,8 +162,8 @@ return [
         ],
         'fbt' => [
             'meta' => [
-                'title'       => 'Frequently bought together for Shopify | Brix',
-                'description' => 'AI-picked add-ons on the product and cart pages, pre-ticked with one total price. Frequently bought together in Brix, free to install. No results, no pay.',
+                'title'       => 'Shopify Frequently Bought Together App | Brix',
+                'description' => 'Show Frequently Bought Together add-ons on Shopify product and cart pages, AI-picked and pre-ticked with one total price. Free to install with Brix.',
             ],
             'eyebrow' => 'Offer · Frequently bought together',
             'title'   => 'Frequently bought together: <em>better together, bought together</em>',
@@ -193,8 +193,8 @@ return [
         ],
         'upsell' => [
             'meta' => [
-                'title'       => 'Cart upsells and progress bar for Shopify | Brix',
-                'description' => 'Raise the order at the moment of purchase: frequently bought together, cart upsells and a free-shipping progress bar in Brix, free to install. No results, no pay.',
+                'title'       => 'Shopify Cart Upsell App with Free Shipping Bar | Brix',
+                'description' => 'Add Shopify cart upsells and a free shipping progress bar, and raise each order before checkout. Free to install with Brix.',
             ],
             'eyebrow' => 'Offer · Upsells',
             'title'   => 'Upsells: raise the order at <em>the moment of purchase</em>',

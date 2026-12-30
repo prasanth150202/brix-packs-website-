@@ -26,7 +26,7 @@ return [
     'company' => 'BRIX by DF Technologies',
 
     'meta' => [
-        'title'          => 'Increase Shopify Average Order Value: 2027 Playbook | BRIX',
+        'title'          => 'How to Increase Average Order Value on Shopify | BRIX',
         'description'    => 'Raise average order value on Shopify with bundles, quantity packs, Frequently Bought Together and cart upsells. Includes a free AOV calculator.',
         'og_title'       => 'How to increase average order value on Shopify, without buying more traffic',
         'og_description' => 'Two stores, the same 1,000 visitors. One earns far more per order. The 6 AOV levers, before and after, plus a free AOV calculator.',
