@@ -1,0 +1,21 @@
+# Apache (XAMPP, shared hosting). Only index.php, api/*.php and assets/ are public.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Private folders and files: config, includes, database, tests, dotfiles, docs.
+  RewriteRule ^(config|includes|database|tests)(/|$) - [F,L]
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(README\.md|router\.php)$ - [F,L]
+</IfModule>
+
+<FilesMatch "^\.|\.(sql|md|ini|log|env)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|png|webp|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

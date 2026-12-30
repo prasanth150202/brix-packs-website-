@@ -210,10 +210,19 @@ const site = process.env.SITE_URL?.replace(/\/+$/, '');
 const status = (u) => fetch(u, { signal: AbortSignal.timeout(15000), redirect: 'follow' }).then((r) => r.status, () => 0);
 if (site) {
   check('Online: the lead address runs PHP', await status(`${site}/api/lead.php`) === 405);
-  for (const f of ['api/config.php', 'api/database.sql', 'tests/check-site.mjs', '.git/config', 'education/config.php', 'education/app/content.php']) check(`Online: ${f} cannot be opened`, [403, 404].includes(await status(`${site}/${f}`)));
+  for (const f of ['api/config.php', 'api/database.sql', 'tests/check-site.mjs', '.git/config', 'education/config.php', 'education/app/content.php', 'calculator/.env', 'calculator/config/app.php', 'calculator/includes/leads.php', 'calculator/database/schema.sql', 'top-funnel/config.php', 'top-funnel/includes/content.php', 'offers/config.php', 'offers/includes/content.php']) check(`Online: ${f} cannot be opened`, [403, 404].includes(await status(`${site}/${f}`)));
   for (const p of ['features', 'pricing', 'privacy', 'terms']) check(`Online: /${p} opens without .html`, await status(`${site}/${p}`) === 200);
   // The AOV guide (PHP, in education/): /education moves to /education/ so its own assets/ folder loads.
   check('Online: /education opens the AOV guide', await status(`${site}/education`) === 200);
+  // The AOV calculator (PHP + MySQL, in calculator/), the same way. Its lead address answers 405 to a GET when PHP runs it.
+  check('Online: /calculator opens the AOV calculator', await status(`${site}/calculator`) === 200);
+  check('Online: the calculator lead address runs PHP', await status(`${site}/calculator/api/submit-demo.php`) === 405);
+  // The Shopify bundles tutorial (PHP, in top-funnel/). Its checklist address answers 405 to a GET when PHP runs it.
+  check('Online: /top-funnel opens the bundles tutorial', await status(`${site}/top-funnel`) === 200);
+  check('Online: the tutorial checklist address runs PHP', await status(`${site}/top-funnel/api/checklist.php`) === 405);
+  // The feature pages (PHP, in offers/; the website's .htaccess sends each address there). The expert form's address answers 405 to a GET.
+  for (const p of ['bundle', 'packs', 'fbt', 'upsell']) check(`Online: /${p} opens its feature page`, await status(`${site}/${p}`) === 200);
+  check('Online: the feature pages\' expert form runs PHP', await status(`${site}/offers/api/expert.php`) === 405);
   for (const [from, to] of [['features.html', '/features'], ['index.html', '/']]) {
     const r = await fetch(`${site}/${from}`, { signal: AbortSignal.timeout(15000), redirect: 'manual' }).catch(() => null);
     check(`Online: /${from} moves to ${to}`, r?.status === 301 && new URL(r.headers.get('location'), site).pathname === to, r ? `${r.status} ${r.headers.get('location')}` : 'no answer');

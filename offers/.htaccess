@@ -1,0 +1,14 @@
+# Feature pages. The website's .htaccess shows /bundle, /packs, /fbt and /upsell from index.php here;
+# api/expert.php takes the "Talk to a Brix expert" form.
+DirectoryIndex index.php
+
+# Settings and notes are read by PHP only. (The website's own .htaccess also blocks config.php and .md files.)
+<FilesMatch "^(config\.php|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|png|jpg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

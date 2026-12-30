@@ -4,3 +4,5 @@ api/config.php
 LAUNCH-CHECKLIST.md
 .claude/
 .DS_Store
+# The calculator's settings (database password, secret key). Each server has its own.
+calculator/.env

@@ -1,0 +1,246 @@
+<?php
+/**
+ * A feature page. Expects $c (includes/content.php), $slug and $offer (this page's entry in $c['offers']),
+ * $csrf, $answers and $picks (the free setup plan) and $result (the expert form) from index.php.
+ */
+declare(strict_types=1);
+
+if (!defined('BRIX_OF')) {
+    http_response_code(404);
+    exit;
+}
+
+$install = (string) of_config('install_url');
+$canonical = rtrim((string) of_config('site_url'), '/') . '/' . $slug;
+$hero = $c['hero'];
+$pl = $c['planner'];
+$form = $c['cta']['form'];
+$meta = $offer['meta'];
+
+$installBtn = static fn(string $label = 'Install Brix', string $style = 'solid'): string
+    => '<a class="btn ' . $style . '" href="' . e($install) . '"' . ext($install) . '>' . e($label) . '</a>';
+$planBtn = static fn(string $style = 'line'): string
+    => '<a class="btn ' . $style . '" href="#setup-plan">Get my free setup plan</a>';
+// A feature page's address; this page's own offer section when it is the page being shown.
+$offerLink = static fn(string $page): string => $page === $slug ? '#offer' : page_url($page);
+
+// What the page's script needs for the free setup plan.
+$planData = [
+    'catalog' => $pl['catalog'],
+    'scores'  => $pl['scores'],
+    'pages'   => array_map(static fn($k) => $offerLink($k), array_combine(array_keys($c['offers']), array_keys($c['offers']))),
+    'here'    => $pl['here'],
+    'see'     => $pl['see'],
+    'current' => $slug,
+];
+$faqLd = [
+    '@context'   => 'https://schema.org',
+    '@type'      => 'FAQPage',
+    'mainEntity' => array_map(static fn($q) => [
+        '@type' => 'Question',
+        'name' => $q[0],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]],
+    ], $c['faq']['items']),
+];
+$json = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+
+// One form field: label, input and its error line. A field the server refused shows its message.
+$field = static function (string $name, string $id, string $type, string $auto, int $max, bool $required, string $extra = '') use ($form, $result): string {
+    $label = e($form[$name]) . ($required ? '' : ' <span class="opt">(' . e($form['optional']) . ')</span>');
+    $bad = $result === $name;
+    return '<div class="f"><label for="' . $id . '">' . $label . '</label>'
+        . '<input id="' . $id . '" name="' . $name . '" type="' . $type . '" autocomplete="' . $auto . '" maxlength="' . $max . '"'
+        . ($required ? ' required' : '') . $extra . ' aria-describedby="' . $id . 'Err"' . ($bad ? ' aria-invalid="true"' : '') . '>'
+        . '<p class="err" id="' . $id . 'Err">' . ($bad ? e($form['errors'][$name]) : '') . '</p></div>';
+};
+?><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($meta['title']) ?></title>
+<meta name="description" content="<?= e($meta['description']) ?>">
+<link rel="canonical" href="<?= e($canonical) ?>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:title" content="<?= e($meta['title']) ?>">
+<meta property="og:description" content="<?= e($meta['description']) ?>">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
+<link rel="preload" href="<?= e(OF_WEB) ?>assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= e(OF_WEB) ?>assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
+<script type="application/ld+json"><?= json_encode($faqLd, $json) ?></script>
+<script src="<?= e(asset('js/main.js')) ?>" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="<?= e(SITE_WEB) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix home" width="90" height="26"></a>
+  <p class="top-msg"><?= e($c['topbar']) ?></p>
+  <div class="top-cta">
+    <a class="btn ghost sm" href="#setup-plan"><span>Get my free<span class="xl"> setup</span> plan</span></a>
+    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install Brix</a>
+  </div>
+</div></header>
+
+<main id="main">
+
+<section class="hero" id="top"><div class="wrap hero-grid">
+  <div class="hero-copy rv">
+    <p class="eyebrow"><?= e($hero['eyebrow']) ?></p>
+    <h1><?= rich($hero['title']) ?></h1>
+    <p class="lead"><?= e($hero['lead']) ?></p>
+    <div class="actions"><?= $installBtn() ?><?= $planBtn() ?></div>
+    <p class="facts"><?= e($hero['facts']) ?></p>
+  </div>
+  <div class="hero-side rv"><?php $demoLabel = $hero['demo_label']; require OF_ROOT . '/includes/demos/tour.php'; ?></div>
+</div></section>
+
+<nav class="pills" aria-label="Brix offers"><div class="wrap pills-in">
+  <?php foreach ($c['offers'] as $k => $o): ?>
+  <a class="pill" href="<?= e($offerLink($k)) ?>"<?= $k === $slug ? ' aria-current="page"' : '' ?>><?= e($o['pill']) ?></a>
+  <?php endforeach; ?>
+  <a class="pill" href="#pricing"><?= e($c['pricing_pill']) ?></a>
+</div></nav>
+
+<section id="setup-plan"><div class="wrap">
+  <div class="head rv"><p class="eyebrow"><?= e($pl['eyebrow']) ?></p><h2><?= rich($pl['title']) ?></h2><p class="sub"><?= e($pl['text']) ?></p></div>
+  <div class="plan">
+    <form class="qs rv" id="planForm" method="get" action="<?= e(page_url($slug)) ?>#setup-plan">
+      <?php foreach ($pl['questions'] as $key => $q): ?>
+      <fieldset class="q">
+        <legend><?= e($q['label']) ?></legend>
+        <div class="chips">
+          <?php foreach ($q['options'] as $val => $label):
+              $on = $q['multi'] ? in_array($val, $answers['types'], true) : $answers[$key] === $val; ?>
+          <label class="chip"><input type="<?= $q['multi'] ? 'checkbox' : 'radio' ?>" name="<?= e($key . ($q['multi'] ? '[]' : '')) ?>" value="<?= e($val) ?>"<?= $on ? ' checked' : '' ?>><?= icon('check') ?><?= e($label) ?></label>
+          <?php endforeach; ?>
+        </div>
+      </fieldset>
+      <?php endforeach; ?>
+      <button class="btn solid nojs" type="submit"><?= e($pl['show']) ?></button>
+    </form>
+
+    <div class="res rv" id="planResult">
+      <h3><?= e($pl['result_title']) ?></h3>
+      <div aria-live="polite">
+        <p class="res-empty"<?= $picks ? ' hidden' : '' ?>><?= e($pl['result_empty']) ?></p>
+        <ol class="picks"<?= $picks ? '' : ' hidden' ?>>
+          <?php foreach ($picks as $n => $k): [$name, $text, $page] = $pl['catalog'][$k]; ?>
+          <li class="pick"><span class="n"><?= $n + 1 ?></span><div><b><?= e($name) ?></b><p><?= e($text) ?></p><a href="<?= e($offerLink($page)) ?>"><?= e($page === $slug ? $pl['here'] : $pl['see']) ?><?= icon('arrow') ?></a></div></li>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+      <a class="btn solid full" href="#talk" id="planTalk"<?= $picks ? '' : ' hidden' ?>><?= e($pl['result_button']) ?></a>
+    </div>
+  </div>
+</div></section>
+<script type="application/json" id="planData"><?= json_encode($planData, $json) ?></script>
+
+<section id="offer" class="wash offer"><div class="wrap">
+  <div class="split">
+    <div class="rv">
+      <p class="eyebrow"><?= e($offer['eyebrow']) ?></p>
+      <h2><?= rich($offer['title']) ?></h2>
+      <p class="sub"><?= e($offer['text']) ?></p>
+      <div class="example"><p class="lbl">Example</p><p><?= e($offer['example']) ?></p></div>
+    </div>
+    <div class="rv"><?php $demoLabel = $offer['demo_label']; require OF_ROOT . '/includes/demos/' . $offer['demo'] . '.php'; ?></div>
+  </div>
+  <div class="cards c<?= count($offer['cards']) ?> after">
+    <?php foreach ($offer['cards'] as [$title, $text, $link]): ?>
+    <article class="card rv"><h3><?= e($title) ?></h3><p><?= e($text) ?></p><?php if ($link !== ''): ?><a class="more" href="<?= e($offerLink($link)) ?>"><?= e($pl['see']) ?><?= icon('arrow') ?></a><?php endif; ?></article>
+    <?php endforeach; ?>
+  </div>
+  <div class="actions after"><?= $installBtn() ?><?= $planBtn() ?></div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="head rv"><p class="eyebrow"><?= e($c['others']['eyebrow']) ?></p><h2><?= rich($c['others']['title']) ?></h2></div>
+  <div class="cards c3 others">
+    <?php foreach ($c['offers'] as $k => $o): if ($k === $slug) { continue; } ?>
+    <a class="card rv" href="<?= e(page_url($k)) ?>"><span class="tag"><?= e($o['pill']) ?></span><h3><?= e(plain($o['title'])) ?></h3><p><?= e($o['text']) ?></p><span class="more"><?= e($c['others']['link']) ?><?= icon('arrow') ?></span></a>
+    <?php endforeach; ?>
+  </div>
+</div></section>
+
+<section id="ai" class="dark ai"><div class="wrap ai-grid">
+  <div class="rv">
+    <h2><?= rich($c['ai']['title']) ?></h2>
+    <p class="sub"><?= e($c['ai']['text']) ?></p>
+    <div class="actions"><?= $installBtn('Install Brix', 'inv') ?></div>
+  </div>
+  <div class="rv"><?php $demoLabel = $c['ai']['demo_label']; require OF_ROOT . '/includes/demos/ai.php'; ?></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="head rv"><p class="eyebrow"><?= e($c['pricing']['eyebrow']) ?></p><h2 class="xl"><?= rich($c['pricing']['title']) ?></h2><p class="sub"><?= e($c['pricing']['text']) ?></p></div>
+  <div class="cards c3">
+    <?php foreach ($c['pricing']['steps'] as $i => [$tag, $title, $text]): ?>
+    <article class="card pstep<?= $i === 0 ? ' on' : '' ?> rv"><p class="tag"><?= e($tag) ?></p><h3><?= e($title) ?></h3><p><?= e($text) ?></p></article>
+    <?php endforeach; ?>
+  </div>
+  <div class="fair rv"><h3><?= e($c['pricing']['fair_title']) ?></h3><p><?= e($c['pricing']['fair_text']) ?></p></div>
+  <div class="actions after"><?= $installBtn('Install Brix free') ?><?= $planBtn() ?></div>
+</div></section>
+
+<section id="faq" class="wash"><div class="wrap narrow">
+  <div class="head rv"><p class="eyebrow"><?= e($c['faq']['eyebrow']) ?></p><h2><?= rich($c['faq']['title']) ?></h2></div>
+  <div class="faq rv">
+    <?php foreach ($c['faq']['items'] as $i => [$q, $a]): ?>
+    <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($q) ?><?= icon('plus') ?></summary><p><?= e($a) ?></p></details>
+    <?php endforeach; ?>
+  </div>
+</div></section>
+
+<section id="talk" class="dark cta"><div class="wrap split">
+  <div class="rv">
+    <h2><?= rich($c['cta']['title']) ?></h2>
+    <p class="sub"><?= e($c['cta']['text']) ?></p>
+    <div class="actions"><?= $installBtn('Install Brix free', 'inv') ?></div>
+  </div>
+  <form class="xform rv" id="talkForm" method="post" action="<?= e(OF_WEB . 'api/expert.php') ?>" novalidate
+        data-sending="<?= e($form['sending']) ?>" data-error="<?= e($form['error']) ?>" data-done="<?= e($form['done_text']) ?>"
+        data-errors="<?= e(json_encode($form['errors'], $json)) ?>">
+    <div class="x-fields"<?= $result === 'sent' ? ' hidden' : '' ?>>
+      <h3><?= e($form['title']) ?></h3>
+      <p class="x-sub"><?= e($form['text']) ?></p>
+      <?= $field('name', 'xName', 'text', 'name', 100, true) ?>
+      <?= $field('phone', 'xPhone', 'tel', 'tel', 30, true) ?>
+      <?= $field('email', 'xEmail', 'email', 'email', 150, true) ?>
+      <?= $field('site', 'xSite', 'text', 'url', 200, false, ' inputmode="url" placeholder="' . e($form['site_hint']) . '"') ?>
+      <div class="sr" aria-hidden="true"><label for="xCompany">Leave this empty</label><input id="xCompany" name="company" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_token" value="<?= e($csrf) ?>">
+      <input type="hidden" name="page" value="<?= e($slug) ?>">
+      <input type="hidden" name="types" id="xTypes" value="<?= e(implode(',', $answers['types'])) ?>">
+      <input type="hidden" name="buy" id="xBuy" value="<?= e($answers['buy']) ?>">
+      <input type="hidden" name="goal" id="xGoal" value="<?= e($answers['goal']) ?>">
+      <p class="plan-note" id="xPlan"<?= $picks ? '' : ' hidden' ?>><?= icon('check') ?><?= e($form['plan_note']) ?></p>
+      <p class="err" id="xErr" role="alert"><?= $result === 'error' ? e($form['error']) : '' ?></p>
+      <button class="btn solid full" type="submit" id="xSend"><?= e($form['button']) ?></button>
+    </div>
+    <div class="x-done" role="status"<?= $result === 'sent' ? '' : ' hidden' ?>>
+      <span class="done-ic"><?= icon('check') ?></span>
+      <h3><?= e($form['done_title']) ?></h3>
+      <p id="xDone"><?= e(sprintf($form['done_text'], 'you')) ?></p>
+    </div>
+  </form>
+</div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
+  <nav aria-label="Brix offers and pricing"><?php foreach ($c['footer']['links'] as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
+</div></footer>
+</body>
+</html>

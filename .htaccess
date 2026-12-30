@@ -12,6 +12,10 @@
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
+  # Feature pages (PHP, in offers/): /bundle, /packs, /fbt and /upsell. A trailing slash moves to the address without one.
+  RewriteRule ^(bundle|packs|fbt|upsell)/$ /$1 [R=301,L]
+  RewriteRule ^(bundle|packs|fbt|upsell)$ offers/index.php?offer=$1 [L,QSA]
+
   # A clean address such as /features shows features.html.
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f

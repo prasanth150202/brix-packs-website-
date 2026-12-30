@@ -1,0 +1,13 @@
+# Shopify bundles tutorial (/top-funnel). index.php shows the page; api/checklist.php takes the email form.
+DirectoryIndex index.php
+
+# Settings and notes are read by PHP only. (The website's own .htaccess also blocks config.php and .md files.)
+<FilesMatch "^(config\.php|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|png|jpg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

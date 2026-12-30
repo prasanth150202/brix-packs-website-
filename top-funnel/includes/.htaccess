@@ -1,0 +1,2 @@
+# The page's text and templates are read by index.php only, never served directly.
+Require all denied

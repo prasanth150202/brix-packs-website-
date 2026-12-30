@@ -1,8 +1,13 @@
 /**
- * "Book a demo" form on the BRIX website -> Google Sheet.
- * (The form in the Book a Demo section, and the pop-up every "Book a demo" link opens, on the home and features pages.)
+ * "Book a demo" forms on the BRIX website -> Google Sheet.
+ * (The form in the Book a Demo section and the pop-up every "Book a demo" link opens, on the home and features pages,
+ * the demo form of the AOV calculator at /calculator, whose server sends each saved lead here too,
+ * "Send me the checklist" on the bundles tutorial at /top-funnel, which sends an email only,
+ * and "Talk to a Brix expert" on the feature pages /bundle, /packs, /fbt and /upsell.)
  * Every time a visitor sends it, one row is added to the first tab of the sheet below (SHEET_ID),
- * each answer under its column: Name, Phone, Email, Website URL, Submitted at.
+ * each answer under its column: Name, Phone, Email, Website URL, Submitted at, Source, Setup plan.
+ * Source says which form it came from: "Website", "AOV calculator", "Top-funnel checklist" or "Feature page /packs" (and so on).
+ * Setup plan holds a feature-page visitor's free setup plan answers and top 3 offers, when they answered it.
  * The columns can be in any order; they are matched by their names in row 1. Missing ones are added at the end.
  *
  * Set it up once (about 5 minutes):
@@ -28,7 +33,7 @@
 const SHEET_ID = '1bMsN2s9iMwoo6FZ7vEN0P6NIAjwFRwtveu5ftH_z9Gg';
 
 // Column names in row 1 (matched without caring about capitals). Missing ones are added at the end, in this order.
-const COLUMNS = { name: 'Name', phone: 'Phone', email: 'Email', site: 'Website URL', at: 'Submitted at' };
+const COLUMNS = { name: 'Name', phone: 'Phone', email: 'Email', site: 'Website URL', at: 'Submitted at', source: 'Source', plan: 'Setup plan' };
 
 // The same checks as the form on the website, so nothing odd gets in by sending to this address directly.
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -42,11 +47,17 @@ function doPost(e) {
 
   const clean = (v, max) => String(v || '').trim().slice(0, max);
   const name = clean(p.name, 100), phone = clean(p.phone, 30), email = clean(p.email, 150), site = clean(p.site, 200);
-  if (!name) return reply({ ok: false, error: 'Please add your name.' });
-  if (!phoneOk(phone)) return reply({ ok: false, error: 'Please add a valid phone number.' });
+  // The tutorial's checklist form asks for an email only; every other form needs a name and a phone.
+  const checklist = p.kind === 'checklist';
+  if (!checklist && !name) return reply({ ok: false, error: 'Please add your name.' });
+  if (!checklist && !phoneOk(phone)) return reply({ ok: false, error: 'Please add a valid phone number.' });
+  if (checklist && phone && !phoneOk(phone)) return reply({ ok: false, error: 'Please add a valid phone number.' });
   if (!EMAIL_OK.test(email)) return reply({ ok: false, error: 'Please add a valid email.' });
   if (site && !SITE_OK.test(site)) return reply({ ok: false, error: 'Please add a valid website, like yourstore.com.' });
   const id = clean(p.id, 64);
+  // The calculator and the feature pages say where they are; the website's own forms send nothing.
+  const source = clean(p.source, 40) || (checklist ? 'Top-funnel checklist' : 'Website');
+  const plan = clean(p.plan, 400);
 
   // One row at a time, so two visitors sending together never overwrite each other.
   const lock = LockService.getScriptLock();
@@ -59,7 +70,7 @@ function doPost(e) {
     // A leading ' keeps each answer as plain text: phone numbers keep their + and leading 0,
     // and nothing a visitor types can run as a formula.
     const text = (v) => (v ? "'" + v : '');
-    const answers = { name: text(name), phone: text(phone), email: text(email), site: text(site), at: new Date() };
+    const answers = { name: text(name), phone: text(phone), email: text(email), site: text(site), at: new Date(), source: text(source), plan: text(plan) };
     const { sheet, heads } = getSheet();
     sheet.appendRow(heads.map((h) => {
       const key = Object.keys(COLUMNS).find((k) => COLUMNS[k].toLowerCase() === h.toLowerCase());
@@ -74,7 +85,7 @@ function doPost(e) {
 
 // Opening the URL in a browser shows this, which is a quick way to check the deployment works.
 function doGet() {
-  return reply({ ok: true, info: 'BRIX Book a demo form. The website sends requests here; they are saved in the sheet.' });
+  return reply({ ok: true, info: 'BRIX forms (Book a demo on the website and the AOV calculator, the tutorial checklist and the feature pages). Requests sent here are saved in the sheet.' });
 }
 
 // Run once from the editor (step 3): asks for access and adds any missing column names.
