@@ -171,8 +171,8 @@ return [
     ],
 
     'brix_points' => [
-        'Free plan: $0 to install, $0.03 per order only after BRIX drives a sale',
-        'Paid plans from $9/month with a 7-day free trial',
+        'Free plan: first 20 orders a month free, then 0.8% commission on BRIX sales, capped at $49 a month',
+        'Starter plan: $29 a month with a 7-day free trial',
         'Offers on product page, combo page and cart',
     ],
 
