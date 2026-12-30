@@ -54,6 +54,9 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:title" content="<?= e($c['meta']['title']) ?>">
 <meta property="og:description" content="<?= e($c['meta']['description']) ?>">
+<meta property="og:image" content="https://bundles.thebrix.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Know more about BRIX","url":"https://bundles.thebrix.io/lead-form/","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BRIX","item":"https://bundles.thebrix.io/"},{"@type":"ListItem","position":2,"name":"Know more about BRIX","item":"https://bundles.thebrix.io/lead-form/"}]}]}</script>
 <meta name="theme-color" content="#f4f5f7">
 <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
 <link rel="preload" href="<?= e(LF_WEB) ?>assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>

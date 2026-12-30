@@ -13,8 +13,8 @@ if (!defined('BRIX_TF')) {
 
 return [
     'meta' => [
-        'title'       => 'How to Sell Bundles on Shopify: Packs, Bundles & Upsells | Brix',
-        'description' => 'A hands-on Shopify bundles tutorial: set up quantity breaks, mix-and-match bundles, frequently bought together and cart upsells, then switch them on with Brix. No results, no pay.',
+        'title'       => 'How to Sell Bundles on Shopify: Packs & Upsells | Brix',
+        'description' => 'A hands-on Shopify bundles tutorial: set up quantity breaks, mix-and-match bundles, Frequently Bought Together and cart upsells with Brix.',
     ],
 
     'topbar' => 'Learn it here, launch it in Brix · No results, no pay',
