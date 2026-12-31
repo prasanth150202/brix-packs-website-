@@ -53,7 +53,7 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JS
 <header class="site-header" data-header>
   <div class="wrap site-header__bar">
     <a class="brand" href="./" aria-label="BRIX home">
-      <img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="90" height="26">
+      <img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX" width="90" height="26">
     </a>
     <p class="site-header__tag">Raise your AOV with bundles, packs and cart upsells</p>
     <button class="btn btn--light btn--sm" type="button" data-open-demo>Book a demo</button>

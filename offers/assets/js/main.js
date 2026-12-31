@@ -61,12 +61,28 @@
      includes/bootstrap.php, which works it out again when the expert form is sent. */
   const planForm = $('#planForm');
   const dataEl = $('#planData');
+  let unlockPlan = () => {}; // Set below; the expert form calls it once it is sent.
   if (planForm && dataEl) {
     const data = JSON.parse(dataEl.textContent);
     const keys = Object.keys(data.catalog);
     const list = $('.picks');
     const empty = $('.res-empty');
     const talk = $('#planTalk');
+    const res = $('#planResult');
+    const lock = $('#planLock');
+    // The top 3 offers show blurred until the "Talk to a BRIX expert" form is sent.
+    let unlocked = !!data.unlocked;
+    const applyLock = () => {
+      const locked = !list.hidden && !unlocked;
+      res.classList.toggle('locked', locked);
+      list.inert = locked;
+      if (locked) list.setAttribute('aria-hidden', 'true'); else list.removeAttribute('aria-hidden');
+      lock.hidden = !locked;
+      talk.hidden = !locked;
+      const see = $('#xSeePlan');
+      if (see) see.hidden = list.hidden;
+    };
+    unlockPlan = () => { unlocked = true; applyLock(); };
     const answers = () => ({
       types: $$('input[name="types[]"]:checked', planForm).map((i) => i.value),
       buy: ($('input[name="buy"]:checked', planForm) || {}).value || '',
@@ -116,7 +132,7 @@
       $('#xPlan').hidden = !done;
       empty.hidden = !!done;
       list.hidden = !done;
-      talk.hidden = !done;
+      applyLock();
       if (!done) { last = ''; return; }
       const picks = top(a);
       if (picks.join() === last) return;
@@ -142,7 +158,7 @@
     if (talk) talk.addEventListener('click', () => setTimeout(() => $('#xName')?.focus({ preventScroll: true }), 500));
   }
 
-  /* "Talk to a Brix expert": checked here first, then saved by api/expert.php. Without the
+  /* "Talk to a BRIX expert": checked here first, then saved by api/expert.php. Without the
      script, the form posts normally and the page comes back with the result. */
   const form = $('#talkForm');
   if (form) {
@@ -192,6 +208,7 @@
           $('#xDone').textContent = form.dataset.done.replace('%s', fields.email.value.trim());
           $('.x-fields', form).hidden = true;
           $('.x-done', form).hidden = false;
+          unlockPlan();
         } else if (fields[data.code]) {
           mark(data.code, data.message);
           fields[data.code].focus();

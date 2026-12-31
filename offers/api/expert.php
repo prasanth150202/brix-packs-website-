@@ -1,6 +1,6 @@
 <?php
 /**
- * POST api/expert.php: "Talk to a Brix expert" on the feature pages.
+ * POST api/expert.php: "Talk to a BRIX expert" on the feature pages.
  * Checks the details, then adds them to the BRIX Google Sheet through the Apps Script web app in
  * config.php (sheet_url). Source says which page it came from ("Feature page /packs"); Setup plan
  * holds the visitor's free setup plan answers and top 3 offers, when they answered it.
@@ -19,6 +19,18 @@ $json = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json
 $slug = $_POST['page'] ?? '';
 $slug = is_string($slug) && isset($c['offers'][$slug]) ? $slug : (string) array_key_first($c['offers']);
 $messages = $c['cta']['form']['errors'];
+
+/** The setup plan answers sent with the form, kept in the address when the visitor is sent back without JavaScript. */
+function back_query(?array $set = null): array
+{
+    static $query = [];
+    if ($set !== null) {
+        $query = $set;
+    }
+    return $query;
+}
+$sent = plan_read($_POST, $c['planner']);
+back_query(plan_complete($sent) ? ['types' => $sent['types'], 'buy' => $sent['buy'], 'goal' => $sent['goal']] : []);
 $busyMessage = $c['cta']['form']['error'];
 
 /** $code is 'ok', a field name (name, phone, email, site) or another reason. */
@@ -31,7 +43,9 @@ function reply(bool $ok, string $code, string $message, int $status, bool $json,
         exit;
     }
     $result = $ok ? 'sent' : (in_array($code, ['name', 'phone', 'email', 'site'], true) ? $code : 'error');
-    header('Location: ' . page_url($slug) . '?expert=' . $result . '#talk', true, 303);
+    // Sent with setup plan answers: back to the (now unblurred) top 3 offers; otherwise to the form.
+    $query = back_query();
+    header('Location: ' . page_url($slug) . '?' . http_build_query($query + ['expert' => $result]) . ($ok && $query ? '#setup-plan' : '#talk'), true, 303);
     exit;
 }
 
@@ -144,6 +158,10 @@ unset($ch);
 
 $answer = is_string($body) ? json_decode($body, true) : null;
 if (is_array($answer) && ($answer['ok'] ?? false) === true) {
+    // Saved: from now on this visitor sees the setup plan's top 3 offers without the blur.
+    of_session();
+    $_SESSION['of_unlocked'] = true;
+    session_write_close();
     reply(true, 'ok', sprintf($c['cta']['form']['done_text'], $email), 200, $json, $slug);
 }
 

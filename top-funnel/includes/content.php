@@ -1,6 +1,6 @@
 <?php
 /**
- * The words on the Shopify bundles tutorial page, from "Brix Bundles top-funnel AOV landing page".
+ * The words on the Shopify bundles tutorial page, from "BRIX Bundles top-funnel AOV landing page".
  * Edit them here; includes/page.php lays them out.
  * In headings, <em>…</em> sets words in the slanted serif. Everything else is plain text.
  */
@@ -13,11 +13,11 @@ if (!defined('BRIX_TF')) {
 
 return [
     'meta' => [
-        'title'       => 'How to Sell Bundles on Shopify: Packs, Bundles & Upsells | Brix',
-        'description' => 'A hands-on Shopify bundles tutorial: set up quantity breaks, mix-and-match bundles, frequently bought together and cart upsells, then switch them on with Brix. No results, no pay.',
+        'title'       => 'How to Sell Bundles on Shopify: Packs, Bundles & Upsells | BRIX',
+        'description' => 'A hands-on Shopify bundles tutorial: set up quantity breaks, mix-and-match bundles, frequently bought together and cart upsells, then switch them on with BRIX. No results, no pay.',
     ],
 
-    'topbar' => 'Learn it here, launch it in Brix · No results, no pay',
+    'topbar' => 'Learn it here, launch it in BRIX · No results, no pay',
 
     'hero' => [
         'eyebrow' => 'Shopify bundles tutorial · free guide',
@@ -40,10 +40,10 @@ return [
     ],
 
     'stats' => [
-        ['No results, no pay', 'under 20 Brix orders = $0'],
-        ['Commission after 20', 'only on Brix-button orders'],
+        ['No results, no pay', 'under 20 BRIX orders = $0'],
+        ['Commission after 20', 'only on BRIX-button orders'],
         ['6 offer types', 'in one app'],
-        ['Brix AI', 'builds offers from a prompt'],
+        ['BRIX AI', 'builds offers from a prompt'],
     ],
 
     'what' => [
@@ -143,7 +143,7 @@ return [
         'eyebrow' => 'From lesson to live',
         'title'   => 'From first offer to <em>first sale</em> in 3 steps',
         'cards'   => [
-            ['01', 'Describe your offer', 'Tell Brix AI what you want — “2-pack at 10% off” — and it builds it.'],
+            ['01', 'Describe your offer', 'Tell BRIX AI what you want — “2-pack at 10% off” — and it builds it.'],
             ['02', 'Match your store', 'Adjust colors and text so the offer looks native to your theme.'],
             ['03', 'Go live and track', 'Publish, then watch order value and which offers sell.'],
         ],
@@ -159,7 +159,7 @@ return [
             ['Frequently bought together', 'Natural add-ons on the product page.'],
             ['Cart progress bar', 'Progress toward free shipping or a reward.'],
             ['Cart upsells', 'One-click add-ons at the moment of highest intent.'],
-            ['Brix AI', 'Sets up bundles, rewards and cart offers from a prompt.'],
+            ['BRIX AI', 'Sets up bundles, rewards and cart offers from a prompt.'],
         ],
         'button'  => 'See all features on Shopify',
     ],
@@ -173,33 +173,33 @@ return [
     'switching' => [
         'eyebrow' => 'Switching?',
         'title'   => 'Already using another <em>bundle app?</em>',
-        'text'    => 'See how Brix compares with other bundle apps, then try it with no monthly fee at risk.',
-        'button'  => 'See Brix vs other apps',
+        'text'    => 'See how BRIX compares with other bundle apps, then try it with no monthly fee at risk.',
+        'button'  => 'See BRIX vs other apps',
     ],
 
     'pricing' => [
         'eyebrow' => 'Pricing',
         'title'   => 'No results, <em>no pay.</em>',
-        'text'    => 'Brix only earns when it sells for you. If Brix brings you fewer than 20 orders, you pay nothing. No monthly fee, no setup fee.',
+        'text'    => 'BRIX only earns when it sells for you. If BRIX brings you fewer than 20 orders, you pay nothing. No monthly fee, no setup fee.',
         'steps'   => [
-            ['Step 1', 'Install for $0', 'No monthly plan. Add the Brix button to your store and start selling.'],
-            ['Step 2', 'First 20 Brix orders: no commission', 'Brix-button orders are free until you have proof it works.'],
-            ['Step 3', 'After 20, a small commission', 'We charge only on orders from shoppers who click the Brix button and buy.'],
+            ['Step 1', 'Install for $0', 'No monthly plan. Add the BRIX button to your store and start selling.'],
+            ['Step 2', 'First 20 BRIX orders: no commission', 'BRIX-button orders are free until you have proof it works.'],
+            ['Step 3', 'After 20, a small commission', 'We charge only on orders from shoppers who click the BRIX button and buy.'],
         ],
-        'fair_title' => 'The Brix button is how we keep it fair',
-        'fair_text'  => 'Shoppers who click the Brix button and buy from it are the only orders we take a commission on. Every other sale on your store stays 100% yours.',
+        'fair_title' => 'The BRIX button is how we keep it fair',
+        'fair_text'  => 'Shoppers who click the BRIX button and buy from it are the only orders we take a commission on. Every other sale on your store stays 100% yours.',
     ],
 
     'compare' => [
-        'eyebrow' => 'Brix vs other bundle apps',
-        'title'   => 'How Brix compares with <em>other Shopify bundle apps</em>',
-        'text'    => 'The main difference is how you pay. Most bundle apps charge a monthly fee whether or not they sell. Brix charges only when shoppers buy through the Brix button.',
-        'columns' => ['Brix Bundles', 'Kaching Bundles', 'Other monthly-plan apps'],
+        'eyebrow' => 'BRIX vs other bundle apps',
+        'title'   => 'How BRIX compares with <em>other Shopify bundle apps</em>',
+        'text'    => 'The main difference is how you pay. Most bundle apps charge a monthly fee whether or not they sell. BRIX charges only when shoppers buy through the BRIX button.',
+        'columns' => ['BRIX Bundles', 'Kaching Bundles', 'Other monthly-plan apps'],
         'rows'    => [
-            ['How you pay', 'Commission on Brix-button orders only', 'Monthly plan (paid tiers)', 'Monthly subscription'],
+            ['How you pay', 'Commission on BRIX-button orders only', 'Monthly plan (paid tiers)', 'Monthly subscription'],
             ['If it brings no sales', '$0. No results, no pay', 'Monthly fee still applies', 'Monthly fee still applies'],
-            ['When fees start', 'After 20 Brix-button orders', 'When the free trial ends', 'When the free trial ends'],
-            ['What you are charged on', 'Only shoppers who click the Brix button and buy', 'A flat plan, not tied to results', 'A flat plan, not tied to results'],
+            ['When fees start', 'After 20 BRIX-button orders', 'When the free trial ends', 'When the free trial ends'],
+            ['What you are charged on', 'Only shoppers who click the BRIX button and buy', 'A flat plan, not tied to results', 'A flat plan, not tied to results'],
             ['Bundles, packs and upsells', 'Yes', 'Yes', 'Yes'],
             ['Build offers with AI', 'Yes, describe the offer in a prompt', 'Check listing', 'Varies'],
             ['No code setup', 'Yes', 'Yes', 'Usually'],
@@ -211,14 +211,14 @@ return [
         'eyebrow' => 'FAQ',
         'title'   => 'Questions about <em>Shopify bundles</em>',
         'items'   => [
-            ['How do I create a bundle on Shopify?', 'Pick products that are bought together, set a bundle price, and show it on the product page or a combo page. A bundle app like Brix does this without code.'],
+            ['How do I create a bundle on Shopify?', 'Pick products that are bought together, set a bundle price, and show it on the product page or a combo page. A bundle app like BRIX does this without code.'],
             ['What is the difference between a bundle and a quantity break?', 'A bundle combines different products. A quantity break discounts more units of the same product.'],
             ['How much discount should a bundle have?', 'Usually 5–20%. Keep the bundle price above your current average order so order value rises.'],
             ['Can shoppers choose what goes in the bundle?', 'Yes, with a mix-and-match bundle builder across collections.'],
             ['Where should I show bundles?', 'On the product page, a dedicated combo page for ad traffic, and in the cart.'],
             ['Do bundles slow down my store?', 'Keep offers to one or two per page and test page speed after installing any app.'],
-            ['How does Brix pricing work?', 'No results, no pay. Brix costs $0 to install. If it brings you fewer than 20 orders, you pay nothing. We take a commission only on orders from shoppers who click the Brix button and buy, and only after your first 20 Brix-button orders.'],
-            ['What is the Brix button?', 'A button on your store that shoppers click to see your bundle, pack or upsell offer. Orders that come through it are the only ones we charge on.'],
+            ['How does BRIX pricing work?', 'No results, no pay. BRIX costs $0 to install. If it brings you fewer than 20 orders, you pay nothing. We take a commission only on orders from shoppers who click the BRIX button and buy, and only after your first 20 BRIX-button orders.'],
+            ['What is the BRIX button?', 'A button on your store that shoppers click to see your bundle, pack or upsell offer. Orders that come through it are the only ones we charge on.'],
         ],
     ],
 

@@ -15,7 +15,7 @@
     <?php /* Animated walkthrough. Replace with a real 60-second video here when one is recorded. */ ?>
     <figure class="walk rv" id="walk"<?= delay(.1) ?> aria-label="Walkthrough of building a combo page, step by step">
       <div class="win">
-        <div class="wtop"><span class="dots"><i></i><i></i><i></i></span><span>Brix · New combo page</span><button class="wplay" id="walkPlay" type="button" aria-pressed="false"><?= icon('pause') ?><span>Pause</span></button></div>
+        <div class="wtop"><span class="dots"><i></i><i></i><i></i></span><span>BRIX · New combo page</span><button class="wplay" id="walkPlay" type="button" aria-pressed="false"><?= icon('pause') ?><span>Pause</span></button></div>
         <div class="wbody">
           <div class="wr act"><span class="wn">1</span><div><p class="wl">Hero product</p><div class="pcs"><span class="pc on"><?= product('serum') ?>Face serum · best-seller</span></div></div></div>
           <div class="wr act"><span class="wn">2</span><div><p class="wl">Natural partners</p><div class="pcs"><span class="pc lt"><?= product('jar') ?>Moisturizer</span><span class="pc lt"><?= product('tube') ?>SPF 50</span><span class="ws">often in the same orders</span></div></div></div>

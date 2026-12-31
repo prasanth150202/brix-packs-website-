@@ -23,6 +23,8 @@ $offer = $c['offers'][$slug];
 of_session();
 $csrf = csrf_token();
 $_SESSION['of_shown_at'] = time();
+// The setup plan's top 3 offers stay blurred until this visitor has sent the expert form (api/expert.php sets this).
+$unlocked = !empty($_SESSION['of_unlocked']);
 session_write_close();
 
 // The free setup plan, when it was sent without JavaScript (the page's script shows it as answers are picked).

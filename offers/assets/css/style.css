@@ -133,6 +133,15 @@ a:hover > .more .i, .more:hover .i { transform: translateX(3px) }
 .js .picks.fresh .pick { animation: rise .45s cubic-bezier(.2, .8, .2, 1) both }
 .js .picks.fresh .pick:nth-child(2) { animation-delay: .07s }
 .js .picks.fresh .pick:nth-child(3) { animation-delay: .14s }
+/* Setup plan results: blurred, with a lock note, until the "Talk to a BRIX expert" form is sent. */
+.res-box { position: relative }
+.res.locked .picks { filter: blur(6px); opacity: .6; user-select: none; pointer-events: none }
+.res-lock { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px; text-align: center }
+.res-lock .lk { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 4px; border-radius: 50%; background: var(--ink); color: #fff }
+.res-lock .lk .i { width: 20px; height: 20px; stroke-width: 2 }
+.res-lock b { color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 1.08rem; letter-spacing: -.02em }
+.res-lock p { max-width: 32ch; font-size: .9rem; color: var(--muted) }
+.x-done .btn { margin-top: 18px }
 @keyframes rise { from { opacity: 0; transform: translateY(8px) } }
 
 /* ---------- the offer ---------- */

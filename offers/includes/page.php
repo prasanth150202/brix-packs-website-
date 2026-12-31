@@ -25,10 +25,10 @@ $footLinks = [
     ...$c['footer']['legal'],
 ];
 
-$installBtn = static fn(string $label = 'Install Brix', string $style = 'solid'): string
+$installBtn = static fn(string $label = 'Install BRIX', string $style = 'solid'): string
     => '<a class="btn ' . $style . '" href="' . e($install) . '"' . ext($install) . '>' . e($label) . '</a>';
 $planBtn = static fn(string $style = 'line'): string
-    => '<a class="btn ' . $style . '" href="#setup-plan">Get my free setup plan</a>';
+    => '<a class="btn ' . $style . '" href="#setup-plan">Set up my free plan</a>';
 // A feature page's address; this page's own offer section when it is the page being shown.
 $offerLink = static fn(string $page): string => $page === $slug ? '#offer' : page_url($page);
 
@@ -40,6 +40,7 @@ $planData = [
     'here'    => $pl['here'],
     'see'     => $pl['see'],
     'current' => $slug,
+    'unlocked' => $unlocked,
 ];
 $faqLd = [
     '@context'   => 'https://schema.org',
@@ -85,6 +86,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <svg width="0" height="0" class="sprite" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5.5 11h13v9.5h-13zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
@@ -92,11 +94,11 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="<?= e(SITE_WEB) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix home" width="90" height="26"></a>
+  <a class="logo" href="<?= e(SITE_WEB) ?>"><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX home" width="90" height="26"></a>
   <p class="top-msg"><?= e($c['topbar']) ?></p>
   <div class="top-cta">
-    <a class="btn ghost sm" href="#setup-plan"><span>Get my free<span class="xl"> setup</span> plan</span></a>
-    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install Brix</a>
+    <a class="btn ghost sm" href="#setup-plan"><span>Set up my<span class="xl"> free</span> plan</span></a>
+    <a class="btn inv sm" href="<?= e($install) ?>"<?= ext($install) ?>>Install BRIX</a>
   </div>
 </div></header>
 
@@ -131,17 +133,21 @@ $field = static function (string $name, string $id, string $type, string $auto, 
       <button class="btn solid nojs" type="submit"><?= e($pl['show']) ?></button>
     </form>
 
-    <div class="res rv" id="planResult">
+    <?php $locked = $picks && !$unlocked; // Answered, but the expert form not sent yet: the offers show blurred. ?>
+    <div class="res rv<?= $locked ? ' locked' : '' ?>" id="planResult">
       <h3><?= e($pl['result_title']) ?></h3>
       <div aria-live="polite">
         <p class="res-empty"<?= $picks ? ' hidden' : '' ?>><?= e($pl['result_empty']) ?></p>
-        <ol class="picks"<?= $picks ? '' : ' hidden' ?>>
+        <div class="res-box">
+        <ol class="picks"<?= $picks ? '' : ' hidden' ?><?= $locked ? ' inert aria-hidden="true"' : '' ?>>
           <?php foreach ($picks as $n => $k): [$name, $text, $page] = $pl['catalog'][$k]; ?>
           <li class="pick"><span class="n"><?= $n + 1 ?></span><div><b><?= e($name) ?></b><p><?= e($text) ?></p><a href="<?= e($offerLink($page)) ?>"><?= e($page === $slug ? $pl['here'] : $pl['see']) ?><?= icon('arrow') ?></a></div></li>
           <?php endforeach; ?>
         </ol>
+        <div class="res-lock" id="planLock"<?= $locked ? '' : ' hidden' ?>><span class="lk"><?= icon('lock') ?></span><b><?= e($pl['lock_title']) ?></b><p><?= e($pl['lock_text']) ?></p></div>
+        </div>
       </div>
-      <a class="btn solid full" href="#talk" id="planTalk"<?= $picks ? '' : ' hidden' ?>><?= e($pl['result_button']) ?></a>
+      <a class="btn solid full" href="#talk" id="planTalk"<?= $locked ? '' : ' hidden' ?>><?= e($pl['result_button']) ?></a>
     </div>
   </div>
 </div></section>
@@ -169,7 +175,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
   <div class="rv">
     <h2><?= rich($c['ai']['title']) ?></h2>
     <p class="sub"><?= e($ai['text']) ?></p>
-    <div class="actions"><?= $installBtn('Install Brix', 'inv') ?></div>
+    <div class="actions"><?= $installBtn('Install BRIX', 'inv') ?></div>
   </div>
   <div class="rv"><?php $demoLabel = $ai['demo_label']; require OF_ROOT . '/includes/demos/ai.php'; ?></div>
 </div></section>
@@ -182,7 +188,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
     <?php endforeach; ?>
   </div>
   <div class="fair rv"><h3><?= e($c['pricing']['fair_title']) ?></h3><p><?= e($c['pricing']['fair_text']) ?></p></div>
-  <div class="actions after"><?= $installBtn('Install Brix free') ?><?= $planBtn() ?></div>
+  <div class="actions after"><?= $installBtn('Install BRIX for free') ?><?= $planBtn() ?></div>
 </div></section>
 
 <section id="faq" class="wash"><div class="wrap narrow">
@@ -198,7 +204,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
   <div class="rv">
     <h2><?= rich($c['cta']['title']) ?></h2>
     <p class="sub"><?= e($offer['cta']) ?></p>
-    <div class="actions"><?= $installBtn('Install Brix free', 'inv') ?></div>
+    <div class="actions"><?= $installBtn('Install BRIX for free', 'inv') ?></div>
   </div>
   <form class="xform rv" id="talkForm" method="post" action="<?= e(OF_WEB . 'api/expert.php') ?>" novalidate
         data-sending="<?= e($form['sending']) ?>" data-error="<?= e($form['error']) ?>" data-done="<?= e($form['done_text']) ?>"
@@ -225,6 +231,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
       <span class="done-ic"><?= icon('check') ?></span>
       <h3><?= e($form['done_title']) ?></h3>
       <p id="xDone"><?= e(sprintf($form['done_text'], 'you')) ?></p>
+      <a class="btn line" href="#setup-plan" id="xSeePlan"<?= $picks ? '' : ' hidden' ?>><?= e($form['done_plan']) ?></a>
     </div>
   </form>
 </div></section>
@@ -232,7 +239,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 </main>
 
 <footer class="foot"><div class="wrap foot-in">
-  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="Brix" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
+  <p><img src="<?= e(asset('img/brix-logo-light.png')) ?>" alt="BRIX" width="76" height="22"><span><?= e($c['footer']['copy']) ?></span></p>
   <nav aria-label="Footer"><?php foreach ($footLinks as $i => [$label, $to]): ?><?= $i ? '<span aria-hidden="true">·</span>' : '' ?><a href="<?= e($to[0] === '#' ? $to : $offerLink($to)) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
 </div></footer>
 </body>
