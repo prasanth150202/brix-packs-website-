@@ -16,7 +16,7 @@ return [
     'page_url' => 'https://bundles.thebrix.io/top-funnel/',
 
     // "Install BRIX" and "See all features on Shopify".
-    'install_url' => 'https://apps.shopify.com/comboforge',
+    'install_url' => 'https://apps.shopify.com/brix-bundles',
 
     // "Know more about BRIX": the BRIX bundles home page (one folder up).
     'more_url' => '../',

@@ -12,6 +12,14 @@
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
+  # One address per page: /index moves to /, and /features/ to /features.
+  RewriteCond %{THE_REQUEST} \s/+index[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteRule ^(features|pricing|privacy|terms)/$ /$1 [R=301,L]
+
+  # Browsers and search engines ask for these at the root.
+  RewriteRule ^(favicon\.ico|apple-touch-icon\.png)$ assets/brix-icon.png [L]
+
   # Feature pages (PHP, in offers/): /bundle, /packs, /fbt and /upsell. A trailing slash moves to the address without one.
   RewriteRule ^(bundle|packs|fbt|upsell)/$ /$1 [R=301,L]
   RewriteRule ^(bundle|packs|fbt|upsell)$ offers/index.php?offer=$1 [L,QSA]
@@ -20,4 +28,11 @@
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+  </FilesMatch>
 </IfModule>

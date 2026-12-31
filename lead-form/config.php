@@ -16,7 +16,7 @@ return [
     'site_url' => 'https://bundles.thebrix.io/',
 
     // The link shown after the form is sent.
-    'install_url' => 'https://apps.shopify.com/comboforge',
+    'install_url' => 'https://apps.shopify.com/brix-bundles',
 
     // Each lead is saved in the BRIX Google Sheet with Source "Lead form", through the same Apps Script web app
     // as the website's other forms (google-sheet/demo-form.gs).

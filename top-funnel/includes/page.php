@@ -31,6 +31,7 @@ $faqLd = [
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="/assets/gtm.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($c['meta']['title']) ?></title>
 <meta name="description" content="<?= e($c['meta']['description']) ?>">
@@ -41,6 +42,9 @@ $faqLd = [
 <meta property="og:type" content="article">
 <meta property="og:title" content="<?= e($c['meta']['title']) ?>">
 <meta property="og:description" content="<?= e($c['meta']['description']) ?>">
+<meta property="og:image" content="https://bundles.thebrix.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BRIX","item":"https://bundles.thebrix.io/"},{"@type":"ListItem","position":2,"name":"How to sell bundles on Shopify","item":"https://bundles.thebrix.io/top-funnel/"}]}]}</script>
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
 <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>

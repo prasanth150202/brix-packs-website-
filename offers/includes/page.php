@@ -66,6 +66,7 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="/assets/gtm.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($meta['title']) ?></title>
 <meta name="description" content="<?= e($meta['description']) ?>">
@@ -74,12 +75,15 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:title" content="<?= e($meta['title']) ?>">
 <meta property="og:description" content="<?= e($meta['description']) ?>">
+<meta property="og:image" content="https://bundles.thebrix.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
 <link rel="preload" href="<?= e(OF_WEB) ?>assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?= e(OF_WEB) ?>assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 <script type="application/ld+json"><?= json_encode($faqLd, $json) ?></script>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => 'BRIX', 'item' => 'https://bundles.thebrix.io/'], ['@type' => 'ListItem', 'position' => 2, 'name' => $meta['title'], 'item' => $canonical]]], $json) ?></script>
 <script src="<?= e(asset('js/main.js')) ?>" defer></script>
 </head>
 <body>

@@ -42,8 +42,8 @@ $boot = [
 ];
 
 $page = [
-    'title'       => 'AOV Calculator: Find Your Average Order Value | BRIX',
-    'description' => 'Find your average order value and discover the revenue potential hidden in every order. Free AOV calculator for Shopify stores from BRIX.',
+    'title'       => 'Free Average Order Value (AOV) Calculator | BRIX',
+    'description' => 'Free average order value calculator for Shopify stores. Work out your AOV and see the revenue potential hidden in every order.',
 ];
 
 header('Content-Type: text/html; charset=utf-8');

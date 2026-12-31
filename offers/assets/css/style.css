@@ -306,7 +306,7 @@ a:hover > .more .i, .more:hover .i { transform: translateX(3px) }
 .d-drawer.s3 .add.k .a0 { display: none }
 .d-drawer.s3 .add.k .a1 { display: grid }
 
-/* Brix AI: a prompt becomes a draft offer */
+/* BRIX AI: a prompt becomes a draft offer */
 .ai { padding: 88px 0 }
 .ai-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center }
 .ai .sub { max-width: 560px }

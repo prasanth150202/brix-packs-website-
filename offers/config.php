@@ -16,7 +16,7 @@ return [
     'site_url' => 'https://bundles.thebrix.io/',
 
     // "Install BRIX" and "Install BRIX for free".
-    'install_url' => 'https://apps.shopify.com/comboforge',
+    'install_url' => 'https://apps.shopify.com/brix-bundles',
 
     // "Talk to a BRIX expert" saves the visitor's details in the BRIX Google Sheet, through the same
     // Apps Script web app as the website's "Book a demo" form (google-sheet/demo-form.gs).

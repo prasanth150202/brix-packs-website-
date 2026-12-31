@@ -1,6 +1,6 @@
 # Shopify bundles tutorial (/top-funnel)
 
-A top-of-funnel page built from "Brix Bundles top-funnel AOV landing page": what bundles, packs and
+A top-of-funnel page built from "BRIX Bundles top-funnel AOV landing page": what bundles, packs and
 upsells are, why they work, four lessons with animated examples, pricing, a comparison, FAQ and an
 email form. Black and white, with the same fonts as the rest of the site. PHP, no database.
 

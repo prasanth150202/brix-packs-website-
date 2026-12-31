@@ -10,7 +10,7 @@ if (!defined('BRIX_APP')) {
     exit;
 }
 
-$canonical = config('url') !== '' ? config('url') . '/' : '';
+$canonical = config('url') !== '' ? config('url') . '/' : 'https://bundles.thebrix.io/calculator/';
 $faqLd = [
     '@context'   => 'https://schema.org',
     '@type'      => 'FAQPage',
@@ -26,9 +26,13 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JS
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script async src="/assets/gtm.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title><?= e($page['title']) ?></title>
   <meta name="description" content="<?= e($page['description']) ?>">
+  <meta property="og:image" content="https://bundles.thebrix.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"BRIX AOV Calculator","url":"https://bundles.thebrix.io/calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BRIX","item":"https://bundles.thebrix.io/"},{"@type":"ListItem","position":2,"name":"AOV Calculator","item":"https://bundles.thebrix.io/calculator/"}]}]}</script>
   <meta name="theme-color" content="#ffffff">
   <?php if ($canonical !== ''): ?>
   <link rel="canonical" href="<?= e($canonical) ?>">

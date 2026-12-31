@@ -11,7 +11,7 @@ if (!defined('BRIX_LF')) {
 
 return [
     'meta' => [
-        'title'       => 'Know more about BRIX: bundles, packs and upsells for Shopify',
+        'title'       => 'Book a BRIX Demo: Bundles & Upsells for Shopify',
         'description' => 'Share your store details and see how BRIX can sell more in every order. Bundles, packs and upsells for Shopify. No results, no pay.',
     ],
 

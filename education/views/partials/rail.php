@@ -10,6 +10,6 @@
   <div class="r-cta">
     <b>Put the playbook to work</b>
     <p>Bundles, packs and cart upsells in one Shopify app. $0 to install.</p>
-    <a class="btn inv sm"<?= install_attrs('rail-install') ?>>Install BRIX free</a>
+    <a class="btn inv sm"<?= install_attrs('rail-install') ?>>Install BRIX for free</a>
   </div>
 </aside>

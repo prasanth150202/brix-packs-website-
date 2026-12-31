@@ -73,7 +73,7 @@ try {
 
   // The real form in a real browser, reached from Home and from the Features page's Book a demo link: first with the database refusing us, then working.
   for (const f of ['index.html', 'features.html', 'assets']) fs.cpSync(path.join(API, '..', f), path.join(web, f), { recursive: true });
-  const { chromium } = createRequire(path.join(API, '../../Brix-packs/package.json'))('@playwright/test');
+  const { chromium } = createRequire(path.join(API, '../../BRIX-packs/package.json'))('@playwright/test');
   const cache = path.join(process.env.HOME, 'Library/Caches/ms-playwright');
   const shell = (fs.existsSync(cache) ? fs.readdirSync(cache) : []).filter((d) => d.startsWith('chromium_headless_shell-')).sort().reverse()
     .flatMap((d) => fs.readdirSync(path.join(cache, d)).map((x) => path.join(cache, d, x, 'chrome-headless-shell'))).find((x) => fs.existsSync(x));

@@ -23,12 +23,18 @@ $structuredData = [
         ],
     ],
 ];
+$structuredData['@graph'][0]['image'] = 'https://bundles.thebrix.io/assets/og-image.png';
+$structuredData['@graph'][] = ['@type' => 'BreadcrumbList', 'itemListElement' => [
+    ['@type' => 'ListItem', 'position' => 1, 'name' => 'BRIX', 'item' => 'https://bundles.thebrix.io/'],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Average order value guide', 'item' => 'https://bundles.thebrix.io/education/'],
+]];
 if ($pageUrl !== '') {
     $structuredData['@graph'][0]['url'] = $pageUrl;
 }
 ?>
 <head>
 <meta charset="utf-8">
+<script async src="/assets/gtm.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($meta['title']) ?></title>
 <meta name="description" content="<?= e($meta['description']) ?>">
@@ -39,6 +45,8 @@ if ($pageUrl !== '') {
 <meta property="og:type" content="article">
 <meta property="og:title" content="<?= e($meta['og_title']) ?>">
 <meta property="og:description" content="<?= e($meta['og_description']) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bundles.thebrix.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="<?= e(asset('favicon.png')) ?>">
