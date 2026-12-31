@@ -605,6 +605,8 @@
     // Saved: unlock.
     state.unlocked = true;
     state.lead = data.lead || null;
+    // Lead count for GA4, through Tag Manager. No personal details are sent.
+    (window.dataLayer = window.dataLayer || []).push({ event: 'brix_demo_request', form: 'calculator-demo' });
     el.submit.classList.remove('is-loading');
     el.submitLabel.textContent = 'Results unlocked';
     await sleep(reduceMotion ? 0 : 500);

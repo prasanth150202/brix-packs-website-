@@ -130,6 +130,8 @@
         });
         const data = await res.json().catch(() => ({}));
         if (data.ok) {
+          // Lead count for GA4, through Tag Manager. No personal details are sent.
+          (window.dataLayer = window.dataLayer || []).push({ event: 'brix_checklist_request', form: 'top-funnel-checklist' });
           $('#gDone').textContent = form.dataset.done.replace('%s', value);
           $('.guide-fields', form).hidden = true;
           $('.guide-done', form).hidden = false;
