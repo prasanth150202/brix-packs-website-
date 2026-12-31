@@ -1,7 +1,7 @@
 # Feature pages: /bundle, /packs, /fbt and /upsell
 
 Four landing pages, one per BRIX offer, built from the document "Features landing page packs, bundles, upsells + lead finder".
-Every page has the same top bar, hero and free setup plan. After those, a page shows only its own offer: there is no row of buttons to switch to the other pages, and no links to them below the offer or in the footer.
+Every page opens with its own offer section (its heading is the page's h1). Then come the same free setup plan and the BRIX overview (the former hero, now third) on every page. There is no row of buttons to switch to the other pages, and no links to them below the offer or in the footer.
 Each page's offer section, BRIX AI band, first FAQ questions and closing line are its own. Pricing, the last FAQ questions and the expert form are the same on every page.
 
 The website's `.htaccess` sends `/bundle`, `/packs`, `/fbt` and `/upsell` to `offers/index.php` here, with `?offer=bundle` and so on.

@@ -108,15 +108,22 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 
 <main id="main">
 
-<section class="hero" id="top"><div class="wrap hero-grid">
-  <div class="hero-copy rv">
-    <p class="eyebrow"><?= e($hero['eyebrow']) ?></p>
-    <h1><?= rich($hero['title']) ?></h1>
-    <p class="lead"><?= e($hero['lead']) ?></p>
-    <div class="actions"><?= $installBtn() ?><?= $planBtn() ?></div>
-    <p class="facts"><?= e($hero['facts']) ?></p>
+<section id="offer" class="wash offer"><div class="wrap">
+  <div class="split">
+    <div class="rv">
+      <p class="eyebrow"><?= e($offer['eyebrow']) ?></p>
+      <h1><?= rich($offer['title']) ?></h1>
+      <p class="sub"><?= e($offer['text']) ?></p>
+      <div class="example"><p class="lbl">Example</p><p><?= e($offer['example']) ?></p></div>
+    </div>
+    <div class="rv"><?php $demoLabel = $offer['demo_label']; require OF_ROOT . '/includes/demos/' . $offer['demo'] . '.php'; ?></div>
   </div>
-  <div class="hero-side rv"><?php $demoLabel = $hero['demo_label']; require OF_ROOT . '/includes/demos/tour.php'; ?></div>
+  <div class="cards c<?= count($offer['cards']) ?> after">
+    <?php foreach ($offer['cards'] as [$title, $text, $link]): ?>
+    <article class="card rv"><h3><?= e($title) ?></h3><p><?= e($text) ?></p><?php if ($link !== ''): ?><a class="more" href="<?= e($offerLink($link)) ?>"><?= e($pl['see']) ?><?= icon('arrow') ?></a><?php endif; ?></article>
+    <?php endforeach; ?>
+  </div>
+  <div class="actions after"><?= $installBtn() ?><?= $planBtn() ?></div>
 </div></section>
 
 <section id="setup-plan"><div class="wrap">
@@ -157,22 +164,15 @@ $field = static function (string $name, string $id, string $type, string $auto, 
 </div></section>
 <script type="application/json" id="planData"><?= json_encode($planData, $json) ?></script>
 
-<section id="offer" class="wash offer"><div class="wrap">
-  <div class="split">
-    <div class="rv">
-      <p class="eyebrow"><?= e($offer['eyebrow']) ?></p>
-      <h2><?= rich($offer['title']) ?></h2>
-      <p class="sub"><?= e($offer['text']) ?></p>
-      <div class="example"><p class="lbl">Example</p><p><?= e($offer['example']) ?></p></div>
-    </div>
-    <div class="rv"><?php $demoLabel = $offer['demo_label']; require OF_ROOT . '/includes/demos/' . $offer['demo'] . '.php'; ?></div>
+<section class="hero" id="overview"><div class="wrap hero-grid">
+  <div class="hero-copy rv">
+    <p class="eyebrow"><?= e($hero['eyebrow']) ?></p>
+    <h2><?= rich($hero['title']) ?></h2>
+    <p class="lead"><?= e($hero['lead']) ?></p>
+    <div class="actions"><?= $installBtn() ?><?= $planBtn() ?></div>
+    <p class="facts"><?= e($hero['facts']) ?></p>
   </div>
-  <div class="cards c<?= count($offer['cards']) ?> after">
-    <?php foreach ($offer['cards'] as [$title, $text, $link]): ?>
-    <article class="card rv"><h3><?= e($title) ?></h3><p><?= e($text) ?></p><?php if ($link !== ''): ?><a class="more" href="<?= e($offerLink($link)) ?>"><?= e($pl['see']) ?><?= icon('arrow') ?></a><?php endif; ?></article>
-    <?php endforeach; ?>
-  </div>
-  <div class="actions after"><?= $installBtn() ?><?= $planBtn() ?></div>
+  <div class="hero-side rv"><?php $demoLabel = $hero['demo_label']; require OF_ROOT . '/includes/demos/tour.php'; ?></div>
 </div></section>
 
 <section id="ai" class="dark ai"><div class="wrap ai-grid">
